@@ -617,12 +617,19 @@
       return h("div", { class: "panel tier-card", style: col ? { "--tier": col } : null },
         h("h3", {}, tierBadge(t.key)),
         rule ? h("p", { text: rule[1] }) : null,
-        h("p", { class: "premium", text: "Premium: +" + fmtNum(t.premium) + " " + currency() }));
+        h("p", { class: "premium", text: "Premium: +" + Number(t.premium).toLocaleString("en-US") + " " + currency() }));
     })));
     if ((L.tier_rules || []).length) {
       out.push(h("p", { class: "muted small", text: "A look takes the highest tier whose rule it meets, checked from the top:" }));
       out.push(h("ol", { class: "rules-list small" }, L.tier_rules.map(function (r) {
         return h("li", {}, tierBadge(r[0]), " ", r[1]);
+      })));
+    }
+
+    if ((L.how || []).length) {
+      out.push(h("h2", { text: "How rarity works" }));
+      out.push(h("div", { class: "grid how-grid" }, L.how.map(function (x) {
+        return h("div", { class: "panel how-card" }, h("h3", { text: x[0] }), h("p", { text: x[1] }));
       })));
     }
 
@@ -648,7 +655,7 @@
       }))));
 
     out.push(h("h2", { text: "Example looks" }));
-    out.push(h("div", { class: "grid look-grid" }, (L.examples || []).map(function (e) {
+    function lookCard(e) {
       var t = tierByKey(e.tier);
       var col = t && safeColor(t.color);
       return h("figure", { class: "panel look-card", style: { margin: "0", "--tier": col || "var(--line)" } },
@@ -657,7 +664,19 @@
           h("h3", { text: e.name }),
           h("span", { class: "muted small", text: e.disc_name }),
           h("span", { class: "disc-tags" }, tierBadge(e.tier), h("span", { class: "chip chip-plain", text: e.grade }))));
-    })));
+    }
+    var examples = L.examples || [];
+    var shown = {};
+    (L.tiers || []).forEach(function (t) {
+      var mine = examples.filter(function (e) { return e.tier === t.key; });
+      if (!mine.length) return;
+      shown[t.key] = true;
+      var rule = (L.tier_rules || []).filter(function (r) { return r[0] === t.key; })[0];
+      out.push(h("h3", { class: "tier-head" }, tierBadge(t.key), rule ? h("span", { class: "muted small", text: " " + rule[1] }) : null));
+      out.push(h("div", { class: "grid look-grid" }, mine.map(lookCard)));
+    });
+    var rest = examples.filter(function (e) { return !shown[e.tier]; });
+    if (rest.length) out.push(h("div", { class: "grid look-grid" }, rest.map(lookCard)));
     return out;
   }
 

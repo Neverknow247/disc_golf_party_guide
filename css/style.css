@@ -376,6 +376,10 @@ details.fb-details > .fb { margin-top: 6px; }
 .look-card .disc-pic { border-bottom: 3px solid var(--tier); }
 .look-card .look-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
 .look-card h3 { font-size: 1.15rem; margin: 0; }
+.tier-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 22px 0 10px; }
+.how-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.how-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.how-card p { margin: 0; }
 
 /* ---------- wear ---------- */
 

@@ -1,6 +1,6 @@
 {
-  "game_version": "0.008.001",
-  "generated": "2026-12-03T13:14:32Z",
+  "game_version": "0.008.002",
+  "generated": "2026-12-03T15:38:09Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -1305,31 +1305,41 @@
         "key": "common",
         "name": "Common",
         "color": "#ccd1cc",
-        "premium": 40
+        "premium": 60
       },
       {
         "key": "uncommon",
         "name": "Uncommon",
         "color": "#73e673",
-        "premium": 90
+        "premium": 150
       },
       {
         "key": "rare",
         "name": "Rare",
         "color": "#66b3ff",
-        "premium": 180
+        "premium": 400
       },
       {
         "key": "legendary",
         "name": "Legendary",
         "color": "#ffb333",
-        "premium": 400
+        "premium": 900
+      },
+      {
+        "key": "mythic",
+        "name": "Mythic",
+        "color": "#f259bf",
+        "premium": 2500
       }
     ],
     "tier_rules": [
       [
+        "mythic",
+        "A misprint over any look: Offset, Double-Strike, Clipped or Triple-Strike, every one struck differently"
+      ],
+      [
         "legendary",
-        "A rare finish with a pattern, a Holo Foil, or a First Run or Misprint stamp"
+        "A rare finish with a pattern, a Holo Foil, or a First Run or Old Printing stamp"
       ],
       [
         "rare",
@@ -1345,6 +1355,28 @@
       ]
     ],
     "same_flight": "A look changes only how the disc looks (and its plastic grade for wear): same mold, same flight numbers.",
+    "how": [
+      [
+        "One tier per look",
+        "A look is made of parts: its plastic colour, finish, pattern, foil and stamp. Its tier is the highest one any part reaches (the rules above, checked from the top). Parts don't add up: a Metal Flake disc with a pattern is Legendary, not Rare plus Uncommon."
+      ],
+      [
+        "The price",
+        "A disc in a look costs the disc's own price plus its tier's premium: 60 BB Common, 150 BB Uncommon, 400 BB Rare, 900 BB Legendary, 2,500 BB Mythic. A starter disc counts as 100 BB. So a Legendary starter is 1,000 BB."
+      ],
+      [
+        "Where looks come from",
+        "The Pro Shop's Today tab has 4 new looks every day, the same for every player: the first two are mostly Common, the third sometimes Rare, the last the best (40% Rare, 10% Legendary, 1% Mythic). The guest disc brings a Rare look on its last day, the used bin has worn discs in looks at a discount, and a disc found on the course is sometimes in a rare look."
+      ],
+      [
+        "Special stamps",
+        "A First Run (\"FIRST RUN\" under a smaller stamp) and an Old Printing (the brand's retro stamp, never sold new: only the used bin and found discs) are Legendary. A misprint is Mythic."
+      ],
+      [
+        "Mythic misprints",
+        "A misprint can happen on any look, from plain plastic to holo. There are four kinds: Offset (struck off-centre and crooked), Double-Strike (a fainter second strike turned over the first), Clipped (struck so far off that part of the stamp runs off the disc) and Triple-Strike, the rarest. Every misprint is struck its own way, so no two are the same, not even two bought from the same day's shop."
+      ]
+    ],
     "examples": [
       {
         "disc": "dogfish",
@@ -1367,11 +1399,29 @@
       {
         "disc": "spot_on",
         "disc_name": "Spot On",
+        "code": "solid.none.charcoal.charcoal.auto.std",
+        "name": "Charcoal",
+        "tier": "common",
+        "grade": "Base plastic",
+        "img": "img/looks/02.png"
+      },
+      {
+        "disc": "birdcage",
+        "disc_name": "Birdcage",
+        "code": "solid.none.yellow.yellow.auto.std",
+        "name": "Yellow",
+        "tier": "common",
+        "grade": "Base plastic",
+        "img": "img/looks/03.png"
+      },
+      {
+        "disc": "spot_on",
+        "disc_name": "Spot On",
         "code": "solid.swirl.orange.cream.auto.std",
         "name": "Swirl Orange / Cream",
         "tier": "uncommon",
         "grade": "Base plastic",
-        "img": "img/looks/02.png"
+        "img": "img/looks/04.png"
       },
       {
         "disc": "spot_on",
@@ -1380,7 +1430,7 @@
         "name": "Halo Navy / Sky",
         "tier": "uncommon",
         "grade": "Base plastic",
-        "img": "img/looks/03.png"
+        "img": "img/looks/05.png"
       },
       {
         "disc": "birdcage",
@@ -1389,7 +1439,7 @@
         "name": "Burst Purple / Yellow",
         "tier": "uncommon",
         "grade": "Base plastic",
-        "img": "img/looks/04.png"
+        "img": "img/looks/06.png"
       },
       {
         "disc": "birdcage",
@@ -1398,7 +1448,7 @@
         "name": "Tie-Dye Magenta / Lime",
         "tier": "uncommon",
         "grade": "Base plastic",
-        "img": "img/looks/05.png"
+        "img": "img/looks/07.png"
       },
       {
         "disc": "dogfish",
@@ -1407,7 +1457,7 @@
         "name": "White, Gold Foil",
         "tier": "uncommon",
         "grade": "Base plastic",
-        "img": "img/looks/06.png"
+        "img": "img/looks/08.png"
       },
       {
         "disc": "dogfish",
@@ -1416,7 +1466,7 @@
         "name": "Charcoal, Red Foil",
         "tier": "uncommon",
         "grade": "Base plastic",
-        "img": "img/looks/07.png"
+        "img": "img/looks/09.png"
       },
       {
         "disc": "spot_on",
@@ -1425,7 +1475,7 @@
         "name": "Metal Flake Teal",
         "tier": "rare",
         "grade": "Premium plastic",
-        "img": "img/looks/08.png"
+        "img": "img/looks/10.png"
       },
       {
         "disc": "spot_on",
@@ -1434,7 +1484,7 @@
         "name": "Clear Sky",
         "tier": "rare",
         "grade": "Premium plastic",
-        "img": "img/looks/09.png"
+        "img": "img/looks/11.png"
       },
       {
         "disc": "birdcage",
@@ -1443,7 +1493,16 @@
         "name": "Glow White",
         "tier": "rare",
         "grade": "Mid-grade plastic",
-        "img": "img/looks/10.png"
+        "img": "img/looks/12.png"
+      },
+      {
+        "disc": "dogfish",
+        "disc_name": "Dogfish",
+        "code": "flake.none.navy.navy.silver.std",
+        "name": "Metal Flake Navy, Silver Foil",
+        "tier": "rare",
+        "grade": "Premium plastic",
+        "img": "img/looks/13.png"
       },
       {
         "disc": "dogfish",
@@ -1452,7 +1511,7 @@
         "name": "Metal Flake Swirl Red / Orange, Gold Foil",
         "tier": "legendary",
         "grade": "Premium plastic",
-        "img": "img/looks/11.png"
+        "img": "img/looks/14.png"
       },
       {
         "disc": "spot_on",
@@ -1461,7 +1520,7 @@
         "name": "Sky, Holo Foil",
         "tier": "legendary",
         "grade": "Base plastic",
-        "img": "img/looks/12.png"
+        "img": "img/looks/15.png"
       },
       {
         "disc": "birdcage",
@@ -1470,16 +1529,7 @@
         "name": "First Run Red",
         "tier": "legendary",
         "grade": "Base plastic",
-        "img": "img/looks/13.png"
-      },
-      {
-        "disc": "dogfish",
-        "disc_name": "Dogfish",
-        "code": "solid.none.lime.lime.auto.misprint",
-        "name": "Misprint Lime",
-        "tier": "legendary",
-        "grade": "Base plastic",
-        "img": "img/looks/14.png"
+        "img": "img/looks/16.png"
       },
       {
         "disc": "birdcage",
@@ -1488,7 +1538,70 @@
         "name": "Glow Halo White / Sky, Holo Foil",
         "tier": "legendary",
         "grade": "Mid-grade plastic",
-        "img": "img/looks/15.png"
+        "img": "img/looks/17.png"
+      },
+      {
+        "disc": "spot_on",
+        "disc_name": "Spot On",
+        "code": "solid.none.cream.cream.auto.old",
+        "name": "Old Printing Cream",
+        "tier": "legendary",
+        "grade": "Base plastic",
+        "img": "img/looks/18.png"
+      },
+      {
+        "disc": "dogfish",
+        "disc_name": "Dogfish",
+        "code": "solid.none.lime.lime.auto.misprint.offset-3c1a07",
+        "name": "Offset Misprint Lime",
+        "tier": "mythic",
+        "grade": "Base plastic",
+        "img": "img/looks/19.png"
+      },
+      {
+        "disc": "dogfish",
+        "disc_name": "Dogfish",
+        "code": "glow.tiedye.red.mint.red.misprint.double-4a91c0",
+        "name": "Double-Strike Misprint Glow Tie-Dye Red / Mint, Red Foil",
+        "tier": "mythic",
+        "grade": "Mid-grade plastic",
+        "img": "img/looks/20.png"
+      },
+      {
+        "disc": "spot_on",
+        "disc_name": "Spot On",
+        "code": "solid.none.purple.purple.holo.misprint.clipped-91d2e4",
+        "name": "Clipped Misprint Purple, Holo Foil",
+        "tier": "mythic",
+        "grade": "Base plastic",
+        "img": "img/looks/21.png"
+      },
+      {
+        "disc": "birdcage",
+        "disc_name": "Birdcage",
+        "code": "clear.none.sky.sky.silver.misprint.triple-0b77f1",
+        "name": "Triple-Strike Misprint Clear Sky, Silver Foil",
+        "tier": "mythic",
+        "grade": "Premium plastic",
+        "img": "img/looks/22.png"
+      },
+      {
+        "disc": "spot_on",
+        "disc_name": "Spot On",
+        "code": "flake.swirl.teal.cream.gold.misprint.double-5e2290",
+        "name": "Double-Strike Misprint Metal Flake Swirl Teal / Cream, Gold Foil",
+        "tier": "mythic",
+        "grade": "Premium plastic",
+        "img": "img/looks/23.png"
+      },
+      {
+        "disc": "birdcage",
+        "disc_name": "Birdcage",
+        "code": "solid.halo.navy.coral.auto.misprint.offset-c0ffee",
+        "name": "Offset Misprint Halo Navy / Coral",
+        "tier": "mythic",
+        "grade": "Base plastic",
+        "img": "img/looks/24.png"
       }
     ]
   },
