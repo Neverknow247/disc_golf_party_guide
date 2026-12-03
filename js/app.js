@@ -1,0 +1,1024 @@
+/* Disc Golf Party - Player Guide
+   Plain JS, no libraries. All text from guide.json goes through textContent. */
+(function () {
+  "use strict";
+
+  var CFG = window.GUIDE_CONFIG || {};
+  var FEEDBACK_URL = (CFG.FEEDBACK_URL || "").trim();
+  var DATA = null;
+  var FT_PER_M = 3.28084;
+  var NAME_KEY = "dgp_guide_name";
+  var LAST_SEND_KEY = "dgp_guide_last_send";
+  var SEND_GAP_MS = 10000;
+  var LIMITS = { why: 1000, details: 2000, name: 40, title: 120, titleMin: 3 };
+
+  var CATEGORIES = ["Putter", "Approach", "Midrange", "Fairway", "Distance"];
+  var STABILITIES = ["Understable", "Stable", "Overstable"];
+  var REQUEST_TYPES = [
+    ["feature", "Feature"],
+    ["disc", "Disc"],
+    ["hole type", "Hole type"],
+    ["course", "Course"],
+    ["other", "Other"]
+  ];
+
+  var main = document.getElementById("main");
+  var modal = document.getElementById("modal");
+  var modalBody = document.getElementById("modal-body");
+
+  // Filter state for the Discs page survives page changes.
+  var discState = { brand: "all", type: "all", stab: "all", q: "", sort: "speed", desc: false };
+  var lastPage = null;
+  var modalFromApp = false;
+  var firstRender = true;
+
+  /* ---------- helpers ---------- */
+
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        if (!Object.prototype.hasOwnProperty.call(attrs, k)) continue;
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === "class") el.className = v;
+        else if (k === "text") el.textContent = v;
+        else if (k.slice(0, 2) === "on" && typeof v === "function") el.addEventListener(k.slice(2), v);
+        else if (k === "style" && typeof v === "object") {
+          for (var s in v) if (Object.prototype.hasOwnProperty.call(v, s)) el.style.setProperty(s, v[s]);
+        } else if (v === true) el.setAttribute(k, "");
+        else el.setAttribute(k, String(v));
+      }
+    }
+    for (var i = 2; i < arguments.length; i++) append(el, arguments[i]);
+    return el;
+  }
+  function append(el, child) {
+    if (child === null || child === undefined || child === false) return;
+    if (Array.isArray(child)) { child.forEach(function (c) { append(el, c); }); return; }
+    if (typeof child === "string" || typeof child === "number") el.appendChild(document.createTextNode(String(child)));
+    else el.appendChild(child);
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+  function safeColor(c) { return typeof c === "string" && /^#[0-9a-fA-F]{3,8}$/.test(c) ? c : null; }
+  function safeImg(p) { return typeof p === "string" && /^img\/[A-Za-z0-9_\/.-]+\.(png|jpg|jpeg|webp)$/.test(p) ? p : null; }
+
+  function fmtNum(n) {
+    if (typeof n !== "number" || isNaN(n)) return "";
+    if (Object.is(n, -0) || n === 0) return "0";
+    return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100);
+  }
+  function fmtSigned(n) {
+    if (!n) return "0";
+    return (n > 0 ? "+" : "") + fmtNum(n);
+  }
+  function fmtLen(m) {
+    var ft = Math.round(m * FT_PER_M);
+    return ft + " ft (" + fmtNum(Math.round(m * 10) / 10) + " m)";
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  function currency() { return DATA.currency || "Birdie Bucks"; }
+
+  function discById(id) {
+    for (var i = 0; i < DATA.discs.length; i++) if (DATA.discs[i].id === id) return DATA.discs[i];
+    return null;
+  }
+  function discByName(name) {
+    for (var i = 0; i < DATA.discs.length; i++) if (DATA.discs[i].name === name) return DATA.discs[i];
+    return null;
+  }
+  function brandById(id) {
+    for (var i = 0; i < DATA.brands.length; i++) if (DATA.brands[i].id === id) return DATA.brands[i];
+    return null;
+  }
+  function courseById(id) {
+    for (var i = 0; i < DATA.courses.length; i++) if (DATA.courses[i].id === id) return DATA.courses[i];
+    return null;
+  }
+  function tierByKey(k) {
+    var t = (DATA.looks && DATA.looks.tiers) || [];
+    for (var i = 0; i < t.length; i++) if (t[i].key === k) return t[i];
+    return null;
+  }
+
+  function stabClass(s) { return "chip chip-" + String(s || "").toLowerCase(); }
+
+  function flightList(d, changed) {
+    var keys = [["speed", "Speed"], ["glide", "Glide"], ["turn", "Turn"], ["fade", "Fade"]];
+    return h("ul", { class: "flight", "aria-label": "Flight numbers" },
+      keys.map(function (k) {
+        return h("li", { class: changed && changed[k[0]] ? "changed" : null },
+          h("span", { class: "n", text: fmtNum(d[k[0]]) }),
+          h("span", { class: "k", text: k[1] }));
+      }));
+  }
+
+  function priceNode(d) {
+    if (d.starter) return h("span", { class: "disc-price", text: "Starter" });
+    return h("span", { class: "disc-price" }, fmtNum(d.price) + " ", h("span", { class: "cur", text: currency() }));
+  }
+
+  function discImg(src, alt, eager) {
+    var s = safeImg(src);
+    return h("span", { class: "disc-pic" },
+      s ? h("img", { src: s, alt: alt, width: 520, height: 312, loading: eager ? "eager" : "lazy", decoding: "async" }) : null);
+  }
+
+  // Link a reward / gift name to its disc when it is one.
+  function rewardNodes(names) {
+    var out = [];
+    names.forEach(function (n, i) {
+      if (i) out.push(", ");
+      var d = discByName(n);
+      out.push(d ? h("a", { href: "#/discs/" + encodeURIComponent(d.id), text: n }) : n);
+    });
+    return out;
+  }
+
+  /* ---------- feedback ---------- */
+
+  function lastSend() {
+    var t = 0;
+    try { t = parseInt(localStorage.getItem(LAST_SEND_KEY) || "0", 10) || 0; } catch (e) { /* storage off */ }
+    return Math.max(t, lastSend.mem || 0);
+  }
+  function markSend() {
+    lastSend.mem = Date.now();
+    try { localStorage.setItem(LAST_SEND_KEY, String(lastSend.mem)); } catch (e) { /* storage off */ }
+  }
+  function savedName() {
+    try { return localStorage.getItem(NAME_KEY) || ""; } catch (e) { return ""; }
+  }
+  function saveName(v) {
+    try { localStorage.setItem(NAME_KEY, v); } catch (e) { /* storage off */ }
+  }
+
+  // Same junk checks as the server: no tags, at most one link.
+  function looksLikeJunk(text) {
+    if (/<\s*\/?\s*(script|a|iframe)\b/i.test(text)) return true;
+    var links = text.match(/(https?:\/\/|www\.)/gi);
+    return !!(links && links.length > 1);
+  }
+
+  function sendFields(fields) {
+    return fetch(FEEDBACK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(fields)
+    });
+  }
+
+  function baseFields() {
+    return {
+      kind: "", item_type: "", item_id: "", item_name: "", vote: "", why: "",
+      request_type: "", title: "", details: "", name: "",
+      game_version: DATA.game_version || "", page: location.hash || "#/", website: ""
+    };
+  }
+
+  function counted(textarea, max) {
+    var c = h("div", { class: "counter", "aria-live": "off" });
+    function upd() { c.textContent = textarea.value.length + " / " + max; }
+    textarea.addEventListener("input", upd);
+    upd();
+    return { node: c, update: upd };
+  }
+
+  var uid = 0;
+  function nextId(p) { uid += 1; return p + "-" + uid; }
+
+  function nameField() {
+    var id = nextId("fb-name");
+    var input = h("input", { type: "text", id: id, name: "name", maxlength: LIMITS.name, autocomplete: "nickname", placeholder: "Shown with your note" });
+    input.value = savedName();
+    return { node: h("div", { class: "field" }, h("label", { for: id, text: "Your name (optional)" }), input), input: input };
+  }
+
+  function honeypot() {
+    var id = nextId("fb-web");
+    var input = h("input", { type: "text", id: id, name: "website", tabindex: "-1", autocomplete: "off" });
+    return { node: h("div", { class: "hp", "aria-hidden": "true" }, h("label", { for: id, text: "Website" }), input), input: input };
+  }
+
+  // Wires the shared submit flow: rate limit, send, status.
+  function submitFlow(form, button, status, collect, onDone) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!FEEDBACK_URL) return;
+      status.className = "fb-status";
+      var fields = collect();
+      if (!fields) return;
+      var wait = SEND_GAP_MS - (Date.now() - lastSend());
+      if (wait > 0) {
+        status.className = "fb-status err";
+        status.textContent = "Please wait " + Math.ceil(wait / 1000) + " s before sending again.";
+        return;
+      }
+      button.disabled = true;
+      status.textContent = "Sending...";
+      markSend();
+      sendFields(fields).then(function () {
+        status.className = "fb-status ok";
+        status.textContent = "Thanks, sent!";
+        saveName(fields.name || "");
+        var others = document.querySelectorAll("input[name='name']");
+        for (var i = 0; i < others.length; i++) if (!others[i].value) others[i].value = fields.name || "";
+        button.textContent = "Send";
+        button.disabled = false;
+        onDone();
+      }, function () {
+        status.className = "fb-status err";
+        status.textContent = "Couldn't send. Check your connection and try again.";
+        button.textContent = "Retry";
+        button.disabled = false;
+        lastSend.mem = 0;
+        try { localStorage.removeItem(LAST_SEND_KEY); } catch (e) { /* storage off */ }
+      });
+    });
+  }
+
+  function offNote() { return FEEDBACK_URL ? null : h("p", { class: "fb-off", text: "Feedback isn't switched on yet" }); }
+
+  function feedbackWidget(item) {
+    var off = !FEEDBACK_URL;
+    var vote = "";
+    var form = h("form", { class: "fb", novalidate: true, "data-off": off ? "true" : "false" });
+    var fs = h("fieldset", { disabled: off });
+    var legendText = "What do you think of " + item.label + "?";
+    var likeBtn = h("button", { type: "button", class: "btn vote-btn vote-like", "aria-pressed": "false" }, "👍 Like");
+    var dislikeBtn = h("button", { type: "button", class: "btn vote-btn vote-dislike", "aria-pressed": "false" }, "👎 Dislike");
+    function setVote(v) {
+      vote = vote === v ? "" : v;
+      likeBtn.setAttribute("aria-pressed", vote === "like" ? "true" : "false");
+      dislikeBtn.setAttribute("aria-pressed", vote === "dislike" ? "true" : "false");
+    }
+    likeBtn.addEventListener("click", function () { setVote("like"); });
+    dislikeBtn.addEventListener("click", function () { setVote("dislike"); });
+
+    var whyId = nextId("fb-why");
+    var why = h("textarea", { id: whyId, name: "why", maxlength: LIMITS.why, rows: 3, placeholder: "What works, what doesn't? (no links please)" });
+    var whyCount = counted(why, LIMITS.why);
+    var nm = nameField();
+    var hp = honeypot();
+    var send = h("button", { type: "submit", class: "btn btn-primary", text: "Send" });
+    var status = h("p", { class: "fb-status", role: "status", "aria-live": "polite" });
+
+    append(fs, [
+      h("legend", { text: legendText }),
+      offNote(),
+      h("div", { class: "vote-row", role: "group", "aria-label": "Your vote" }, likeBtn, dislikeBtn),
+      h("div", { class: "field" }, h("label", { for: whyId, text: "Why?" }), why, whyCount.node),
+      nm.node,
+      hp.node,
+      h("div", { class: "fb-actions" }, send, status)
+    ]);
+    form.appendChild(fs);
+
+    submitFlow(form, send, status, function () {
+      if (!vote) {
+        status.className = "fb-status err";
+        status.textContent = "Pick Like or Dislike first.";
+        likeBtn.focus();
+        return null;
+      }
+      var whyText = why.value.trim().slice(0, LIMITS.why);
+      if (looksLikeJunk(whyText)) {
+        status.className = "fb-status err";
+        status.textContent = "Please leave out links and HTML tags.";
+        return null;
+      }
+      var name = nm.input.value.trim().slice(0, LIMITS.name);
+      var f = baseFields();
+      f.kind = "review";
+      f.item_type = item.type;
+      f.item_id = item.id;
+      f.item_name = item.name;
+      f.vote = vote;
+      f.why = whyText;
+      f.name = name;
+      f.website = hp.input.value;
+      return f;
+    }, function () {
+      why.value = "";
+      whyCount.update();
+      vote = "x";
+      setVote("x");
+    });
+    return form;
+  }
+
+  function requestForm() {
+    var off = !FEEDBACK_URL;
+    var form = h("form", { class: "fb", novalidate: true, "data-off": off ? "true" : "false" });
+    var fs = h("fieldset", { disabled: off });
+    var typeId = nextId("rq-type"), titleId = nextId("rq-title"), detId = nextId("rq-details");
+    var type = h("select", { id: typeId, name: "request_type" },
+      REQUEST_TYPES.map(function (t) { return h("option", { value: t[0], text: t[1] }); }));
+    var title = h("input", { type: "text", id: titleId, name: "title", maxlength: LIMITS.title, minlength: LIMITS.titleMin, required: true, placeholder: "In a few words" });
+    var details = h("textarea", { id: detId, name: "details", maxlength: LIMITS.details, rows: 6, placeholder: "Tell us more: what, where, and why you'd like it (no links please)" });
+    var detCount = counted(details, LIMITS.details);
+    var nm = nameField();
+    var hp = honeypot();
+    var send = h("button", { type: "submit", class: "btn btn-primary", text: "Send request" });
+    var status = h("p", { class: "fb-status", role: "status", "aria-live": "polite" });
+
+    append(fs, [
+      h("legend", { text: "Make a request" }),
+      offNote(),
+      h("div", { class: "field" }, h("label", { for: typeId, text: "Type" }), type),
+      h("div", { class: "field" }, h("label", { for: titleId, text: "Short title" }), title),
+      h("div", { class: "field" }, h("label", { for: detId, text: "Details" }), details, detCount.node),
+      nm.node,
+      hp.node,
+      h("div", { class: "fb-actions" }, send, status)
+    ]);
+    form.appendChild(fs);
+
+    submitFlow(form, send, status, function () {
+      var t = title.value.trim().slice(0, LIMITS.title);
+      if (t.length < LIMITS.titleMin) {
+        status.className = "fb-status err";
+        status.textContent = "Give your request a short title (at least " + LIMITS.titleMin + " characters).";
+        title.focus();
+        return null;
+      }
+      var d = details.value.trim().slice(0, LIMITS.details);
+      if (looksLikeJunk(t) || looksLikeJunk(d)) {
+        status.className = "fb-status err";
+        status.textContent = "Please leave out links and HTML tags.";
+        return null;
+      }
+      var name = nm.input.value.trim().slice(0, LIMITS.name);
+      var f = baseFields();
+      f.kind = "request";
+      f.request_type = type.value;
+      f.title = t;
+      f.details = d;
+      f.name = name;
+      f.website = hp.input.value;
+      return f;
+    }, function () {
+      title.value = "";
+      details.value = "";
+      detCount.update();
+    });
+    return form;
+  }
+
+  /* ---------- modal ---------- */
+
+  function openModal(content, titleText) {
+    clear(modalBody);
+    append(modalBody, content);
+    if (titleText) modal.setAttribute("aria-label", titleText);
+    if (!modal.open) {
+      if (typeof modal.showModal === "function") modal.showModal();
+      else modal.setAttribute("open", "");
+    }
+    var inner = modal.querySelector(".modal-inner");
+    if (inner) inner.scrollTop = 0;
+  }
+  function closeModal() {
+    if (!modal.open) return;
+    if (typeof modal.close === "function") modal.close();
+    else { modal.removeAttribute("open"); onModalClosed(); }
+  }
+  function onModalClosed() {
+    clear(modalBody);
+    var r = parseRoute();
+    if (r.page === "discs" && r.id) {
+      if (modalFromApp) { modalFromApp = false; history.back(); }
+      else history.replaceState(null, "", "#/discs");
+    }
+  }
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  modal.addEventListener("close", onModalClosed);
+  modal.addEventListener("click", function (ev) { if (ev.target === modal) closeModal(); });
+
+  /* ---------- pages ---------- */
+
+  function pageHead(title, lead) {
+    return [h("h1", { tabindex: "-1", text: title }), lead ? h("p", { class: "lead", text: lead }) : null];
+  }
+
+  function renderHome() {
+    var d = DATA;
+    var playable = d.courses.filter(function (c) { return c.playable; }).length;
+    var holes = d.courses.reduce(function (a, c) { return a + c.holes.length; }, 0);
+    var cards = [
+      ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
+      ["#/looks", "Looks", "Colours, finishes, foils and stamps, and the four rarity tiers."],
+      ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
+      ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
+      ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + " and the discs they give."],
+      ["#/requests", "Requests", "Ask for a feature, a disc, a hole type or a course."]
+    ];
+    var gen = "";
+    if (d.generated) {
+      var dt = new Date(d.generated);
+      if (!isNaN(dt.getTime())) gen = dt.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    }
+    return [
+      h("section", { class: "hero" },
+        h("h1", { tabindex: "-1", text: "Disc Golf Party" }),
+        h("p", { class: "lead", text: "A disc golf game you play with friends. This is the playtest guide: every disc, look, course and achievement in the current build, straight from the game." }),
+        h("p", { class: "muted" }, "Data from game version ", h("strong", { text: d.game_version || "?" }), gen ? " (" + gen + ")." : ".")),
+      h("div", { class: "grid home-cards" },
+        cards.map(function (c) {
+          return h("a", { class: "home-card", href: c[0] }, h("h2", { text: c[1] }), h("p", { text: c[2] }));
+        })),
+      h("section", { class: "cta", "aria-labelledby": "cta-title" },
+        h("h2", { id: "cta-title", text: "Tell us what you think" }),
+        h("p", { text: "You're playtesting, so your opinion shapes the game. Every disc, course and hole in this guide has a Like / Dislike button and a box to say why." }),
+        h("ul", {},
+          h("li", { text: "Like something? Say what makes it fun, so it stays that way." }),
+          h("li", { text: "Dislike something? Say what feels wrong: too hard, too easy, unfair, boring, confusing." }),
+          h("li", { text: "Want something new? Send a request: a feature, a disc, a hole type or a whole course." })),
+        h("p", { class: "muted small", text: "Everything sent is read by the developer." }),
+        h("div", { class: "fb-actions" },
+          h("a", { class: "btn btn-primary", href: "#/discs", text: "Rate the discs" }),
+          h("a", { class: "btn", href: "#/courses", text: "Rate the courses and holes" }),
+          h("a", { class: "btn", href: "#/requests", text: "Make a request" })))
+    ];
+  }
+
+  /* --- discs --- */
+
+  function sortedDiscs() {
+    var s = discState;
+    var q = s.q.trim().toLowerCase();
+    var brandOrder = {};
+    DATA.brands.forEach(function (b, i) { brandOrder[b.id] = i; });
+    var list = DATA.discs.filter(function (d) {
+      if (s.brand !== "all" && d.brand !== s.brand) return false;
+      if (s.type !== "all" && d.category !== s.type) return false;
+      if (s.stab !== "all" && d.stability !== s.stab) return false;
+      if (q) {
+        var hay = [d.name, d.brand_name, d.category, d.stability, d.unlock].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    function byName(a, b) { return a.name.localeCompare(b.name); }
+    function bySpeed(a, b) { return (a.speed - b.speed) || byName(a, b); }
+    var cmp = {
+      speed: bySpeed,
+      price: function (a, b) { return (a.price - b.price) || bySpeed(a, b); },
+      name: byName,
+      brand: function (a, b) { return ((brandOrder[a.brand] || 0) - (brandOrder[b.brand] || 0)) || bySpeed(a, b); },
+      type: function (a, b) { return (CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category)) || bySpeed(a, b); }
+    }[s.sort] || bySpeed;
+    list.sort(cmp);
+    if (s.desc) list.reverse();
+    return list;
+  }
+
+  function discCard(d) {
+    var brand = brandById(d.brand);
+    var col = safeColor(d.color);
+    return h("a", { class: "disc-card", href: "#/discs/" + encodeURIComponent(d.id), style: col ? { "--disc": col } : null,
+      "aria-label": d.name + ", " + d.brand_name + " " + d.category + (d.guest ? ", guest disc" : "") },
+      discImg(d.img, d.name + " disc", false),
+      d.guest ? h("span", { class: "chip chip-guest guest-tag", text: "Guest" }) : null,
+      h("span", { class: "disc-body" },
+        h("span", { class: "disc-head" },
+          h("span", {},
+            h("span", { class: "disc-name", text: d.name }),
+            h("span", { class: "disc-brand", style: { display: "block" }, text: d.brand_name })),
+          priceNode(d)),
+        h("span", { class: "disc-tags" },
+          h("span", { class: "chip chip-plain", text: d.category }),
+          h("span", { class: stabClass(d.stability), text: d.stability })),
+        flightList(d),
+        h("span", { class: "disc-unlock", text: d.unlock }),
+        brand && brand.trait ? h("span", { class: "disc-trait", text: brand.trait.name + ": " + brand.trait.note }) : null));
+  }
+
+  function selectField(label, id, options, value, onChange) {
+    var sel = h("select", { id: id },
+      options.map(function (o) { return h("option", { value: o[0], text: o[1] }); }));
+    sel.value = value;
+    sel.addEventListener("change", function () { onChange(sel.value); });
+    return h("div", { class: "field" }, h("label", { for: id, text: label }), sel);
+  }
+
+  function renderDiscs() {
+    var grid = h("div", { class: "grid disc-grid", id: "disc-grid" });
+    var count = h("p", { class: "result-count", role: "status", "aria-live": "polite" });
+    function refresh() {
+      var list = sortedDiscs();
+      clear(grid);
+      if (!list.length) grid.appendChild(h("p", { class: "empty-note", text: "No discs match. Try another filter." }));
+      list.forEach(function (d) { grid.appendChild(discCard(d)); });
+      count.textContent = "Showing " + list.length + " of " + plural(DATA.discs.length, "disc", "discs");
+    }
+    var brandOpts = [["all", "All"]].concat(DATA.brands.map(function (b) { return [b.id, b.name]; }));
+    var typeOpts = [["all", "All"]].concat(CATEGORIES.map(function (c) { return [c, c]; }));
+    var stabOpts = [["all", "All"]].concat(STABILITIES.map(function (c) { return [c, c]; }));
+    var sortOpts = [["speed", "By speed"], ["price", "By price"], ["name", "By name"], ["brand", "By brand"], ["type", "By type"]];
+
+    var search = h("input", { type: "search", id: "f-q", placeholder: "Name, brand, unlock...", autocomplete: "off" });
+    search.value = discState.q;
+    search.addEventListener("input", function () { discState.q = search.value; refresh(); });
+
+    var dirBtn = h("button", { type: "button", class: "btn dir-btn" });
+    function setDir() {
+      dirBtn.textContent = discState.desc ? "↓" : "↑";
+      dirBtn.setAttribute("aria-label", discState.desc ? "Descending order (click for ascending)" : "Ascending order (click for descending)");
+      dirBtn.setAttribute("title", discState.desc ? "Descending" : "Ascending");
+    }
+    setDir();
+    dirBtn.addEventListener("click", function () { discState.desc = !discState.desc; setDir(); refresh(); });
+
+    var sortSel = h("select", { id: "f-sort" }, sortOpts.map(function (o) { return h("option", { value: o[0], text: o[1] }); }));
+    sortSel.value = discState.sort;
+    sortSel.addEventListener("change", function () { discState.sort = sortSel.value; refresh(); });
+
+    var filters = h("form", { class: "filters", role: "search", "aria-label": "Filter discs", onsubmit: function (e) { e.preventDefault(); } },
+      h("div", { class: "field" }, h("label", { for: "f-q", text: "Search" }), search),
+      selectField("Brand", "f-brand", brandOpts, discState.brand, function (v) { discState.brand = v; refresh(); }),
+      selectField("Type", "f-type", typeOpts, discState.type, function (v) { discState.type = v; refresh(); }),
+      selectField("Stability", "f-stab", stabOpts, discState.stab, function (v) { discState.stab = v; refresh(); }),
+      h("div", { class: "field" }, h("label", { for: "f-sort", text: "Sort" }), h("div", { class: "sort-row" }, sortSel, dirBtn)));
+
+    var reset = h("button", { type: "button", class: "btn", text: "Clear filters", onclick: function () {
+      discState.brand = "all"; discState.type = "all"; discState.stab = "all"; discState.q = "";
+      discState.sort = "speed"; discState.desc = false;
+      render(true);
+    } });
+
+    refresh();
+    return [
+      pageHead("Discs", "Every mold in the game, with the same filters as the in-game Pro Shop. Tap a disc for the details and to tell us what you think of it."),
+      filters,
+      h("div", { class: "result-bar" }, count, reset),
+      grid
+    ];
+  }
+
+  function discDetail(d) {
+    var brand = brandById(d.brand);
+    var col = safeColor(d.color);
+    var stages = (DATA.wear && DATA.wear.stages) || [];
+    var wornRows = stages.map(function (st) {
+      var w = wornFlight(d.turn, d.fade, st.from);
+      return h("tr", {},
+        h("td", { text: st.name }),
+        h("td", { class: "num", text: fmtNum(st.from) + "%" }),
+        h("td", { class: "num", text: fmtNum(w.turn) }),
+        h("td", { class: "num", text: fmtNum(w.fade) }));
+    });
+    var sold = d.starter ? "Starter disc (everyone has one)"
+      : d.guest ? "Guest disc: only in the Pro Shop on its guest days"
+      : d.for_sale ? "Sold in the Pro Shop once unlocked" : "Not sold in the Pro Shop";
+    return h("div", { class: "disc-detail", style: col ? { "--disc": col } : null },
+      h("h2", { id: "modal-title" }, d.name, " ", d.guest ? h("span", { class: "chip chip-guest", text: "Guest" }) : null),
+      h("div", { class: "detail-top" },
+        discImg(d.img, d.name + " disc", true),
+        h("div", {},
+          h("div", { class: "detail-flight" }, flightList(d)),
+          h("dl", { class: "detail-facts", style: { "margin-top": "14px" } },
+            h("dt", { text: "Brand" }), h("dd", { text: d.brand_name }),
+            h("dt", { text: "Type" }), h("dd", { text: d.category }),
+            h("dt", { text: "Stability" }), h("dd", {}, h("span", { class: stabClass(d.stability), text: d.stability })),
+            h("dt", { text: "Price" }), h("dd", {}, priceNode(d)),
+            h("dt", { text: "Unlock" }), h("dd", { text: d.unlock }),
+            h("dt", { text: "Shop" }), h("dd", { text: sold }),
+            brand && brand.trait ? [h("dt", { text: "Plastic" }), h("dd", { text: brand.trait.name + ": " + brand.trait.note })] : null))),
+      brand && brand.about ? h("p", { class: "muted", style: { "margin-top": "14px" } }, h("strong", { text: d.brand_name + ": " }), brand.about) : null,
+      stages.length ? h("details", { class: "fb-details" },
+        h("summary", { text: "Worn flight numbers" }),
+        h("div", { class: "table-scroll" }, h("table", {},
+          h("thead", {}, h("tr", {}, h("th", { text: "Stage" }), h("th", { class: "num", text: "From wear" }), h("th", { class: "num", text: "Turn" }), h("th", { class: "num", text: "Fade" }))),
+          h("tbody", {}, wornRows))),
+        h("p", { class: "small muted" }, "More on the ", h("a", { href: "#/wear", text: "Wear page" }), ".")) : null,
+      feedbackWidget({ type: "disc", id: d.id, name: d.name, label: d.name }));
+  }
+
+  /* --- looks --- */
+
+  function tierBadge(key) {
+    var t = tierByKey(key);
+    var col = t && safeColor(t.color);
+    return h("span", { class: "badge tier-badge", style: col ? { background: col } : null, text: t ? t.name : key });
+  }
+
+  function renderLooks() {
+    var L = DATA.looks || {};
+    var out = [pageHead("Looks", "Every disc can come in different looks: colours, finishes, patterns, foils and special stamps.")];
+    if (L.same_flight) out.push(h("p", { class: "callout", text: L.same_flight }));
+
+    out.push(h("h2", { text: "Rarity tiers" }));
+    out.push(h("div", { class: "grid tier-ladder" }, (L.tiers || []).map(function (t) {
+      var col = safeColor(t.color);
+      var rule = (L.tier_rules || []).filter(function (r) { return r[0] === t.key; })[0];
+      return h("div", { class: "panel tier-card", style: col ? { "--tier": col } : null },
+        h("h3", {}, tierBadge(t.key)),
+        rule ? h("p", { text: rule[1] }) : null,
+        h("p", { class: "premium", text: "Premium: +" + fmtNum(t.premium) + " " + currency() }));
+    })));
+    if ((L.tier_rules || []).length) {
+      out.push(h("p", { class: "muted small", text: "A look takes the highest tier whose rule it meets, checked from the top:" }));
+      out.push(h("ol", { class: "rules-list small" }, L.tier_rules.map(function (r) {
+        return h("li", {}, tierBadge(r[0]), " ", r[1]);
+      })));
+    }
+
+    out.push(h("h2", { text: "The parts of a look" }));
+    var finishTable = h("table", {},
+      h("thead", {}, h("tr", {}, h("th", { text: "Finish" }), h("th", { text: "Plastic grade" }))),
+      h("tbody", {}, (L.finishes || []).map(function (f) {
+        return h("tr", {}, h("td", { text: f.name }), h("td", { text: f.grade }));
+      })));
+    function chips(list) { return h("ul", { class: "chip-list" }, (list || []).map(function (x) { return h("li", { text: x }); })); }
+    out.push(h("div", { class: "grid parts-grid" },
+      h("div", { class: "panel" }, h("h3", { text: "Finishes" }), finishTable,
+        h("p", { class: "small muted", style: { "margin-top": "8px" } }, "The plastic grade sets how fast a disc wears. See ", h("a", { href: "#/wear", text: "Wear" }), ".")),
+      h("div", { class: "panel" },
+        h("h3", { text: "Patterns" }), chips(L.patterns),
+        h("h3", { style: { "margin-top": "14px" }, text: "Foils" }), chips(L.foils),
+        h("h3", { style: { "margin-top": "14px" }, text: "Editions" }), chips(L.editions))));
+    out.push(h("div", { class: "panel", style: { "margin-top": "16px" } },
+      h("h3", { text: "Colours" }),
+      h("ul", { class: "swatches" }, (L.colors || []).map(function (c) {
+        var col = safeColor(c.hex);
+        return h("li", {}, h("span", { class: "swatch", style: col ? { "--sw": col } : null, "aria-hidden": "true" }), h("span", { text: c.name }));
+      }))));
+
+    out.push(h("h2", { text: "Example looks" }));
+    out.push(h("div", { class: "grid look-grid" }, (L.examples || []).map(function (e) {
+      var t = tierByKey(e.tier);
+      var col = t && safeColor(t.color);
+      return h("figure", { class: "panel look-card", style: { margin: "0", "--tier": col || "var(--line)" } },
+        discImg(e.img, e.disc_name + " in the " + e.name + " look", false),
+        h("figcaption", { class: "look-body" },
+          h("h3", { text: e.name }),
+          h("span", { class: "muted small", text: e.disc_name }),
+          h("span", { class: "disc-tags" }, tierBadge(e.tier), h("span", { class: "chip chip-plain", text: e.grade }))));
+    })));
+    return out;
+  }
+
+  /* --- wear --- */
+
+  function wornFlight(turn, fade, pct) {
+    var W = DATA.wear || {};
+    var stages = W.stages || [];
+    var lim = W.limits || {};
+    var turnMin = typeof lim.turn_min === "number" ? lim.turn_min : -5;
+    var fadeMin = typeof lim.fade_min === "number" ? lim.fade_min : 0;
+    var sumMin = typeof lim.turn_plus_fade_min === "number" ? lim.turn_plus_fade_min : -3;
+    var stage = stages[0] || { name: "", turn: 0, fade: 0, from: 0 };
+    for (var i = 0; i < stages.length; i++) if (stages[i].from <= pct) stage = stages[i];
+    if (stage.turn === 0 && stage.fade === 0) return { turn: turn, fade: fade, stage: stage };
+    var f = Math.max(fade + stage.fade, fadeMin);
+    var t = Math.max(turn + stage.turn, turnMin);
+    if (t + f < sumMin) t = sumMin - f;
+    t = Math.min(t, turn);
+    f = Math.min(f, fade);
+    return { turn: t, fade: f, stage: stage };
+  }
+
+  function wearCalc() {
+    var discs = DATA.discs.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var sel = h("select", { id: "wc-disc" }, discs.map(function (d) {
+      return h("option", { value: d.id, text: d.name + " (" + [d.speed, d.glide, d.turn, d.fade].map(fmtNum).join(" / ") + ")" });
+    }));
+    var start = discs.filter(function (d) { return d.id === "danger_noodle"; })[0] || discs[0];
+    if (start) sel.value = start.id;
+    var range = h("input", { type: "range", id: "wc-pct", min: 0, max: 100, step: 1, value: 60, "aria-label": "Wear percent (slider)" });
+    var num = h("input", { type: "number", id: "wc-pct-n", min: 0, max: 100, step: 1, value: 60 });
+    var stageOut = h("p", { class: "calc-stage", "aria-live": "polite" });
+    var printedBox = h("div");
+    var wornBox = h("div");
+    var note = h("p", { class: "small muted" });
+
+    function update(src) {
+      var pct = parseFloat(src === "num" ? num.value : range.value);
+      if (isNaN(pct)) pct = 0;
+      pct = Math.max(0, Math.min(100, pct));
+      if (src === "num") range.value = String(pct); else num.value = String(pct);
+      var d = discById(sel.value);
+      if (!d) return;
+      var w = wornFlight(d.turn, d.fade, pct);
+      stageOut.textContent = (w.stage.name || "") + " at " + fmtNum(pct) + "% wear";
+      clear(printedBox); printedBox.appendChild(flightList(d));
+      var worn = { speed: d.speed, glide: d.glide, turn: w.turn, fade: w.fade };
+      clear(wornBox); wornBox.appendChild(flightList(worn, { turn: w.turn !== d.turn, fade: w.fade !== d.fade }));
+      note.textContent = (w.turn === d.turn && w.fade === d.fade)
+        ? "No change at this stage: it flies like the numbers printed on it."
+        : "Turn " + fmtNum(d.turn) + " → " + fmtNum(w.turn) + ", fade " + fmtNum(d.fade) + " → " + fmtNum(w.fade) + ". Speed and glide never change.";
+    }
+    sel.addEventListener("change", function () { update("range"); });
+    range.addEventListener("input", function () { update("range"); });
+    num.addEventListener("input", function () { update("num"); });
+    update("range");
+
+    return h("div", { class: "panel calc" },
+      h("div", { class: "calc-controls" },
+        h("h3", { text: "Worn numbers calculator" }),
+        h("div", { class: "field" }, h("label", { for: "wc-disc", text: "Disc" }), sel),
+        h("div", { class: "field" }, h("label", { for: "wc-pct-n", text: "Wear %" }), h("div", { class: "range-row" }, range, num))),
+      h("div", { class: "calc-out" },
+        stageOut,
+        h("div", { class: "calc-compare" },
+          h("span", { class: "lbl", text: "Printed" }), printedBox,
+          h("span", { class: "lbl", text: "Worn" }), wornBox),
+        note));
+  }
+
+  function renderWear() {
+    var W = DATA.wear || {};
+    var out = [pageHead("Wear", "Discs wear as you play real rounds. Worn discs turn more and fade less.")];
+    if ((W.rules || []).length) {
+      out.push(h("div", { class: "panel" }, h("h2", { style: { "margin-top": "0" }, text: "How wear works" }),
+        h("ul", { class: "rules-list" }, W.rules.map(function (r) { return h("li", { text: r }); }))));
+    }
+
+    out.push(h("h2", { text: "Try it" }));
+    out.push(wearCalc());
+
+    out.push(h("h2", { text: "Wear stages" }));
+    out.push(h("div", { class: "panel table-scroll" }, h("table", {},
+      h("thead", {}, h("tr", {}, h("th", { class: "num", text: "From" }), h("th", { text: "Stage" }), h("th", { class: "num", text: "Turn change" }), h("th", { class: "num", text: "Fade change" }))),
+      h("tbody", {}, (W.stages || []).map(function (s) {
+        return h("tr", {}, h("td", { class: "num", text: fmtNum(s.from) + "%" }), h("td", { text: s.name }), h("td", { class: "num", text: fmtSigned(s.turn) }), h("td", { class: "num", text: fmtSigned(s.fade) }));
+      })))));
+    if (W.limits) {
+      out.push(h("p", { class: "small muted", text: "Limits: fade never below " + fmtNum(W.limits.fade_min) + ", turn never below " + fmtNum(W.limits.turn_min) + ", turn + fade never below " + fmtNum(W.limits.turn_plus_fade_min) + ". A worn disc never gets less understable than it started." }));
+    }
+    if ((W.warn_at || []).length) {
+      out.push(h("p", { class: "small muted", text: "Wear warnings at: " + W.warn_at.map(function (x) { return fmtNum(x) + "%"; }).join(" and ") + "." }));
+    }
+
+    out.push(h("h2", { text: "Plastic grades" }));
+    out.push(h("div", { class: "panel table-scroll" }, h("table", {},
+      h("thead", {}, h("tr", {}, h("th", { text: "Grade" }), h("th", { text: "Finishes" }), h("th", { class: "num", text: "Crack chance at 100%" }))),
+      h("tbody", {}, (W.grades || []).map(function (g) {
+        return h("tr", {}, h("td", { text: g.name }), h("td", { text: (g.finishes || []).join(", ") }), h("td", { class: "num", text: fmtNum(Math.round(g.crack_chance * 1000) / 10) + "%" }));
+      })))));
+    out.push(h("p", { class: "small muted", text: "Crack chance is per hard hit once a disc is at 100% wear." }));
+
+    var gradeNames = (W.grades || []).map(function (g) { return g.name; });
+    out.push(h("h2", { text: "Wear per event" }));
+    out.push(h("div", { class: "panel table-scroll" }, h("table", {},
+      h("thead", {}, h("tr", {}, h("th", { text: "Event" }),
+        [0, 1, 2].map(function (i) { return h("th", { class: "num", text: gradeNames[i] || ["Base", "Mid-grade", "Premium"][i] }); }))),
+      h("tbody", {}, (W.events || []).map(function (e) {
+        return h("tr", {}, h("td", { text: e.name }), (e.pct || []).map(function (p) { return h("td", { class: "num", text: fmtNum(p) + "%" }); }));
+      })))));
+    out.push(h("p", { class: "small muted", text: "Percentage points of wear added each time." }));
+
+    out.push(h("h2", { text: "Found discs" }));
+    out.push(h("div", { class: "panel" },
+      h("p", { text: "Found discs wear " + fmtNum(W.found_rate) + "× as fast as base plastic, and crack for certain when they reach 100%." }),
+      (W.found_words || []).length ? h("div", {}, "Found discs are described as: ", h("ul", { class: "chip-list", style: { "margin-top": "6px" } }, W.found_words.map(function (w) { return h("li", { text: w }); }))) : null));
+    return out;
+  }
+
+  /* --- courses --- */
+
+  function layoutList(c) {
+    return h("ul", { class: "layouts" }, c.layouts.map(function (l) {
+      return h("li", {},
+        h("span", { class: "lname", text: l.name }),
+        h("span", { class: "lmeta", text: plural(l.holes.length, "hole", "holes") + ", par " + l.par }),
+        l.rewards && l.rewards.length ? h("span", { style: { display: "block" } }, "Finishing it unlocks: ", rewardNodes(l.rewards)) : null);
+    }));
+  }
+
+  function renderCourses() {
+    return [
+      pageHead("Courses", "Every course and its layouts. Open a playable course to see each hole's map and rate the holes."),
+      h("div", { class: "grid course-grid" }, DATA.courses.map(function (c) {
+        var soon = c.coming_soon || !c.playable;
+        return h("article", { class: "panel course-card" + (soon ? " soon" : "") },
+          h("div", { class: "course-badges" },
+            h("span", { class: "badge level-badge", text: c.level }),
+            soon ? h("span", { class: "badge chip-soon", text: "Coming soon" }) : null),
+          h("h2", { text: c.name }),
+          h("p", { class: "muted", style: { margin: "0" }, text: c.about }),
+          layoutList(c),
+          !soon && c.holes.length ? h("a", { class: "btn btn-primary", href: "#/courses/" + encodeURIComponent(c.id), text: "See the " + c.holes.length + " holes" }) : null);
+      }))
+    ];
+  }
+
+  function holeName(c, hole) { return c.name + " - Hole " + hole.n + " " + hole.name; }
+
+  function showMap(c, hole) {
+    var src = safeImg(hole.img);
+    openModal(h("div", { class: "modal-map" },
+      h("h2", { id: "modal-title", text: "Hole " + hole.n + ": " + hole.name }),
+      h("p", { class: "muted", text: c.name + " - par " + hole.par + ", " + fmtLen(hole.len_m) }),
+      src ? h("img", { src: src, alt: "Map of " + holeName(c, hole), width: 480, height: 800 }) : null), "Hole map");
+  }
+
+  function renderCourse(id) {
+    var c = courseById(id);
+    if (!c) return renderNotFound();
+    var soon = c.coming_soon || !c.playable;
+    var out = [
+      h("a", { class: "back-link", href: "#/courses", text: "← All courses" }),
+      h("div", { class: "course-badges" },
+        h("span", { class: "badge level-badge", text: c.level }),
+        soon ? h("span", { class: "badge chip-soon", text: "Coming soon" }) : null),
+      h("h1", { tabindex: "-1", style: { "margin-top": "8px" }, text: c.name }),
+      h("p", { class: "lead", text: c.about }),
+      h("h2", { text: "Layouts" }),
+      layoutList(c)
+    ];
+    if (soon || !c.holes.length) {
+      out.push(h("p", { class: "callout callout-accent", style: { "margin-top": "16px" }, text: "This course is coming soon. Its holes will show up here once it's playable." }));
+      return out;
+    }
+    out.push(feedbackWidget({ type: "course", id: c.id, name: c.name, label: c.name }));
+    out.push(h("h2", { text: "Holes" }));
+    out.push(h("div", { class: "hole-list" }, c.holes.map(function (hole) {
+      var src = safeImg(hole.img);
+      var facts = [
+        h("span", { class: "fact" }, h("b", { text: "Par" }), String(hole.par)),
+        h("span", { class: "fact" }, h("b", { text: "Length" }), fmtLen(hole.len_m))
+      ];
+      if (hole.has_b) {
+        facts.push(h("span", { class: "fact" }, h("b", { text: "B basket" }),
+          "par " + (hole.par_b !== undefined ? hole.par_b : "?") + (typeof hole.len_b_m === "number" ? ", " + fmtLen(hole.len_b_m) : "")));
+      }
+      if (hole.long && typeof hole.len_long_m === "number") {
+        facts.push(h("span", { class: "fact" }, h("b", { text: "Long tee" }), fmtLen(hole.len_long_m)));
+      } else if (c.long_tees_soon) {
+        facts.push(h("span", { class: "fact muted", text: "Long tees coming soon" }));
+      }
+      var nm = holeName(c, hole);
+      return h("article", { class: "panel hole", id: "hole-" + hole.n },
+        src ? h("button", { type: "button", class: "map-btn", "aria-label": "Enlarge the map of hole " + hole.n + ", " + hole.name, onclick: function () { showMap(c, hole); } },
+          h("img", { src: src, alt: "Map of hole " + hole.n + ", " + hole.name, width: 480, height: 800, loading: "lazy", decoding: "async" })) : h("div"),
+        h("div", {},
+          h("h3", {}, h("span", { class: "hole-num", text: "Hole " + hole.n + " " }), hole.name),
+          h("div", { class: "hole-facts" }, facts),
+          h("details", { class: "fb-details" },
+            h("summary", { text: "Rate this hole" }),
+            feedbackWidget({ type: "hole", id: c.id + ":" + hole.n, name: nm, label: "hole " + hole.n + ", " + hole.name }))));
+    })));
+    return out;
+  }
+
+  /* --- achievements --- */
+
+  // Fill a {placeholder} in an achievement's text from the matching disc's
+  // unlock line ("Earn <name> (<how>) to unlock"), if there is one.
+  function achievementHow(a) {
+    var how = a.how || "";
+    if (!/\{[a-z_]+\}/.test(how)) return how;
+    var prefix = "Earn " + a.name + " (";
+    for (var i = 0; i < DATA.discs.length; i++) {
+      var u = DATA.discs[i].unlock || "";
+      if (u.indexOf(prefix) === 0) {
+        var end = u.lastIndexOf(")");
+        if (end > prefix.length) {
+          var s = u.slice(prefix.length, end);
+          return s.charAt(0).toUpperCase() + s.slice(1);
+        }
+      }
+    }
+    return how.replace(/\{[a-z_]+\}/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function renderAchievements() {
+    return [
+      pageHead("Achievements", "What to do to earn each one, and the disc it unlocks."),
+      h("ul", { class: "ach-list" }, DATA.achievements.map(function (a) {
+        return h("li", { class: "panel ach" },
+          h("h3", { text: a.name }),
+          h("p", { text: achievementHow(a) }),
+          h("p", { class: "gives" }, h("strong", { text: "Gives: " }),
+            a.gives && a.gives.length ? rewardNodes(a.gives) : h("span", { class: "muted", text: "no disc" })));
+      }))
+    ];
+  }
+
+  /* --- requests --- */
+
+  function renderRequests() {
+    return [
+      pageHead("Requests", "Something you'd love to see in Disc Golf Party? A feature, a new disc, a type of hole, a whole course? Tell us here."),
+      h("p", { text: "Requests are read by the developer. Not every idea makes it in, but every one is read. One idea per request works best." }),
+      h("div", { class: "req-form" }, requestForm())
+    ];
+  }
+
+  function renderNotFound() {
+    return [pageHead("Not found", "That page isn't in the guide."), h("a", { class: "btn", href: "#/", text: "Go home" })];
+  }
+
+  /* ---------- router ---------- */
+
+  function parseRoute() {
+    var hash = location.hash.replace(/^#\/?/, "");
+    var parts = hash.split("/").filter(Boolean).map(function (p) {
+      try { return decodeURIComponent(p); } catch (e) { return p; }
+    });
+    return { page: parts[0] || "home", id: parts[1] || null };
+  }
+
+  var TITLES = { home: "Home", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+
+  function setTabs(page) {
+    var links = document.querySelectorAll(".tabs a");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("data-route") === page) links[i].setAttribute("aria-current", "page");
+      else links[i].removeAttribute("aria-current");
+    }
+  }
+
+  function render(force) {
+    if (!DATA) return;
+    var r = parseRoute();
+    var pageKey = r.page + (r.page === "courses" && r.id ? "/" + r.id : "");
+
+    // Opening or closing a disc only touches the modal, not the grid.
+    if (r.page === "discs") {
+      if (lastPage !== "discs" || force) {
+        mount(renderDiscs(), "discs", "Discs");
+      }
+      if (r.id) {
+        var d = discById(r.id);
+        if (d) { openModal(discDetail(d), d.name); document.title = d.name + " - Disc Golf Party Guide"; }
+        else { history.replaceState(null, "", "#/discs"); closeModal(); }
+      } else {
+        if (modal.open) { modalFromApp = false; closeModal(); }
+        document.title = "Discs - Disc Golf Party Guide";
+      }
+      return;
+    }
+    if (modal.open) { modalFromApp = false; closeModal(); }
+    if (pageKey === lastPage && !force) return;
+
+    var content, title;
+    switch (r.page) {
+      case "home": content = renderHome(); title = null; break;
+      case "looks": content = renderLooks(); title = "Looks"; break;
+      case "wear": content = renderWear(); title = "Wear"; break;
+      case "courses":
+        if (r.id) { var c = courseById(r.id); content = renderCourse(r.id); title = c ? c.name : "Not found"; }
+        else { content = renderCourses(); title = "Courses"; }
+        break;
+      case "achievements": content = renderAchievements(); title = "Achievements"; break;
+      case "requests": content = renderRequests(); title = "Requests"; break;
+      default: content = renderNotFound(); title = "Not found";
+    }
+    mount(content, pageKey, title);
+    setTabs(TITLES[r.page] ? r.page : null);
+  }
+
+  function mount(content, pageKey, title) {
+    clear(main);
+    append(main, content);
+    lastPage = pageKey;
+    setTabs(pageKey.split("/")[0]);
+    document.title = (title ? title + " - " : "") + "Disc Golf Party Guide";
+    if (!firstRender) {
+      window.scrollTo(0, 0);
+      var h1 = main.querySelector("h1");
+      if (h1) h1.focus({ preventScroll: true });
+    }
+    firstRender = false;
+  }
+
+  // Disc cards push a history entry so Back closes the panel.
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[href^='#/discs/']");
+    if (a && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.button === 0) modalFromApp = true;
+  });
+
+  window.addEventListener("hashchange", function () { render(false); });
+
+  /* ---------- start ---------- */
+
+  function showError(msg) {
+    clear(main);
+    main.appendChild(h("div", { class: "error-box", role: "alert" },
+      h("h1", { text: "The guide couldn't load" }),
+      h("p", { text: msg })));
+  }
+
+  fetch("data/guide.json", { cache: "no-cache" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (json) {
+      DATA = json;
+      ["brands", "discs", "courses", "achievements"].forEach(function (k) { if (!Array.isArray(DATA[k])) DATA[k] = []; });
+      var vt = document.getElementById("version-tag");
+      if (vt && DATA.game_version) vt.textContent = "Game v" + DATA.game_version;
+      var fd = document.getElementById("footer-data");
+      if (fd && DATA.game_version) fd.textContent = "Data from game version " + DATA.game_version + ".";
+      render(true);
+    })
+    .catch(function (e) {
+      showError("Please refresh the page. (" + (e && e.message ? e.message : "unknown error") + ")");
+    });
+})();

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disc Golf Party - Player Guide</title>
+  <meta name="description" content="Player guide for the disc golf game Disc Golf Party: discs, looks, wear, courses and achievements. Tell us what you think.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Disc Golf Party</span>
+          <span class="brand-sub">Player Guide</span>
+        </span>
+      </a>
+      <span class="version-tag" id="version-tag"></span>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Sections">
+    <div class="wrap">
+      <ul class="tabs">
+        <li><a href="#/" data-route="home">Home</a></li>
+        <li><a href="#/discs" data-route="discs">Discs</a></li>
+        <li><a href="#/looks" data-route="looks">Looks</a></li>
+        <li><a href="#/wear" data-route="wear">Wear</a></li>
+        <li><a href="#/courses" data-route="courses">Courses</a></li>
+        <li><a href="#/achievements" data-route="achievements">Achievements</a></li>
+        <li><a href="#/requests" data-route="requests">Requests</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="loading">Loading the guide...</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Disc Golf Party player guide. Everything here comes straight from the game, so it may change between playtest builds.</p>
+      <p id="footer-data"></p>
+    </div>
+  </footer>
+
+  <dialog id="modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

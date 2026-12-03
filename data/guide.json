@@ -1,0 +1,2794 @@
+{
+ "game_version": "0.008.000",
+ "generated": "2026-12-03T12:18:46Z",
+ "currency": "Birdie Bucks",
+ "brands": [
+  {
+   "id": "supernova",
+   "name": "Lodestar Discs",
+   "about": "The old guard: everybody's first disc, on every shelf. Makes the starter pack.",
+   "trait": null
+  },
+  {
+   "id": "crafty_mitten",
+   "name": "Crafty Mitten",
+   "about": "Midwestern workhorses. Bugs, space and Roman gods.",
+   "trait": null
+  },
+  {
+   "id": "static",
+   "name": "Static Discs",
+   "about": "Law and order on the fairway. Dependable, and a little smug about it.",
+   "trait": null
+  },
+  {
+   "id": "longitude",
+   "name": "Longitude 23",
+   "about": "Premium plastic from the far north. Lots of glide; costs a bit more.",
+   "trait": {
+    "name": "Glidey plastic",
+    "note": "+0.5 glide"
+   }
+  },
+  {
+   "id": "frenzy",
+   "name": "Disc Ruckus",
+   "about": "Loud stamps and big promises. Discs with attitude.",
+   "trait": null
+  },
+  {
+   "id": "benchwarmer",
+   "name": "Benchwarmer Labs",
+   "about": "Lab coats and two-tone rims. Science you can throw.",
+   "trait": {
+    "name": "Gyro rim",
+    "note": "steadier in wind"
+   }
+  },
+  {
+   "id": "fikaplast",
+   "name": "Fikaplast",
+   "about": "A tiny Swedish maker. Grippy plastic, never in a hurry.",
+   "trait": {
+    "name": "Grippy plastic",
+    "note": "mistimes forgiven a little"
+   }
+  },
+  {
+   "id": "whiz_kid",
+   "name": "Whiz Kid",
+   "about": "Straight A's. Overachievers.",
+   "trait": null
+  },
+  {
+   "id": "archway",
+   "name": "Archway Putter Co.",
+   "about": "Makes putters. Only putters.",
+   "trait": null
+  },
+  {
+   "id": "eastside",
+   "name": "Eastside Discs",
+   "about": "A small northern workshop of kings, swords and old legends. Floaty plastic.",
+   "trait": null
+  }
+ ],
+ "discs": [
+  {
+   "id": "birdcage",
+   "name": "Birdcage",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Putter",
+   "stability": "Stable",
+   "speed": 2.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 1.0,
+   "price": 0,
+   "starter": true,
+   "guest": false,
+   "for_sale": false,
+   "unlock": "Your starter disc",
+   "color": "#f27979",
+   "img": "img/discs/birdcage.png"
+  },
+  {
+   "id": "your_honor",
+   "name": "Your Honor",
+   "brand": "static",
+   "brand_name": "Static Discs",
+   "category": "Putter",
+   "stability": "Stable",
+   "speed": 2.0,
+   "glide": 4.0,
+   "turn": 0.0,
+   "fade": 1.0,
+   "price": 120,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Play 9 holes to unlock",
+   "color": "#f2d85b",
+   "img": "img/discs/your_honor.png"
+  },
+  {
+   "id": "hocus",
+   "name": "Hocus",
+   "brand": "archway",
+   "brand_name": "Archway Putter Co.",
+   "category": "Putter",
+   "stability": "Stable",
+   "speed": 2.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 2.0,
+   "price": 120,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "In the shop from the start",
+   "color": "#7bf23d",
+   "img": "img/discs/hocus.png"
+  },
+  {
+   "id": "unfiltered",
+   "name": "Unfiltered",
+   "brand": "longitude",
+   "brand_name": "Longitude 23",
+   "category": "Putter",
+   "stability": "Understable",
+   "speed": 3.0,
+   "glide": 3.5,
+   "turn": -1.0,
+   "fade": 1.0,
+   "price": 120,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "In the shop from the start",
+   "color": "#79f2b4",
+   "img": "img/discs/unfiltered.png"
+  },
+  {
+   "id": "a_plus",
+   "name": "A-Plus",
+   "brand": "whiz_kid",
+   "brand_name": "Whiz Kid",
+   "category": "Putter",
+   "stability": "Stable",
+   "speed": 3.0,
+   "glide": 4.0,
+   "turn": 0.0,
+   "fade": 1.0,
+   "price": 120,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn Honor Student (hole three putts from outside the circle in one round) to unlock",
+   "color": "#5bc3f2",
+   "img": "img/discs/a_plus.png"
+  },
+  {
+   "id": "feisty",
+   "name": "Feisty",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Putter",
+   "stability": "Understable",
+   "speed": 3.0,
+   "glide": 4.0,
+   "turn": -2.0,
+   "fade": 0.0,
+   "price": 120,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Hazel Hollow to unlock",
+   "color": "#553df2",
+   "img": "img/discs/feisty.png"
+  },
+  {
+   "id": "moonbeam",
+   "name": "Moonbeam",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Putter",
+   "stability": "Overstable",
+   "speed": 3.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 160,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Ropewalk Green - Front 9 to unlock",
+   "color": "#ee79f2",
+   "img": "img/discs/moonbeam.png"
+  },
+  {
+   "id": "klippa",
+   "name": "Klippa",
+   "brand": "fikaplast",
+   "brand_name": "Fikaplast",
+   "category": "Putter",
+   "stability": "Stable",
+   "speed": 1.0,
+   "glide": 1.0,
+   "turn": 0.0,
+   "fade": 2.0,
+   "price": 200,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Land 20 throws from 100 ft or more within 10 ft of the basket to unlock",
+   "color": "#f25b7a",
+   "img": "img/discs/klippa.png"
+  },
+  {
+   "id": "lag_spike",
+   "name": "Lag Spike",
+   "brand": "benchwarmer",
+   "brand_name": "Benchwarmer Labs",
+   "category": "Putter",
+   "stability": "Understable",
+   "speed": 1.0,
+   "glide": 7.0,
+   "turn": 0.0,
+   "fade": 0.0,
+   "price": 200,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Hole 25 putts from outside the circle (33 ft or more) to unlock",
+   "color": "#f2ad3d",
+   "img": "img/discs/lag_spike.png"
+  },
+  {
+   "id": "truffle_hog",
+   "name": "Truffle Hog",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Approach",
+   "stability": "Overstable",
+   "speed": 4.0,
+   "glide": 1.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 160,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "In the shop from the start",
+   "color": "#bcf279",
+   "img": "img/discs/truffle_hog.png"
+  },
+  {
+   "id": "gambit",
+   "name": "Gambit",
+   "brand": "frenzy",
+   "brand_name": "Disc Ruckus",
+   "category": "Approach",
+   "stability": "Overstable",
+   "speed": 4.0,
+   "glide": 2.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 160,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Firfield Farm - Front 9 to unlock",
+   "color": "#5bf284",
+   "img": "img/discs/gambit.png"
+  },
+  {
+   "id": "twilight",
+   "name": "Twilight",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Approach",
+   "stability": "Overstable",
+   "speed": 4.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 200,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Timber Ridge - Extended 21 to unlock",
+   "color": "#3de0f2",
+   "img": "img/discs/twilight.png"
+  },
+  {
+   "id": "dogfish",
+   "name": "Dogfish",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Midrange",
+   "stability": "Stable",
+   "speed": 4.0,
+   "glide": 4.0,
+   "turn": 0.0,
+   "fade": 2.0,
+   "price": 0,
+   "starter": true,
+   "guest": false,
+   "for_sale": false,
+   "unlock": "Your starter disc",
+   "color": "#7982f2",
+   "img": "img/discs/dogfish.png"
+  },
+  {
+   "id": "dorsal",
+   "name": "Dorsal",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Midrange",
+   "stability": "Understable",
+   "speed": 5.0,
+   "glide": 5.0,
+   "turn": 0.0,
+   "fade": 0.0,
+   "price": 150,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "In the shop from the start",
+   "color": "#cd5bf2",
+   "img": "img/discs/dorsal.png"
+  },
+  {
+   "id": "midlife_crisis",
+   "name": "Midlife Crisis",
+   "brand": "frenzy",
+   "brand_name": "Disc Ruckus",
+   "category": "Midrange",
+   "stability": "Stable",
+   "speed": 5.0,
+   "glide": 5.0,
+   "turn": 0.0,
+   "fade": 1.0,
+   "price": 150,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn Midlife Crisis (play 20 rounds) to unlock",
+   "color": "#f23d88",
+   "img": "img/discs/midlife_crisis.png"
+  },
+  {
+   "id": "space_rock",
+   "name": "Space Rock",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Midrange",
+   "stability": "Understable",
+   "speed": 5.0,
+   "glide": 5.0,
+   "turn": -3.0,
+   "fade": 1.0,
+   "price": 150,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn Moonshot (a throw of 300 ft or more) to unlock",
+   "color": "#f2ab79",
+   "img": "img/discs/space_rock.png"
+  },
+  {
+   "id": "barrel_roll",
+   "name": "Barrel Roll",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Midrange",
+   "stability": "Understable",
+   "speed": 5.0,
+   "glide": 6.0,
+   "turn": -4.0,
+   "fade": 1.0,
+   "price": 150,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Throw 20 tomahawks, thumbers or scoobers to unlock",
+   "color": "#cef25b",
+   "img": "img/discs/barrel_roll.png"
+  },
+  {
+   "id": "hummm",
+   "name": "Hummm",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Midrange",
+   "stability": "Understable",
+   "speed": 5.0,
+   "glide": 4.0,
+   "turn": -1.0,
+   "fade": 1.0,
+   "price": 180,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "In the shop from the start",
+   "color": "#3df249",
+   "img": "img/discs/hummm.png"
+  },
+  {
+   "id": "jinx",
+   "name": "Jinx",
+   "brand": "benchwarmer",
+   "brand_name": "Benchwarmer Labs",
+   "category": "Midrange",
+   "stability": "Understable",
+   "speed": 5.0,
+   "glide": 5.0,
+   "turn": -1.0,
+   "fade": 1.0,
+   "price": 180,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Timber Ridge - Back 9 to unlock",
+   "color": "#79f2e5",
+   "img": "img/discs/jinx.png"
+  },
+  {
+   "id": "alibi",
+   "name": "Alibi",
+   "brand": "static",
+   "brand_name": "Static Discs",
+   "category": "Midrange",
+   "stability": "Stable",
+   "speed": 5.0,
+   "glide": 5.0,
+   "turn": 0.0,
+   "fade": 2.0,
+   "price": 180,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Hazel Hollow to unlock",
+   "color": "#5b85f2",
+   "img": "img/discs/alibi.png"
+  },
+  {
+   "id": "bedrock",
+   "name": "Bedrock",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Midrange",
+   "stability": "Overstable",
+   "speed": 5.0,
+   "glide": 4.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 180,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Play 100 holes to unlock",
+   "color": "#a03df2",
+   "img": "img/discs/bedrock.png"
+  },
+  {
+   "id": "linnea",
+   "name": "Linnea",
+   "brand": "fikaplast",
+   "brand_name": "Fikaplast",
+   "category": "Midrange",
+   "stability": "Understable",
+   "speed": 5.0,
+   "glide": 6.0,
+   "turn": -1.0,
+   "fade": 0.0,
+   "price": 200,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Lagom Park to unlock",
+   "color": "#f279c5",
+   "img": "img/discs/linnea.png"
+  },
+  {
+   "id": "kavat",
+   "name": "Kavat",
+   "brand": "fikaplast",
+   "brand_name": "Fikaplast",
+   "category": "Midrange",
+   "stability": "Stable",
+   "speed": 6.0,
+   "glide": 5.0,
+   "turn": 0.0,
+   "fade": 2.0,
+   "price": 220,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Nordmark Links - Back 9 to unlock",
+   "color": "#f27a5b",
+   "img": "img/discs/kavat.png"
+  },
+  {
+   "id": "spot_on",
+   "name": "Spot On",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Fairway",
+   "stability": "Understable",
+   "speed": 6.0,
+   "glide": 5.0,
+   "turn": -2.0,
+   "fade": 1.0,
+   "price": 0,
+   "starter": true,
+   "guest": false,
+   "for_sale": false,
+   "unlock": "Your starter disc",
+   "color": "#edf23d",
+   "img": "img/discs/spot_on.png"
+  },
+  {
+   "id": "sprinter",
+   "name": "Sprinter",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Fairway",
+   "stability": "Understable",
+   "speed": 6.0,
+   "glide": 4.0,
+   "turn": -2.0,
+   "fade": 2.0,
+   "price": 150,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Throw 10,000 ft in all to unlock",
+   "color": "#8af279",
+   "img": "img/discs/sprinter.png"
+  },
+  {
+   "id": "zirconia",
+   "name": "Zirconia",
+   "brand": "longitude",
+   "brand_name": "Longitude 23",
+   "category": "Fairway",
+   "stability": "Understable",
+   "speed": 8.0,
+   "glide": 6.5,
+   "turn": -3.0,
+   "fade": 1.0,
+   "price": 220,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Timber Ridge - Front 9 to unlock",
+   "color": "#5bf2c3",
+   "img": "img/discs/zirconia.png"
+  },
+  {
+   "id": "early_bird",
+   "name": "Early Bird",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Fairway",
+   "stability": "Stable",
+   "speed": 7.0,
+   "glide": 5.0,
+   "turn": 0.0,
+   "fade": 2.0,
+   "price": 250,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn Early Bird (a birdie or better on the first hole of a round) to unlock",
+   "color": "#3d95f2",
+   "img": "img/discs/early_bird.png"
+  },
+  {
+   "id": "two_under",
+   "name": "Two Under",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Fairway",
+   "stability": "Stable",
+   "speed": 7.0,
+   "glide": 4.0,
+   "turn": -1.0,
+   "fade": 3.0,
+   "price": 250,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn Two Under (an eagle or better on a hole) to unlock",
+   "color": "#a279f2",
+   "img": "img/discs/two_under.png"
+  },
+  {
+   "id": "shieldmaiden",
+   "name": "Shieldmaiden",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Fairway",
+   "stability": "Understable",
+   "speed": 9.0,
+   "glide": 4.0,
+   "turn": -2.0,
+   "fade": 2.0,
+   "price": 250,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Vixen Valley to unlock",
+   "color": "#f25bd9",
+   "img": "img/discs/shieldmaiden.png"
+  },
+  {
+   "id": "coyote_bait",
+   "name": "Coyote Bait",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Fairway",
+   "stability": "Understable",
+   "speed": 9.0,
+   "glide": 5.0,
+   "turn": -4.0,
+   "fade": 1.0,
+   "price": 250,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Throw 100,000 ft in all to unlock",
+   "color": "#f23d3e",
+   "img": "img/discs/coyote_bait.png"
+  },
+  {
+   "id": "skerry",
+   "name": "Skerry",
+   "brand": "longitude",
+   "brand_name": "Longitude 23",
+   "category": "Fairway",
+   "stability": "Understable",
+   "speed": 7.0,
+   "glide": 7.5,
+   "turn": -1.0,
+   "fade": 1.0,
+   "price": 280,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "In the shop from the start",
+   "color": "#f2dd79",
+   "img": "img/discs/skerry.png"
+  },
+  {
+   "id": "f_stop",
+   "name": "F-Stop",
+   "brand": "frenzy",
+   "brand_name": "Disc Ruckus",
+   "category": "Fairway",
+   "stability": "Stable",
+   "speed": 7.0,
+   "glide": 6.0,
+   "turn": 0.0,
+   "fade": 1.0,
+   "price": 280,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "In the shop from the start",
+   "color": "#90f25b",
+   "img": "img/discs/f_stop.png"
+  },
+  {
+   "id": "parole",
+   "name": "Parole",
+   "brand": "static",
+   "brand_name": "Static Discs",
+   "category": "Fairway",
+   "stability": "Stable",
+   "speed": 9.0,
+   "glide": 5.0,
+   "turn": -1.0,
+   "fade": 2.0,
+   "price": 300,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Firfield Farm - Back 9 to unlock",
+   "color": "#3df293",
+   "img": "img/discs/parole.png"
+  },
+  {
+   "id": "spicy_wing",
+   "name": "Spicy Wing",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Fairway",
+   "stability": "Overstable",
+   "speed": 9.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 4.0,
+   "price": 300,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Throw 10,000 ft in all with forehands to unlock",
+   "color": "#79cdf2",
+   "img": "img/discs/spicy_wing.png"
+  },
+  {
+   "id": "koppar",
+   "name": "Koppar",
+   "brand": "fikaplast",
+   "brand_name": "Fikaplast",
+   "category": "Fairway",
+   "stability": "Overstable",
+   "speed": 9.0,
+   "glide": 4.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 320,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Nordmark Links - Front 9 to unlock",
+   "color": "#6f5bf2",
+   "img": "img/discs/koppar.png"
+  },
+  {
+   "id": "party_animal",
+   "name": "Party Animal",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Distance",
+   "stability": "Understable",
+   "speed": 10.0,
+   "glide": 5.0,
+   "turn": -2.0,
+   "fade": 2.0,
+   "price": 350,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Hazel Hollow to unlock",
+   "color": "#eb3df2",
+   "img": "img/discs/party_animal.png"
+  },
+  {
+   "id": "danger_noodle",
+   "name": "Danger Noodle",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Distance",
+   "stability": "Understable",
+   "speed": 11.0,
+   "glide": 6.0,
+   "turn": -5.0,
+   "fade": 1.0,
+   "price": 350,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Timber Ridge to unlock",
+   "color": "#f27993",
+   "img": "img/discs/danger_noodle.png"
+  },
+  {
+   "id": "power_trip",
+   "name": "Power Trip",
+   "brand": "frenzy",
+   "brand_name": "Disc Ruckus",
+   "category": "Distance",
+   "stability": "Overstable",
+   "speed": 10.0,
+   "glide": 4.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 380,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Timber Ridge to unlock",
+   "color": "#f2b85b",
+   "img": "img/discs/power_trip.png"
+  },
+  {
+   "id": "poltergeist",
+   "name": "Poltergeist",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Distance",
+   "stability": "Stable",
+   "speed": 11.0,
+   "glide": 5.0,
+   "turn": -1.0,
+   "fade": 3.0,
+   "price": 400,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Firfield Farm to unlock",
+   "color": "#a2f23d",
+   "img": "img/discs/poltergeist.png"
+  },
+  {
+   "id": "quark",
+   "name": "Quark",
+   "brand": "benchwarmer",
+   "brand_name": "Benchwarmer Labs",
+   "category": "Distance",
+   "stability": "Understable",
+   "speed": 11.0,
+   "glide": 5.0,
+   "turn": -2.0,
+   "fade": 2.0,
+   "price": 400,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Firfield Farm to unlock",
+   "color": "#79f29a",
+   "img": "img/discs/quark.png"
+  },
+  {
+   "id": "poise",
+   "name": "Poise",
+   "brand": "longitude",
+   "brand_name": "Longitude 23",
+   "category": "Distance",
+   "stability": "Stable",
+   "speed": 11.0,
+   "glide": 6.5,
+   "turn": -1.0,
+   "fade": 2.0,
+   "price": 420,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Nordmark Links to unlock",
+   "color": "#5be4f2",
+   "img": "img/discs/poise.png"
+  },
+  {
+   "id": "pluto",
+   "name": "Pluto",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Distance",
+   "stability": "Understable",
+   "speed": 12.0,
+   "glide": 6.0,
+   "turn": -3.0,
+   "fade": 2.0,
+   "price": 480,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Ropewalk Green to unlock",
+   "color": "#3d4af2",
+   "img": "img/discs/pluto.png"
+  },
+  {
+   "id": "honor_roll",
+   "name": "Honor Roll",
+   "brand": "whiz_kid",
+   "brand_name": "Whiz Kid",
+   "category": "Distance",
+   "stability": "Stable",
+   "speed": 12.0,
+   "glide": 6.0,
+   "turn": -1.0,
+   "fade": 3.0,
+   "price": 480,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn Straight A's (a round of 9 or more holes with no bogey) to unlock",
+   "color": "#d479f2",
+   "img": "img/discs/honor_roll.png"
+  },
+  {
+   "id": "dreadnought",
+   "name": "Dreadnought",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Distance",
+   "stability": "Stable",
+   "speed": 12.0,
+   "glide": 5.0,
+   "turn": -1.0,
+   "fade": 3.0,
+   "price": 500,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Granite Gauntlet to unlock",
+   "color": "#f25b9b",
+   "img": "img/discs/dreadnought.png"
+  },
+  {
+   "id": "newton",
+   "name": "Newton",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Distance",
+   "stability": "Overstable",
+   "speed": 12.0,
+   "glide": 5.0,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 500,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish Redwood Summit to unlock",
+   "color": "#f2863d",
+   "img": "img/discs/newton.png"
+  },
+  {
+   "id": "butcher_bird",
+   "name": "Butcher Bird",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Distance",
+   "stability": "Understable",
+   "speed": 13.0,
+   "glide": 6.0,
+   "turn": -2.0,
+   "fade": 2.0,
+   "price": 600,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn Bird Dog (three birdies in a row in a round) to unlock",
+   "color": "#d6f279",
+   "img": "img/discs/butcher_bird.png"
+  },
+  {
+   "id": "hall_monitor",
+   "name": "Hall Monitor",
+   "brand": "static",
+   "brand_name": "Static Discs",
+   "category": "Distance",
+   "stability": "Stable",
+   "speed": 13.0,
+   "glide": 5.0,
+   "turn": -1.0,
+   "fade": 2.0,
+   "price": 600,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Earn By the Book (an 18-hole round with no penalty throw) to unlock",
+   "color": "#5bf264",
+   "img": "img/discs/hall_monitor.png"
+  },
+  {
+   "id": "trebuchet",
+   "name": "Trebuchet",
+   "brand": "longitude",
+   "brand_name": "Longitude 23",
+   "category": "Distance",
+   "stability": "Overstable",
+   "speed": 14.0,
+   "glide": 4.5,
+   "turn": 0.0,
+   "fade": 3.0,
+   "price": 700,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Finish every Extended layout (3) to unlock",
+   "color": "#3df2de",
+   "img": "img/discs/trebuchet.png"
+  },
+  {
+   "id": "cornerstone",
+   "name": "Cornerstone",
+   "brand": "longitude",
+   "brand_name": "Longitude 23",
+   "category": "Putter",
+   "stability": "Understable",
+   "speed": 2.0,
+   "glide": 5.5,
+   "turn": -1.0,
+   "fade": 1.0,
+   "price": 180,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days",
+   "color": "#799cf2",
+   "img": "img/discs/cornerstone.png"
+  },
+  {
+   "id": "dirty_snowball",
+   "name": "Dirty Snowball",
+   "brand": "crafty_mitten",
+   "brand_name": "Crafty Mitten",
+   "category": "Approach",
+   "stability": "Understable",
+   "speed": 4.0,
+   "glide": 5.0,
+   "turn": -2.0,
+   "fade": 1.0,
+   "price": 220,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days",
+   "color": "#ad5bf2",
+   "img": "img/discs/dirty_snowball.png"
+  },
+  {
+   "id": "freak_show",
+   "name": "Freak Show",
+   "brand": "frenzy",
+   "brand_name": "Disc Ruckus",
+   "category": "Midrange",
+   "stability": "Overstable",
+   "speed": 5.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 4.0,
+   "price": 240,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days",
+   "color": "#f23daf",
+   "img": "img/discs/freak_show.png"
+  },
+  {
+   "id": "netherworld",
+   "name": "Netherworld",
+   "brand": "eastside",
+   "brand_name": "Eastside Discs",
+   "category": "Fairway",
+   "stability": "Understable",
+   "speed": 7.0,
+   "glide": 6.0,
+   "turn": -3.0,
+   "fade": 1.0,
+   "price": 320,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days",
+   "color": "#f29179",
+   "img": "img/discs/netherworld.png"
+  },
+  {
+   "id": "scimitar",
+   "name": "Scimitar",
+   "brand": "longitude",
+   "brand_name": "Longitude 23",
+   "category": "Fairway",
+   "stability": "Stable",
+   "speed": 8.0,
+   "glide": 5.5,
+   "turn": -1.0,
+   "fade": 2.0,
+   "price": 340,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days",
+   "color": "#eef25b",
+   "img": "img/discs/scimitar.png"
+  },
+  {
+   "id": "boogeyman",
+   "name": "Boogeyman",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Distance",
+   "stability": "Overstable",
+   "speed": 10.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 5.0,
+   "price": 480,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days (Finish 6 different layouts to unlock)",
+   "color": "#57f23d",
+   "img": "img/discs/boogeyman.png"
+  },
+  {
+   "id": "tiny_arms",
+   "name": "Tiny Arms",
+   "brand": "supernova",
+   "brand_name": "Lodestar Discs",
+   "category": "Distance",
+   "stability": "Overstable",
+   "speed": 11.0,
+   "glide": 4.0,
+   "turn": 0.0,
+   "fade": 4.0,
+   "price": 520,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days (Finish 6 different layouts to unlock)",
+   "color": "#79f2cb",
+   "img": "img/discs/tiny_arms.png"
+  },
+  {
+   "id": "extra_credit",
+   "name": "Extra Credit",
+   "brand": "whiz_kid",
+   "brand_name": "Whiz Kid",
+   "category": "Distance",
+   "stability": "Understable",
+   "speed": 13.0,
+   "glide": 5.0,
+   "turn": -3.0,
+   "fade": 2.0,
+   "price": 560,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days (Finish 6 different layouts to unlock)",
+   "color": "#5ba5f2",
+   "img": "img/discs/extra_credit.png"
+  },
+  {
+   "id": "mojo",
+   "name": "Mojo",
+   "brand": "archway",
+   "brand_name": "Archway Putter Co.",
+   "category": "Putter",
+   "stability": "Understable",
+   "speed": 2.0,
+   "glide": 3.0,
+   "turn": 0.0,
+   "fade": 0.0,
+   "price": 140,
+   "starter": false,
+   "guest": false,
+   "for_sale": true,
+   "unlock": "Hole 10 putts from outside the circle (33 ft or more) to unlock",
+   "color": "#793df2",
+   "img": "img/discs/mojo.png"
+  },
+  {
+   "id": "abracadabra",
+   "name": "Abracadabra",
+   "brand": "archway",
+   "brand_name": "Archway Putter Co.",
+   "category": "Putter",
+   "stability": "Understable",
+   "speed": 2.0,
+   "glide": 3.0,
+   "turn": -1.0,
+   "fade": 0.0,
+   "price": 180,
+   "starter": false,
+   "guest": true,
+   "for_sale": false,
+   "unlock": "A guest disc: in the Pro Shop on its guest days",
+   "color": "#f279df",
+   "img": "img/discs/abracadabra.png"
+  }
+ ],
+ "looks": {
+  "finishes": [
+   {
+    "key": "solid",
+    "name": "Solid",
+    "grade": "Base plastic"
+   },
+   {
+    "key": "flake",
+    "name": "Metal Flake",
+    "grade": "Premium plastic"
+   },
+   {
+    "key": "clear",
+    "name": "Clear",
+    "grade": "Premium plastic"
+   },
+   {
+    "key": "glow",
+    "name": "Glow",
+    "grade": "Mid-grade plastic"
+   }
+  ],
+  "patterns": [
+   "Swirl",
+   "Halo",
+   "Burst",
+   "Tie-Dye"
+  ],
+  "foils": [
+   "Gold Foil",
+   "Silver Foil",
+   "Red Foil",
+   "Blue Foil",
+   "Holo Foil"
+  ],
+  "editions": [
+   "First Run",
+   "Misprint"
+  ],
+  "colors": [
+   {
+    "key": "red",
+    "name": "Red",
+    "hex": "#e02929"
+   },
+   {
+    "key": "orange",
+    "name": "Orange",
+    "hex": "#fa851f"
+   },
+   {
+    "key": "yellow",
+    "name": "Yellow",
+    "hex": "#fadb33"
+   },
+   {
+    "key": "lime",
+    "name": "Lime",
+    "hex": "#9ee633"
+   },
+   {
+    "key": "mint",
+    "name": "Mint",
+    "hex": "#8cf2b8"
+   },
+   {
+    "key": "teal",
+    "name": "Teal",
+    "hex": "#1a9e9e"
+   },
+   {
+    "key": "sky",
+    "name": "Sky",
+    "hex": "#73bffa"
+   },
+   {
+    "key": "navy",
+    "name": "Navy",
+    "hex": "#1f2e7a"
+   },
+   {
+    "key": "purple",
+    "name": "Purple",
+    "hex": "#8547d1"
+   },
+   {
+    "key": "magenta",
+    "name": "Magenta",
+    "hex": "#e033ad"
+   },
+   {
+    "key": "bubblegum",
+    "name": "Bubblegum",
+    "hex": "#fa94cc"
+   },
+   {
+    "key": "coral",
+    "name": "Coral",
+    "hex": "#fa806b"
+   },
+   {
+    "key": "cream",
+    "name": "Cream",
+    "hex": "#f5ebc7"
+   },
+   {
+    "key": "white",
+    "name": "White",
+    "hex": "#f5f5f5"
+   },
+   {
+    "key": "smoke",
+    "name": "Smoke",
+    "hex": "#80858c"
+   },
+   {
+    "key": "charcoal",
+    "name": "Charcoal",
+    "hex": "#29292e"
+   }
+  ],
+  "tiers": [
+   {
+    "key": "common",
+    "name": "Common",
+    "color": "#ccd1cc",
+    "premium": 40
+   },
+   {
+    "key": "uncommon",
+    "name": "Uncommon",
+    "color": "#73e673",
+    "premium": 90
+   },
+   {
+    "key": "rare",
+    "name": "Rare",
+    "color": "#66b3ff",
+    "premium": 180
+   },
+   {
+    "key": "legendary",
+    "name": "Legendary",
+    "color": "#ffb333",
+    "premium": 400
+   }
+  ],
+  "tier_rules": [
+   [
+    "legendary",
+    "A rare finish with a pattern, a Holo Foil, or a First Run or Misprint stamp"
+   ],
+   [
+    "rare",
+    "Metal Flake, Clear or Glow plastic"
+   ],
+   [
+    "uncommon",
+    "A pattern, or a coloured foil"
+   ],
+   [
+    "common",
+    "A new plastic colour"
+   ]
+  ],
+  "same_flight": "A look changes only how the disc looks (and its plastic grade for wear): same mold, same flight numbers.",
+  "examples": [
+   {
+    "disc": "dogfish",
+    "disc_name": "Dogfish",
+    "code": "solid.none.teal.teal.auto.std",
+    "name": "Teal",
+    "tier": "common",
+    "grade": "Base plastic",
+    "img": "img/looks/00.png"
+   },
+   {
+    "disc": "dogfish",
+    "disc_name": "Dogfish",
+    "code": "solid.none.bubblegum.bubblegum.auto.std",
+    "name": "Bubblegum",
+    "tier": "common",
+    "grade": "Base plastic",
+    "img": "img/looks/01.png"
+   },
+   {
+    "disc": "spot_on",
+    "disc_name": "Spot On",
+    "code": "solid.swirl.orange.cream.auto.std",
+    "name": "Swirl Orange / Cream",
+    "tier": "uncommon",
+    "grade": "Base plastic",
+    "img": "img/looks/02.png"
+   },
+   {
+    "disc": "spot_on",
+    "disc_name": "Spot On",
+    "code": "solid.halo.navy.sky.auto.std",
+    "name": "Halo Navy / Sky",
+    "tier": "uncommon",
+    "grade": "Base plastic",
+    "img": "img/looks/03.png"
+   },
+   {
+    "disc": "birdcage",
+    "disc_name": "Birdcage",
+    "code": "solid.burst.purple.yellow.auto.std",
+    "name": "Burst Purple / Yellow",
+    "tier": "uncommon",
+    "grade": "Base plastic",
+    "img": "img/looks/04.png"
+   },
+   {
+    "disc": "birdcage",
+    "disc_name": "Birdcage",
+    "code": "solid.tiedye.magenta.lime.auto.std",
+    "name": "Tie-Dye Magenta / Lime",
+    "tier": "uncommon",
+    "grade": "Base plastic",
+    "img": "img/looks/05.png"
+   },
+   {
+    "disc": "dogfish",
+    "disc_name": "Dogfish",
+    "code": "solid.none.white.white.gold.std",
+    "name": "White, Gold Foil",
+    "tier": "uncommon",
+    "grade": "Base plastic",
+    "img": "img/looks/06.png"
+   },
+   {
+    "disc": "dogfish",
+    "disc_name": "Dogfish",
+    "code": "solid.none.charcoal.charcoal.red.std",
+    "name": "Charcoal, Red Foil",
+    "tier": "uncommon",
+    "grade": "Base plastic",
+    "img": "img/looks/07.png"
+   },
+   {
+    "disc": "spot_on",
+    "disc_name": "Spot On",
+    "code": "flake.none.teal.teal.auto.std",
+    "name": "Metal Flake Teal",
+    "tier": "rare",
+    "grade": "Premium plastic",
+    "img": "img/looks/08.png"
+   },
+   {
+    "disc": "spot_on",
+    "disc_name": "Spot On",
+    "code": "clear.none.sky.sky.auto.std",
+    "name": "Clear Sky",
+    "tier": "rare",
+    "grade": "Premium plastic",
+    "img": "img/looks/09.png"
+   },
+   {
+    "disc": "birdcage",
+    "disc_name": "Birdcage",
+    "code": "glow.none.white.white.auto.std",
+    "name": "Glow White",
+    "tier": "rare",
+    "grade": "Mid-grade plastic",
+    "img": "img/looks/10.png"
+   },
+   {
+    "disc": "dogfish",
+    "disc_name": "Dogfish",
+    "code": "flake.swirl.red.orange.gold.std",
+    "name": "Metal Flake Swirl Red / Orange, Gold Foil",
+    "tier": "legendary",
+    "grade": "Premium plastic",
+    "img": "img/looks/11.png"
+   },
+   {
+    "disc": "spot_on",
+    "disc_name": "Spot On",
+    "code": "solid.none.sky.sky.holo.std",
+    "name": "Sky, Holo Foil",
+    "tier": "legendary",
+    "grade": "Base plastic",
+    "img": "img/looks/12.png"
+   },
+   {
+    "disc": "birdcage",
+    "disc_name": "Birdcage",
+    "code": "solid.none.red.red.auto.first",
+    "name": "First Run Red",
+    "tier": "legendary",
+    "grade": "Base plastic",
+    "img": "img/looks/13.png"
+   },
+   {
+    "disc": "dogfish",
+    "disc_name": "Dogfish",
+    "code": "solid.none.lime.lime.auto.misprint",
+    "name": "Misprint Lime",
+    "tier": "legendary",
+    "grade": "Base plastic",
+    "img": "img/looks/14.png"
+   },
+   {
+    "disc": "birdcage",
+    "disc_name": "Birdcage",
+    "code": "glow.halo.white.sky.holo.std",
+    "name": "Glow Halo White / Sky, Holo Foil",
+    "tier": "legendary",
+    "grade": "Mid-grade plastic",
+    "img": "img/looks/15.png"
+   }
+  ]
+ },
+ "wear": {
+  "grades": [
+   {
+    "key": "base",
+    "name": "Base plastic",
+    "finishes": [
+     "Solid (and the Standard look)"
+    ],
+    "crack_chance": 0.3
+   },
+   {
+    "key": "mid",
+    "name": "Mid-grade plastic",
+    "finishes": [
+     "Glow"
+    ],
+    "crack_chance": 0.15
+   },
+   {
+    "key": "premium",
+    "name": "Premium plastic",
+    "finishes": [
+     "Metal Flake",
+     "Clear"
+    ],
+    "crack_chance": 0.05
+   }
+  ],
+  "stages": [
+   {
+    "from": 0.0,
+    "name": "New",
+    "turn": 0.0,
+    "fade": 0.0
+   },
+   {
+    "from": 25.0,
+    "name": "Seasoned",
+    "turn": -0.5,
+    "fade": 0.0
+   },
+   {
+    "from": 50.0,
+    "name": "Beat-in",
+    "turn": -1.0,
+    "fade": -0.5
+   },
+   {
+    "from": 75.0,
+    "name": "Well-loved",
+    "turn": -2.0,
+    "fade": -1.0
+   }
+  ],
+  "events": [
+   {
+    "key": "throw",
+    "name": "Each throw",
+    "pct": [
+     0.05,
+     0.03,
+     0.015
+    ]
+   },
+   {
+    "key": "putt",
+    "name": "Each putt",
+    "pct": [
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   {
+    "key": "chains",
+    "name": "Hitting the chains",
+    "pct": [
+     0.1,
+     0.05,
+     0.03
+    ]
+   },
+   {
+    "key": "branch",
+    "name": "Leaves and branches",
+    "pct": [
+     0.3,
+     0.2,
+     0.1
+    ]
+   },
+   {
+    "key": "hard",
+    "name": "Trunks, rocks and structures (hard hits)",
+    "pct": [
+     2.0,
+     1.2,
+     0.6
+    ]
+   }
+  ],
+  "found_rate": 2.0,
+  "limits": {
+   "turn_min": -5.0,
+   "fade_min": 0.0,
+   "turn_plus_fade_min": -3.0
+  },
+  "warn_at": [
+   75.0,
+   100.0
+  ],
+  "found_words": [
+   "Beat-in",
+   "Well-worn",
+   "Cracking"
+  ],
+  "rules": [
+   "Only real rounds wear discs: not practice, the lesson or the hole editor.",
+   "Wear runs from 0% (new) to 100%. It moves mostly on hard hits: trunks, rocks and structures.",
+   "The plastic grade (from the look's finish) changes only how fast a disc wears and how likely it is to crack, never its flight.",
+   "A disc at 100% can crack on a hard hit. A cracked disc goes to your Trophy case with its history.",
+   "Found discs wear twice as fast as base plastic and crack for certain when they reach 100%.",
+   "Worn discs turn more and fade less, but never past the limits: fade never below 0, turn never below -5, turn + fade never below -3."
+  ]
+ },
+ "courses": [
+  {
+   "id": "meadows",
+   "name": "Hazel Hollow",
+   "level": "Beginner",
+   "about": "Nine short par 3s through a hazel wood to learn the game on: leafy tunnels, a garden fence and a park road out of bounds, and an open meadow hole near the end.",
+   "playable": true,
+   "coming_soon": false,
+   "long_tees_soon": true,
+   "layouts": [
+    {
+     "id": "meadows",
+     "name": "Hazel Hollow",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 27,
+     "rewards": [
+      "Party Animal",
+      "Feisty",
+      "Alibi"
+     ]
+    }
+   ],
+   "holes": [
+    {
+     "n": 1,
+     "name": "Open Door",
+     "par": 3,
+     "len_m": 47.3,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_01.png"
+    },
+    {
+     "n": 2,
+     "name": "Green Lane",
+     "par": 3,
+     "len_m": 46.2,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_02.png"
+    },
+    {
+     "n": 3,
+     "name": "Downhill Tunnel",
+     "par": 3,
+     "len_m": 50.6,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_03.png"
+    },
+    {
+     "n": 4,
+     "name": "Garden Fence",
+     "par": 3,
+     "len_m": 53.1,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_04.png"
+    },
+    {
+     "n": 5,
+     "name": "Peekaboo",
+     "par": 3,
+     "len_m": 35.6,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_05.png"
+    },
+    {
+     "n": 6,
+     "name": "Hazel Row",
+     "par": 3,
+     "len_m": 44.0,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_06.png"
+    },
+    {
+     "n": 7,
+     "name": "Hollow Bend",
+     "par": 3,
+     "len_m": 61.6,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_07.png"
+    },
+    {
+     "n": 8,
+     "name": "Meadow Turn",
+     "par": 3,
+     "len_m": 104.6,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_08.png"
+    },
+    {
+     "n": 9,
+     "name": "Climb Home",
+     "par": 3,
+     "len_m": 68.2,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/meadows_09.png"
+    }
+   ]
+  },
+  {
+   "id": "lagom",
+   "name": "Lagom Park",
+   "level": "Amateur",
+   "about": "Nine short par 3s over a steep, hilly park meadow: birch groves, baskets on slopes, an island green and almost no out of bounds. A step up from Hazel Hollow.",
+   "playable": false,
+   "coming_soon": true,
+   "long_tees_soon": false,
+   "layouts": [
+    {
+     "id": "lagom",
+     "name": "Lagom Park",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 27,
+     "rewards": [
+      "Linnea"
+     ]
+    }
+   ],
+   "holes": []
+  },
+  {
+   "id": "vixen",
+   "name": "Vixen Valley",
+   "level": "Veteran",
+   "about": "Nine holes over open mountain meadows: out of bounds on most holes, a reservoir and a creek, a long par 5 and two big downhill holes to finish.",
+   "playable": true,
+   "coming_soon": false,
+   "long_tees_soon": false,
+   "layouts": [
+    {
+     "id": "vixen",
+     "name": "Vixen Valley",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 33,
+     "rewards": [
+      "Shieldmaiden"
+     ]
+    }
+   ],
+   "holes": [
+    {
+     "n": 1,
+     "name": "Meadow Drift",
+     "par": 4,
+     "len_m": 176.0,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_01.png",
+     "par_b": 3,
+     "len_b_m": 115.1,
+     "len_long_m": 210.9
+    },
+    {
+     "n": 2,
+     "name": "Fox Den",
+     "par": 3,
+     "len_m": 91.0,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_02.png",
+     "par_b": 3,
+     "len_b_m": 91.9,
+     "len_long_m": 124.5
+    },
+    {
+     "n": 3,
+     "name": "Stone Ring",
+     "par": 3,
+     "len_m": 143.0,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_03.png",
+     "par_b": 3,
+     "len_b_m": 88.1,
+     "len_long_m": 159.9
+    },
+    {
+     "n": 4,
+     "name": "Old Foundation",
+     "par": 3,
+     "len_m": 120.0,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_04.png",
+     "par_b": 3,
+     "len_b_m": 96.3,
+     "len_long_m": 148.7
+    },
+    {
+     "n": 5,
+     "name": "Long Pasture",
+     "par": 5,
+     "len_m": 323.0,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_05.png",
+     "par_b": 5,
+     "len_b_m": 312.8,
+     "len_long_m": 352.0
+    },
+    {
+     "n": 6,
+     "name": "Dam Wall",
+     "par": 4,
+     "len_m": 160.0,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_06.png",
+     "par_b": 3,
+     "len_b_m": 105.2,
+     "len_long_m": 192.5
+    },
+    {
+     "n": 7,
+     "name": "Hay Tunnel",
+     "par": 4,
+     "len_m": 182.2,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_07.png",
+     "par_b": 4,
+     "len_b_m": 156.3,
+     "len_long_m": 210.2
+    },
+    {
+     "n": 8,
+     "name": "Thicket Bend",
+     "par": 3,
+     "len_m": 103.0,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_08.png",
+     "par_b": 3,
+     "len_b_m": 98.7,
+     "len_long_m": 134.0
+    },
+    {
+     "n": 9,
+     "name": "Lodge Return",
+     "par": 4,
+     "len_m": 187.5,
+     "has_b": true,
+     "long": true,
+     "img": "img/holes/vixen_09.png",
+     "par_b": 4,
+     "len_b_m": 149.1,
+     "len_long_m": 219.7
+    }
+   ]
+  },
+  {
+   "id": "ridge",
+   "name": "Timber Ridge",
+   "level": "Veteran",
+   "about": "Eighteen holes of par 3s and 4s, each with water, out of bounds or obstacles to play around.",
+   "playable": false,
+   "coming_soon": true,
+   "long_tees_soon": false,
+   "layouts": [
+    {
+     "id": "ridge",
+     "name": "Timber Ridge",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 62,
+     "rewards": [
+      "Danger Noodle",
+      "Power Trip"
+     ]
+    },
+    {
+     "id": "ridge:f9",
+     "name": "Timber Ridge - Front 9",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 31,
+     "rewards": [
+      "Zirconia"
+     ]
+    },
+    {
+     "id": "ridge:b9",
+     "name": "Timber Ridge - Back 9",
+     "holes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 31,
+     "rewards": [
+      "Jinx"
+     ]
+    },
+    {
+     "id": "ridge:x21",
+     "name": "Timber Ridge - Extended 21",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "par": 72,
+     "rewards": [
+      "Twilight"
+     ]
+    }
+   ],
+   "holes": []
+  },
+  {
+   "id": "firfield",
+   "name": "Firfield Farm",
+   "level": "Veteran",
+   "about": "A rolling farm in the hardwoods: a downhill pond carry to open, a peninsula green, wooded tunnels and big throws over rows of young firs.",
+   "playable": true,
+   "coming_soon": false,
+   "long_tees_soon": true,
+   "layouts": [
+    {
+     "id": "firfield",
+     "name": "Firfield Farm",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 60,
+     "rewards": [
+      "Quark",
+      "Poltergeist"
+     ]
+    },
+    {
+     "id": "firfield:f9",
+     "name": "Firfield Farm - Front 9",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 29,
+     "rewards": [
+      "Gambit",
+      "Retriever"
+     ]
+    },
+    {
+     "id": "firfield:b9",
+     "name": "Firfield Farm - Back 9",
+     "holes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 31,
+     "rewards": [
+      "Parole"
+     ]
+    }
+   ],
+   "holes": [
+    {
+     "n": 1,
+     "name": "Pond Opener",
+     "par": 4,
+     "len_m": 182.3,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_01.png",
+     "par_b": 3,
+     "len_b_m": 114.5
+    },
+    {
+     "n": 2,
+     "name": "Stone Wall",
+     "par": 3,
+     "len_m": 116.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_02.png",
+     "par_b": 3,
+     "len_b_m": 89.4
+    },
+    {
+     "n": 3,
+     "name": "Fence Line",
+     "par": 3,
+     "len_m": 118.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_03.png",
+     "par_b": 3,
+     "len_b_m": 116.7
+    },
+    {
+     "n": 4,
+     "name": "Hollow Drop",
+     "par": 3,
+     "len_m": 83.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_04.png",
+     "par_b": 3,
+     "len_b_m": 86.3
+    },
+    {
+     "n": 5,
+     "name": "Shoreline",
+     "par": 3,
+     "len_m": 80.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_05.png",
+     "par_b": 3,
+     "len_b_m": 97.3
+    },
+    {
+     "n": 6,
+     "name": "Bottleneck",
+     "par": 3,
+     "len_m": 119.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_06.png",
+     "par_b": 3,
+     "len_b_m": 89.7
+    },
+    {
+     "n": 7,
+     "name": "Long Tunnel",
+     "par": 3,
+     "len_m": 117.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_07.png",
+     "par_b": 3,
+     "len_b_m": 115.0
+    },
+    {
+     "n": 8,
+     "name": "The Point",
+     "par": 3,
+     "len_m": 111.0,
+     "has_b": false,
+     "long": false,
+     "img": "img/holes/firfield_08.png"
+    },
+    {
+     "n": 9,
+     "name": "Terrace",
+     "par": 4,
+     "len_m": 180.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_09.png",
+     "par_b": 4,
+     "len_b_m": 151.0
+    },
+    {
+     "n": 10,
+     "name": "The Fort",
+     "par": 3,
+     "len_m": 94.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_10.png",
+     "par_b": 3,
+     "len_b_m": 84.1
+    },
+    {
+     "n": 11,
+     "name": "Farm Bomb",
+     "par": 4,
+     "len_m": 190.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_11.png",
+     "par_b": 3,
+     "len_b_m": 86.5
+    },
+    {
+     "n": 12,
+     "name": "Field Edge",
+     "par": 4,
+     "len_m": 176.4,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_12.png",
+     "par_b": 3,
+     "len_b_m": 109.2
+    },
+    {
+     "n": 13,
+     "name": "High Tee",
+     "par": 3,
+     "len_m": 118.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_13.png",
+     "par_b": 3,
+     "len_b_m": 112.6
+    },
+    {
+     "n": 14,
+     "name": "Long Bank",
+     "par": 3,
+     "len_m": 112.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_14.png",
+     "par_b": 3,
+     "len_b_m": 102.8
+    },
+    {
+     "n": 15,
+     "name": "Valley Run",
+     "par": 3,
+     "len_m": 98.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_15.png",
+     "par_b": 3,
+     "len_b_m": 92.4
+    },
+    {
+     "n": 16,
+     "name": "Marsh Lane",
+     "par": 3,
+     "len_m": 116.0,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_16.png",
+     "par_b": 3,
+     "len_b_m": 78.7
+    },
+    {
+     "n": 17,
+     "name": "Rows and Rise",
+     "par": 4,
+     "len_m": 155.1,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_17.png",
+     "par_b": 4,
+     "len_b_m": 169.6
+    },
+    {
+     "n": 18,
+     "name": "Up to the Barn",
+     "par": 4,
+     "len_m": 158.1,
+     "has_b": true,
+     "long": false,
+     "img": "img/holes/firfield_18.png",
+     "par_b": 3,
+     "len_b_m": 108.3
+    }
+   ]
+  },
+  {
+   "id": "nordmark",
+   "name": "Nordmark Links",
+   "level": "Pro",
+   "about": "An old golf course in forested northern hills: OB-lined fairways, long climbs and drops, water and two island greens.",
+   "playable": false,
+   "coming_soon": true,
+   "long_tees_soon": false,
+   "layouts": [
+    {
+     "id": "nordmark",
+     "name": "Nordmark Links",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 62,
+     "rewards": [
+      "Poise"
+     ]
+    },
+    {
+     "id": "nordmark:f9",
+     "name": "Nordmark Links - Front 9",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 31,
+     "rewards": [
+      "Koppar"
+     ]
+    },
+    {
+     "id": "nordmark:b9",
+     "name": "Nordmark Links - Back 9",
+     "holes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 31,
+     "rewards": [
+      "Kavat"
+     ]
+    }
+   ],
+   "holes": []
+  },
+  {
+   "id": "ropewalk",
+   "name": "Ropewalk Green",
+   "level": "Pro",
+   "about": "A flat lakeside campus where out of bounds is everywhere: roads, rope and lawns, tree corridors, a lake to play around and a moated green.",
+   "playable": false,
+   "coming_soon": true,
+   "long_tees_soon": false,
+   "layouts": [
+    {
+     "id": "ropewalk",
+     "name": "Ropewalk Green",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 68,
+     "rewards": [
+      "Pluto"
+     ]
+    },
+    {
+     "id": "ropewalk:f9",
+     "name": "Ropewalk Green - Front 9",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 32,
+     "rewards": [
+      "Moonbeam"
+     ]
+    },
+    {
+     "id": "ropewalk:b9",
+     "name": "Ropewalk Green - Back 9",
+     "holes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 36,
+     "rewards": [
+      "a course-edition disc look"
+     ]
+    }
+   ],
+   "holes": []
+  },
+  {
+   "id": "redwood",
+   "name": "Redwood Summit",
+   "level": "Pro",
+   "about": "Steep coastal hills: short, technical holes through oak tunnels, ravines and roads out of bounds, finishing with the biggest drop in the game. Three more holes in its Extended layout.",
+   "playable": false,
+   "coming_soon": true,
+   "long_tees_soon": false,
+   "layouts": [
+    {
+     "id": "redwood",
+     "name": "Redwood Summit",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 56,
+     "rewards": [
+      "Newton"
+     ]
+    },
+    {
+     "id": "redwood:f9",
+     "name": "Redwood Summit - Front 9",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 28,
+     "rewards": [
+      "a course-edition disc look"
+     ]
+    },
+    {
+     "id": "redwood:b9",
+     "name": "Redwood Summit - Back 9",
+     "holes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 28,
+     "rewards": [
+      "a course-edition disc look"
+     ]
+    },
+    {
+     "id": "redwood:x21",
+     "name": "Redwood Summit - Extended 21",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "par": 66,
+     "rewards": [
+      "a course-edition disc look"
+     ]
+    }
+   ],
+   "holes": []
+  },
+  {
+   "id": "gauntlet",
+   "name": "Granite Gauntlet",
+   "level": "Pro",
+   "about": "Long holes, tight woods, island greens and carries. Par 3s, 4s and 5s.",
+   "playable": false,
+   "coming_soon": true,
+   "long_tees_soon": false,
+   "layouts": [
+    {
+     "id": "gauntlet",
+     "name": "Granite Gauntlet",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 70,
+     "rewards": [
+      "Dreadnought"
+     ]
+    },
+    {
+     "id": "gauntlet:f9",
+     "name": "Granite Gauntlet - Front 9",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "par": 35,
+     "rewards": [
+      "a course-edition disc look"
+     ]
+    },
+    {
+     "id": "gauntlet:b9",
+     "name": "Granite Gauntlet - Back 9",
+     "holes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "par": 35,
+     "rewards": [
+      "a course-edition disc look"
+     ]
+    },
+    {
+     "id": "gauntlet:x21",
+     "name": "Granite Gauntlet - Extended 21",
+     "holes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "par": 82,
+     "rewards": [
+      "a course-edition disc look"
+     ]
+    }
+   ],
+   "holes": []
+  }
+ ],
+ "achievements": [
+  {
+   "id": "eagle",
+   "name": "Two Under",
+   "how": "An eagle or better on a hole",
+   "gives": [
+    "Two Under"
+   ]
+  },
+  {
+   "id": "clean_card",
+   "name": "Straight A's",
+   "how": "A round of 9 or more holes with no bogey",
+   "gives": [
+    "Honor Roll"
+   ]
+  },
+  {
+   "id": "streak3",
+   "name": "Bird Dog",
+   "how": "Three birdies in a row in a round",
+   "gives": [
+    "Butcher Bird"
+   ]
+  },
+  {
+   "id": "early_bird",
+   "name": "Early Bird",
+   "how": "A birdie or better on the first hole of a round",
+   "gives": [
+    "Early Bird"
+   ]
+  },
+  {
+   "id": "honor_student",
+   "name": "Honor Student",
+   "how": "Hole three putts from outside the circle in one round",
+   "gives": [
+    "A-Plus"
+   ]
+  },
+  {
+   "id": "moonshot",
+   "name": "Moonshot",
+   "how": "A throw of 300 ft or more",
+   "gives": [
+    "Space Rock"
+   ]
+  },
+  {
+   "id": "no_penalty",
+   "name": "By the Book",
+   "how": "An 18-hole round with no penalty throw",
+   "gives": [
+    "Hall Monitor"
+   ]
+  },
+  {
+   "id": "under_par_18",
+   "name": "In the Red",
+   "how": "Finish an 18-hole round under par",
+   "gives": []
+  },
+  {
+   "id": "ace",
+   "name": "Chain Reaction",
+   "how": "An ace (each mold's first ace gives a gold copy of it)",
+   "gives": []
+  },
+  {
+   "id": "beat_pro",
+   "name": "Giant Slayer",
+   "how": "Beat a Pro CPU golfer over 18 holes",
+   "gives": []
+  },
+  {
+   "id": "beat_three",
+   "name": "Top of the Card",
+   "how": "Beat three CPU golfers in one round of 18",
+   "gives": []
+  },
+  {
+   "id": "online_win",
+   "name": "Party Winner",
+   "how": "Win an online round of 9 or more holes",
+   "gives": []
+  },
+  {
+   "id": "marathon",
+   "name": "The Long Way",
+   "how": "Finish an Extended layout",
+   "gives": []
+  },
+  {
+   "id": "halves",
+   "name": "Both Ways",
+   "how": "Finish the Front 9 and the Back 9 of one course",
+   "gives": []
+  },
+  {
+   "id": "nines",
+   "name": "Short Game",
+   "how": "Finish all three 9-hole courses",
+   "gives": []
+  },
+  {
+   "id": "road_trip",
+   "name": "Road Trip",
+   "how": "Finish the full layout of every course",
+   "gives": []
+  },
+  {
+   "id": "collector",
+   "name": "Shelf Stocker",
+   "how": "Own 24 molds",
+   "gives": []
+  },
+  {
+   "id": "midlife",
+   "name": "Midlife Crisis",
+   "how": "Play 20 rounds",
+   "gives": [
+    "Midlife Crisis"
+   ]
+  }
+ ]
+}
