@@ -1,6 +1,6 @@
 {
   "game_version": "0.008.003",
-  "generated": "2026-12-03T21:01:31Z",
+  "generated": "2026-12-03T22:44:36Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -41,7 +41,7 @@
       "name": "Benchwarmer Labs",
       "about": "Lab coats and two-tone rims. Science you can throw.",
       "trait": {
-        "name": "Gyro rim",
+        "name": "Steady rim",
         "note": "steadier in wind"
       }
     },
