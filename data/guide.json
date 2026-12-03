@@ -1,6 +1,6 @@
 {
-  "game_version": "0.008.002",
-  "generated": "2026-12-03T15:38:09Z",
+  "game_version": "0.008.003",
+  "generated": "2026-12-03T21:01:31Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -137,7 +137,7 @@
       "brand": "longitude",
       "brand_name": "Longitude 23",
       "category": "Putter",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 3.0,
       "glide": 3.5,
       "turn": -1.0,
@@ -232,7 +232,7 @@
       "brand": "benchwarmer",
       "brand_name": "Benchwarmer Labs",
       "category": "Putter",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 1.0,
       "glide": 7.0,
       "turn": 0.0,
@@ -327,7 +327,7 @@
       "brand": "supernova",
       "brand_name": "Lodestar Discs",
       "category": "Midrange",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 5.0,
       "glide": 5.0,
       "turn": 0.0,
@@ -403,7 +403,7 @@
       "brand": "crafty_mitten",
       "brand_name": "Crafty Mitten",
       "category": "Midrange",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 5.0,
       "glide": 4.0,
       "turn": -1.0,
@@ -422,7 +422,7 @@
       "brand": "benchwarmer",
       "brand_name": "Benchwarmer Labs",
       "category": "Midrange",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 5.0,
       "glide": 5.0,
       "turn": -1.0,
@@ -650,7 +650,7 @@
       "brand": "longitude",
       "brand_name": "Longitude 23",
       "category": "Fairway",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 7.0,
       "glide": 7.5,
       "turn": -1.0,
@@ -992,7 +992,7 @@
       "brand": "longitude",
       "brand_name": "Longitude 23",
       "category": "Putter",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 2.0,
       "glide": 5.5,
       "turn": -1.0,
@@ -1144,7 +1144,7 @@
       "brand": "archway",
       "brand_name": "Archway Putter Co.",
       "category": "Putter",
-      "stability": "Understable",
+      "stability": "Stable",
       "speed": 2.0,
       "glide": 3.0,
       "turn": 0.0,
@@ -1216,7 +1216,8 @@
     "editions": [
       "First Run",
       "Misprint",
-      "Old Printing"
+      "Old Printing",
+      "Reprint Run"
     ],
     "colors": [
       {
