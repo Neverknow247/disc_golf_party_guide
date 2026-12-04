@@ -808,6 +808,28 @@
     }));
   }
 
+  // The official layouts (each hole set from each tee to each basket), like
+  // the game's layout cards: the patch layout first, a strip of the tee
+  // colour, holes, par, length, and which tees and baskets.
+  var TEE_STRIPS = { Gold: "#f2bf33", Black: "#29292b", White: "#f2f2ee", Blue: "#4d8cf2", Red: "#e64d40", Main: "#59cc59" };
+  function officialList(c, compact) {
+    var list = c.official || [];
+    if (!list.length) return null;
+    var items = list.map(function (o) {
+      var colour = TEE_STRIPS[String(o.name).split(" ")[0]] || "#8c9994";
+      var meta = plural(o.holes, "hole", "holes") + " · par " + o.par + " · " + Math.round(o.len_m * FT_PER_M).toLocaleString("en-US") + " ft";
+      return h("li", { class: "olayout" + (o.patch ? " patch" : "") },
+        h("span", { class: "strip", style: { background: colour } }),
+        h("span", { class: "obody" },
+          h("span", { class: "oname" }, o.name, o.patch ? h("span", { class: "badge patch-badge", text: "Patch" }) : null),
+          h("span", { class: "ometa", text: meta + (compact ? "" : " · " + o.tee + " tees, " + o.basket + " baskets") })));
+    });
+    var out = [h("ul", { class: "olayouts" + (compact ? " compact" : "") }, items)];
+    if (c.patch_soon) out.push(h("p", { class: "small muted", text: "Patch layout: " + c.patch_layout + ", with the long tees (coming soon)." }));
+    else if (!compact) out.push(h("p", { class: "small muted", text: "Rounds on the patch layout earn the course's patch." }));
+    return h("div", {}, out);
+  }
+
   function renderCourses() {
     return [
       pageHead("Courses", "Every course and its layouts. Open a playable course to see each hole's map and rate the holes."),
@@ -819,7 +841,7 @@
             soon ? h("span", { class: "badge chip-soon", text: "Coming soon" }) : null),
           h("h2", { text: c.name }),
           h("p", { class: "muted", style: { margin: "0" }, text: c.about }),
-          layoutList(c),
+          soon ? layoutList(c) : officialList(c, true),
           !soon && c.holes.length ? h("a", { class: "btn btn-primary", href: "#/courses/" + encodeURIComponent(c.id), text: "See the " + c.holes.length + " holes" }) : null);
       }))
     ];
@@ -847,7 +869,9 @@
       h("h1", { tabindex: "-1", style: { "margin-top": "8px" }, text: c.name }),
       h("p", { class: "lead", text: c.about }),
       h("h2", { text: "Layouts" }),
-      layoutList(c)
+      (c.official || []).length ? officialList(c, false) : layoutList(c),
+      (c.official || []).length ? h("h3", { text: "Hole sets" }) : null,
+      (c.official || []).length ? layoutList(c) : null
     ];
     if (soon || !c.holes.length) {
       out.push(h("p", { class: "callout callout-accent", style: { "margin-top": "16px" }, text: "This course is coming soon. Its holes will show up here once it's playable." }));
