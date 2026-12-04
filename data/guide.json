@@ -1,6 +1,6 @@
 {
   "game_version": "0.008.004",
-  "generated": "2026-12-04T00:15:32Z",
+  "generated": "2026-12-04T05:15:13Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -184,7 +184,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Hazel Hollow to unlock",
+      "unlock": "Make 10 birdies to unlock",
       "color": "#553df2",
       "img": "img/discs/feisty.png"
     },
@@ -450,7 +450,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Hazel Hollow to unlock",
+      "unlock": "Play 3 rounds to unlock",
       "color": "#5b85f2",
       "img": "img/discs/alibi.png"
     },
@@ -792,7 +792,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Timber Ridge to unlock",
+      "unlock": "Throw 50,000 ft in all to unlock",
       "color": "#f2b85b",
       "img": "img/discs/power_trip.png"
     },
@@ -811,7 +811,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm to unlock",
+      "unlock": "Earn Back From the Dead (par or better on a hole where you took a penalty throw) to unlock",
       "color": "#a2f23d",
       "img": "img/discs/poltergeist.png"
     },
@@ -1757,9 +1757,7 @@
           ],
           "par": 27,
           "rewards": [
-            "Party Animal",
-            "Feisty",
-            "Alibi"
+            "Party Animal"
           ]
         }
       ],
@@ -1845,7 +1843,21 @@
           "long": false,
           "img": "img/holes/meadows_09.png"
         }
-      ]
+      ],
+      "official": [
+        {
+          "name": "Main",
+          "set": "Full 9",
+          "tee": "short",
+          "basket": "A",
+          "par": 27,
+          "holes": 9,
+          "len_m": 500.5,
+          "patch": true
+        }
+      ],
+      "patch_layout": "Main",
+      "patch_soon": false
     },
     {
       "id": "lagom",
@@ -1876,7 +1888,10 @@
           ]
         }
       ],
-      "holes": []
+      "holes": [],
+      "official": [],
+      "patch_layout": "Short A",
+      "patch_soon": false
     },
     {
       "id": "vixen",
@@ -1960,12 +1975,12 @@
           "n": 5,
           "name": "Long Pasture",
           "par": 5,
-          "len_m": 323.0,
+          "len_m": 323.1,
           "has_b": true,
           "long": true,
           "img": "img/holes/vixen_05.png",
           "par_b": 5,
-          "len_b_m": 312.8,
+          "len_b_m": 312.6,
           "len_long_m": 352.0
         },
         {
@@ -2016,7 +2031,51 @@
           "len_b_m": 149.1,
           "len_long_m": 219.7
         }
-      ]
+      ],
+      "official": [
+        {
+          "name": "Blue A",
+          "set": "Full 9",
+          "tee": "long",
+          "basket": "A",
+          "par": 33,
+          "holes": 9,
+          "len_m": 1741.4,
+          "patch": true
+        },
+        {
+          "name": "White A",
+          "set": "Full 9",
+          "tee": "short",
+          "basket": "A",
+          "par": 33,
+          "holes": 9,
+          "len_m": 1475.2,
+          "patch": false
+        },
+        {
+          "name": "White B",
+          "set": "Full 9",
+          "tee": "short",
+          "basket": "B",
+          "par": 31,
+          "holes": 9,
+          "len_m": 1202.7,
+          "patch": false
+        },
+        {
+          "name": "Blue B",
+          "set": "Full 9",
+          "tee": "long",
+          "basket": "B",
+          "par": 31,
+          "holes": 9,
+          "len_m": 1471.3,
+          "patch": false
+        }
+      ],
+      "patch_layout": "Blue A",
+      "patch_soon": false
     },
     {
       "id": "ridge",
@@ -2052,8 +2111,7 @@
           ],
           "par": 62,
           "rewards": [
-            "Danger Noodle",
-            "Power Trip"
+            "Danger Noodle"
           ]
         },
         {
@@ -2126,7 +2184,10 @@
           ]
         }
       ],
-      "holes": []
+      "holes": [],
+      "official": [],
+      "patch_layout": "Short A",
+      "patch_soon": false
     },
     {
       "id": "firfield",
@@ -2162,8 +2223,7 @@
           ],
           "par": 60,
           "rewards": [
-            "Quark",
-            "Poltergeist"
+            "Quark"
           ]
         },
         {
@@ -2182,8 +2242,7 @@
           ],
           "par": 29,
           "rewards": [
-            "Gambit",
-            "Retriever"
+            "Gambit"
           ]
         },
         {
@@ -2403,7 +2462,71 @@
           "par_b": 3,
           "len_b_m": 108.3
         }
-      ]
+      ],
+      "official": [
+        {
+          "name": "Gold A",
+          "set": "Full 18",
+          "tee": "short",
+          "basket": "A",
+          "par": 60,
+          "holes": 18,
+          "len_m": 2302.6,
+          "patch": false
+        },
+        {
+          "name": "Gold B",
+          "set": "Full 18",
+          "tee": "short",
+          "basket": "B",
+          "par": 56,
+          "holes": 18,
+          "len_m": 1894.3,
+          "patch": false
+        },
+        {
+          "name": "Gold A Front 9",
+          "set": "Front 9",
+          "tee": "short",
+          "basket": "A",
+          "par": 29,
+          "holes": 9,
+          "len_m": 1095.5,
+          "patch": false
+        },
+        {
+          "name": "Gold B Front 9",
+          "set": "Front 9",
+          "tee": "short",
+          "basket": "B",
+          "par": 28,
+          "holes": 9,
+          "len_m": 960.3,
+          "patch": false
+        },
+        {
+          "name": "Gold A Back 9",
+          "set": "Back 9",
+          "tee": "short",
+          "basket": "A",
+          "par": 31,
+          "holes": 9,
+          "len_m": 1207.0,
+          "patch": false
+        },
+        {
+          "name": "Gold B Back 9",
+          "set": "Back 9",
+          "tee": "short",
+          "basket": "B",
+          "par": 28,
+          "holes": 9,
+          "len_m": 934.0,
+          "patch": false
+        }
+      ],
+      "patch_layout": "Black A",
+      "patch_soon": true
     },
     {
       "id": "nordmark",
@@ -2481,7 +2604,10 @@
           ]
         }
       ],
-      "holes": []
+      "holes": [],
+      "official": [],
+      "patch_layout": "Short A",
+      "patch_soon": false
     },
     {
       "id": "ropewalk",
@@ -2559,7 +2685,10 @@
           ]
         }
       ],
-      "holes": []
+      "holes": [],
+      "official": [],
+      "patch_layout": "Short A",
+      "patch_soon": false
     },
     {
       "id": "redwood",
@@ -2668,7 +2797,10 @@
           ]
         }
       ],
-      "holes": []
+      "holes": [],
+      "official": [],
+      "patch_layout": "Short A",
+      "patch_soon": false
     },
     {
       "id": "gauntlet",
@@ -2777,7 +2909,10 @@
           ]
         }
       ],
-      "holes": []
+      "holes": [],
+      "official": [],
+      "patch_layout": "Short A",
+      "patch_soon": false
     }
   ],
   "achievements": [
@@ -2864,7 +2999,7 @@
     {
       "id": "online_win",
       "name": "Party Winner",
-      "how": "Win an online round of 9 or more holes",
+      "how": "Win an online round of 18 holes",
       "gives": []
     },
     {
@@ -2904,6 +3039,32 @@
       "gives": [
         "Midlife Crisis"
       ]
+    },
+    {
+      "id": "comeback",
+      "name": "Back From the Dead",
+      "how": "Par or better on a hole where you took a penalty throw",
+      "gives": [
+        "Poltergeist"
+      ]
+    },
+    {
+      "id": "deans_list",
+      "name": "Dean's List",
+      "how": "An 18-hole round with no bogey",
+      "gives": []
+    },
+    {
+      "id": "clean_sheet",
+      "name": "Clean Sheet",
+      "how": "A round of 9 or more holes with no penalty throw",
+      "gives": []
+    },
+    {
+      "id": "lucky_bounce",
+      "name": "Lucky Bounce",
+      "how": "Hole a throw from 100 ft or more that wasn't the tee shot",
+      "gives": []
     }
   ]
 }
