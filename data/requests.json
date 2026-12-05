@@ -14,10 +14,10 @@
    "num": "R2",
    "at": "2026-12-03",
    "type": "feature",
-   "title": "Online chat",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "title": "Quick chat online",
+   "status": "built",
+   "version": "0.009.003",
+   "note": "Press Y online to send one of 12 preset lines. You can mute a player or turn it off in Settings."
   },
   {
    "num": "R3",
@@ -123,9 +123,9 @@
    "at": "2026-12-03",
    "type": "feature",
    "title": "Take pictures in the game",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.009.003",
+   "note": "Photo mode: press K on a hole to hide the HUD, fly the camera and save a picture."
   },
   {
    "num": "R15",
@@ -186,9 +186,9 @@
    "at": "2026-12-04",
    "type": "feature",
    "title": "Country flags",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.009.003",
+   "note": "Pick an optional flag in Locker > Account. It shows on your name tag, scorecards, your card and online."
   },
   {
    "num": "R22",
@@ -204,9 +204,9 @@
    "at": "2026-12-04",
    "type": "feature",
    "title": "Playoffs for ties",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.009.003",
+   "note": "A tie-break choice when you set up a round: none, sudden death, or closest to the pin."
   },
   {
    "num": "R24",
@@ -276,9 +276,9 @@
    "at": "2026-12-04",
    "type": "feature",
    "title": "More ground skip on drives",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.009.003",
+   "note": "Skips now depend on the disc, how it lands and the ground. Skip aces are counted on your Stats page."
   },
   {
    "num": "R32",
@@ -357,9 +357,9 @@
    "at": "2026-12-04",
    "type": "other",
    "title": "Putting too easy?",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.009.003",
+   "note": "Long putts are harder: a clean putt has a little spread, more from further out and in the wind."
   },
   {
    "num": "R42",

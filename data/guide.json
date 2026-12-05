@@ -1,6 +1,6 @@
 {
-  "game_version": "0.009.002",
-  "generated": "2026-12-05T14:56:49Z",
+  "game_version": "0.009.003",
+  "generated": "2026-12-05T17:31:25Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -14951,6 +14951,13 @@
         ]
       },
       {
+        "id": "photo",
+        "name": "Photo mode (on / off)",
+        "keys": [
+          "K"
+        ]
+      },
+      {
         "id": "hand",
         "name": "Left / right hand (practice)",
         "keys": [
@@ -14969,6 +14976,13 @@
         "name": "Back to the spot (practice)",
         "keys": [
           "R"
+        ]
+      },
+      {
+        "id": "quick_chat",
+        "name": "Quick chat (online)",
+        "keys": [
+          "Y"
         ]
       },
       {
@@ -15087,6 +15101,54 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.009.003",
+      "date": "2026-12-05",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Quick chat online: press Y to send one of 12 friendly lines, like \"Nice throw!\" or \"Tree magnet!\". It shows over your golfer and in a short log. You can mute a player, or turn quick chat off in Settings.",
+              "request": true
+            },
+            {
+              "text": "Photo mode: press K on a hole to hide the HUD, fly the camera and zoom, and click to save a picture. Settings has a button that opens your photos folder.",
+              "request": true
+            },
+            {
+              "text": "Country flags: pick a flag for your golfer in Locker > Account. It shows on your name tag, the scorecard, your golfer card and in online lobbies. It's optional and off by default.",
+              "request": true
+            },
+            {
+              "text": "Playoffs for ties: choose a tie-break when you set up a round (none, sudden death, or closest to the pin). Online the host picks. Records, XP and Birdie Bucks count the round only; an online playoff winner also gets the online win pay.",
+              "request": true
+            },
+            {
+              "text": "Skip aces and holes made after a skip are counted on your Stats page.",
+              "request": true
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Ground skips: fast discs landing low and flat now skip much further, overstable discs kick toward their fade, and the ground matters (fairway and rock skip, rough barely does, sand and mud don't).",
+              "request": true
+            },
+            {
+              "text": "Long putts are harder: a clean release now has a little spread that grows with distance and wind, and the green on the meter narrows outside the circle. About half of clean 40 ft putts drop.",
+              "request": true
+            },
+            {
+              "text": "The Settings page lists the display and unit choices side by side.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.009.002",
       "date": "2026-12-05",
