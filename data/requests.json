@@ -387,6 +387,15 @@
    "status": "received",
    "version": "",
    "note": ""
+  },
+  {
+   "num": "R45",
+   "at": "2026-12-05",
+   "type": "feature",
+   "title": "Throw with your off hand in a round",
+   "status": "received",
+   "version": "",
+   "note": ""
   }
  ]
 }
