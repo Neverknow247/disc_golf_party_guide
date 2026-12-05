@@ -811,13 +811,18 @@
   // The official layouts (each hole set from each tee to each basket), like
   // the game's layout cards: the patch layout first, a strip of the tee
   // colour, holes, par, length, and which tees and baskets.
-  // As the game's start.gd: the whole name ("Sprout"), else its first tee
-  // color word ("Pond Loop Gold A" -> Gold).
+  // As the game's start.gd: the whole name ("Sprout"), else the name it
+  // starts with ("Pond Loop B" -> Pond Loop), else its first tee color word.
   var TEE_STRIPS = { Gold: "#f2bf33", Black: "#29292b", White: "#f2f2ee", Blue: "#4d8cf2", Red: "#e64d40", Green: "#33ad52",
-    Sprout: "#8cd966", "Full Grown": "#38853d" };
+    Sprout: "#8cd966", "Full Grown": "#38853d", "Pond Loop": "#2ea3ad", "The Rows": "#a8422e" };
   function stripColor(name) {
     name = String(name);
     if (TEE_STRIPS[name]) return TEE_STRIPS[name];
+    var starts = "";
+    Object.keys(TEE_STRIPS).forEach(function (k) {
+      if (name.indexOf(k + " ") === 0 && k.length > starts.length) starts = k;
+    });
+    if (starts) return TEE_STRIPS[starts];
     var words = name.split(" ");
     for (var i = 0; i < words.length; i++) if (TEE_STRIPS[words[i]]) return TEE_STRIPS[words[i]];
     return "#8c9994";
