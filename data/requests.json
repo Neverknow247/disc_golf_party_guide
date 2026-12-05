@@ -339,9 +339,9 @@
    "at": "2026-12-04",
    "type": "feature",
    "title": "Reset the disc and stance on a new hole",
-   "status": "received",
-   "version": "",
-   "note": "Fixed for the next playtest build: a new hole always starts with your last throw."
+   "status": "built",
+   "version": "0.009.002",
+   "note": "A new hole always starts with your last throw, even after a putting stance you picked yourself."
   },
   {
    "num": "R40",

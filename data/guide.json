@@ -1,6 +1,6 @@
 {
-  "game_version": "0.009.001",
-  "generated": "2026-12-05T14:47:10Z",
+  "game_version": "0.009.002",
+  "generated": "2026-12-05T14:56:49Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -15087,6 +15087,21 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.009.002",
+      "date": "2026-12-05",
+      "sections": [
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "A new hole's tee shot always starts with your last throw, even if you picked a putting stance yourself on the last green.",
+              "request": true
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.009.001",
       "date": "2026-12-05",
