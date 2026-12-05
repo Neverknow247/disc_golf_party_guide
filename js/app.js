@@ -413,7 +413,7 @@
       ["#/progression", "Progression", "How you earn Birdie Bucks and XP, levels and skill points, and every bag and accessory."],
       ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
       ["#/compare", "Compare Discs", "Up to four discs side by side: their flights from above and their numbers."],
-      ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the four rarity tiers."],
+      ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the rarity tiers from Common to Mythic."],
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
       ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
       ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + ", " + plural((d.goals || []).length, "long-term goal", "long-term goals") + " and everything they give."],
