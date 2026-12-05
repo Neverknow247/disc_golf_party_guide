@@ -408,6 +408,7 @@
     var playable = d.courses.filter(function (c) { return c.playable; }).length;
     var holes = d.courses.reduce(function (a, c) { return a + c.holes.length; }, 0);
     var cards = [
+      ["#/howto", "How to Play", "Aiming, throwing, putting, wind, the rules and every key."],
       ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
       ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the four rarity tiers."],
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
@@ -927,6 +928,121 @@
     return out;
   }
 
+  /* --- how to play --- */
+
+  // The keys and numbers come from the game (guide.json "howto"); the words
+  // around them are written here.
+  function renderHowTo() {
+    var ht = DATA.howto && typeof DATA.howto === "object" ? DATA.howto : {};
+    var keys = Array.isArray(ht.keys) ? ht.keys : [];
+    var throws = Array.isArray(ht.throws) ? ht.throws : [];
+    var skills = Array.isArray(ht.skills) ? ht.skills : [];
+    var str = function (v, dflt) { return typeof v === "string" && v ? v : dflt; };
+    var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+    var circle = str(ht.circle, "33 ft"), stepOut = str(ht.step_out, "3 ft"), maxWind = str(ht.max_wind, "12 mph");
+
+    // An action's default keys as <kbd>s ("A" or "Space / Enter").
+    function k(id) {
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i].id === id && Array.isArray(keys[i].keys) && keys[i].keys.length) {
+          var out = [];
+          keys[i].keys.forEach(function (t, j) { if (j) out.push(" / "); out.push(h("kbd", { text: String(t) })); });
+          return h("span", { class: "keys" }, out);
+        }
+      }
+      return h("kbd", { text: "?" });
+    }
+    function p() { return h.apply(null, ["p", {}].concat(Array.prototype.slice.call(arguments))); }
+    function li() { return h.apply(null, ["li", {}].concat(Array.prototype.slice.call(arguments))); }
+
+    var sections = [
+      ["basics", "The basics", [
+        p("Each hole starts on the tee pad. Get your disc into the basket's chains in as few throws as you can: every throw is a stroke, and out of bounds, water and missed mandos each add one more. Lowest total for the round wins."),
+        p("New to the game? The tutorial teaches it in seven short lessons: ", (Array.isArray(ht.lessons) ? ht.lessons : []).join(", "), ". Practice mode is the place to try things with no score kept.")]],
+      ["throw", "Aim and throw", [
+        h("ol", { class: "steps" },
+          li(h("strong", { text: "Aim. " }), "Hold ", k("aim"), " and drag left or right, or hold ", k("aim_left"), " / ", k("aim_right"), ". ", k("reset_aim"), " aims back at the basket."),
+          li(h("strong", { text: "Set your power. " }), "Roll the mouse wheel, or hold ", k("power_down"), " / ", k("power_up"), ". The power meter is painted with the ground each power lands on (green is inside the putting circle, blue is water, stripes are out of bounds), and a little basket marks the power that reaches the pin in calm air."),
+          li(h("strong", { text: "Throw. " }), "Press ", k("throw"), " to start the meter, and again to let go. Stop the needle inside the yellow release range (the sweet spot) and the disc flies the line you see. Outside it, the throw goes wild: the further out, the worse. Softer throws have a wider yellow range.")),
+        p("The white notch on the power bar is the disc's own sweet spot: thrown there, it flies true to its flight numbers. Softer, it fades sooner; harder, it turns more."),
+        p("Hold ", k("fine"), " for fine control of the mouse, the wheel and the keys.")]],
+      ["angle", "Hyzer, anhyzer and launch angle", [
+        p("Hold ", k("hyzer"), " to tilt the disc to hyzer, and ", k("anhyzer"), " for anhyzer. For a right-handed backhand, hyzer curves left and anhyzer curves right; a forehand does the opposite."),
+        p("Launch angle is how high the throw starts: hold ", k("aim"), " and drag up or down, or hold ", k("loft_up"), " / ", k("loft_down"), ". Throw higher to clear a bush, lower to stay under branches.")]],
+      ["types", "Throws and putts", [
+        p("Press ", k("throw_type"), " for the next throw type (Shift with it goes back), or click its button. Pick a disc with the number keys (your bag goes slowest to fastest), ", k("disc_prev"), " / ", k("disc_next"), ", or a click."),
+        h("dl", { class: "throw-list" }, throws.filter(function (t) { return !t.putt; }).map(function (t) {
+          var dflt = t.id === "forehand" ? "Sidearm, palm up: it spins the other way to a backhand, so a right-hander's forehand turns left and fades right."
+            : "The standard throw. A right-hander's backhand spins clockwise: it turns right, then fades left.";
+          return [h("dt", { text: str(t.name, "") }), h("dd", { text: cap(str(t.about, dflt)).replace(/\(RH\)/g, "(right-handed)") })];
+        })),
+        h("h3", { text: "Putts" }),
+        h("dl", { class: "throw-list" }, throws.filter(function (t) { return t.putt; }).map(function (t) {
+          return [h("dt", { text: str(t.name, "") }), h("dd", { text: cap(str(t.about, "")) })];
+        }))]],
+      ["putting", "Putting", [
+        p("Close to the basket the game switches to your last putting stance. Roll the wheel until the band on the power bar turns green: those are the powers that drop it in the chains on your line. Then press ", k("throw"), " to start and ", k("throw"), " again while the needle is in the green."),
+        p("The green release zone is narrower the further out you are. Your Accuracy skill, and putting with a putter, widen it. Let go before or after it and the putt misses, by more the further you are from the green. The putting circle reaches ", circle, " from the basket, and the jump putt is only allowed outside it.")]],
+      ["stepping", "Stepping out and the tee pad", [
+        p(k("step_left"), " / ", k("step_right"), " step you out to the left or right of your lie: press again to go further (up to ", stepOut, "), the other way to come back. Your front foot stays planted behind your marker and you pivot round it, so you can throw round a tree that's right in front of you."),
+        p("On the tee pad you can move across it, and ", k("step_forward"), " / ", k("step_back"), " move you forward to the front edge or back along it.")]],
+      ["wind", "Wind", [
+        p("The arrow under the compass points the way the wind blows, as you're looking, and the number is its speed (up to ", maxWind, "). Each hole gets one wind when it starts, and it doesn't change during the hole. Every golfer on the card throws in the same wind, online too."),
+        p("Aim a little into the wind. Spin putts and straddle putts hold their line in the wind; push putts and turbo putts drift with it. The Line Reading skill shows how the wind moves your line.")]],
+      ["numbers", "Flight numbers and stability", [
+        h("dl", { class: "throw-list" },
+          h("dt", { text: "Speed" }), h("dd", { text: "How fast the disc must be thrown to fly as rated. Higher speed goes further, but needs more arm." }),
+          h("dt", { text: "Glide" }), h("dd", { text: "How well it stays in the air." }),
+          h("dt", { text: "Turn" }), h("dd", { text: "How much it drifts right early in the flight (right-handed backhand). More negative turns more." }),
+          h("dt", { text: "Fade" }), h("dd", { text: "How hard it hooks left at the end of the flight. Higher fades more." })),
+        p("Every disc in the guide is labeled by its turn and fade together: Understable when turn plus fade is below 0, or the turn is -2 or lower; Overstable when turn plus fade is 3 or more; Stable otherwise. So a 0 / 0 disc flies straight and is Stable. Worn discs turn more and fade less (see the ", h("a", { href: "#/wear", text: "Wear page" }), ").")]],
+      ["penalties", "Out of bounds, water and mandos", [
+        h("ul", {},
+          li(h("strong", { text: "Out of bounds: " }), "+1 stroke. You play on from where the disc went out."),
+          li(h("strong", { text: "Water: " }), "+1 stroke, and the disc is lost for the rest of the round (you get it back after). A found disc sinks for good. The disc retriever accessory fishes one disc a round back out."),
+          li(h("strong", { text: "Mandos: " }), "a sign on a tree, rock or structure with an arrow. The disc must pass on the side the arrow points to. Miss it and it's +1 stroke, and you throw from the drop zone (or beside the mando if there isn't one)."),
+          li(h("strong", { text: "Drop zones: " }), "a blue ring marked DZ with a blue post. On some holes you play from it after water or out of bounds; on others you choose: the drop zone, where the disc went out, or a re-throw from your last lie. ", k("aim_left"), " / ", k("aim_right"), " pick, ", k("throw"), " plays from there.")),
+        p("Press ", k("map"), " for the hole map: it shows mandos, drop zones and out of bounds.")]],
+      ["skills", "Skills", [
+        p("Your golfer has four skills. You start with ", String(ht.skill_start || 9), " points, earn one more each level, and can move them between skills any time in the Player Editor. No skill goes past 10 until all four have 10; one skill can reach ", String(ht.skill_max || 22), "."),
+        h("dl", { class: "throw-list" }, skills.map(function (s) { return [h("dt", { text: str(s.name, "") }), h("dd", { text: str(s.about, "") })]; }))]],
+      ["help", "Help in the game", [
+        h("ul", {},
+          li(k("help"), ": the help panel, which explains what's on the screen."),
+          li(k("controls"), ": the controls card with every key."),
+          li(k("hud_mode"), ": tap for the disc's details, hold for the scorecard."),
+          li(k("map"), " hole map, ", k("rangefinder"), " rangefinder (if you carry one), ", k("contours"), " contour lines, ", k("overhead"), " overhead view, ", k("free_view"), " free view (fly the camera around)."))]],
+      ["practice", "Practice mode", [
+        h("ul", {},
+          li("Click the wind indicator to open the wind editor: Calm for no wind, Random, or set the direction and speed yourself. ", k("new_wind"), " rolls a new wind."),
+          li(k("restart"), " puts you back on the spot to throw again; ", k("place_golfer"), " opens the map to stand anywhere."),
+          li(k("hand"), " switches between right- and left-handed."),
+          li("Discs that go in the water come straight back to your bag."))]],
+      ["keys", "All keys", [
+        p("These are the defaults. Change any of them in the game's Settings, under Controls, Keys and mouse."),
+        h("table", { class: "keys-table" },
+          h("tbody", {}, keys.filter(function (x) { return !/^disc_[0-9]$/.test(x.id) || x.id === "disc_1"; }).map(function (x) {
+            var label = x.id === "disc_1" ? "Discs 1-9" : str(x.name, x.id);
+            return h("tr", {}, h("th", { scope: "row", text: label }), h("td", {}, x.id === "disc_1" ? h("kbd", { text: "1-9" }) : k(x.id)));
+          })))]]
+    ];
+
+    return [
+      pageHead("How to Play", "Aiming, throwing, putting, wind and the rules, with the game's own keys and numbers."),
+      h("nav", { class: "panel toc", "aria-label": "On this page" },
+        h("ul", {}, sections.map(function (s) {
+          return h("li", {}, h("a", { href: "#/howto", "data-jump": s[0], text: s[1], onclick: function (e) {
+            e.preventDefault();
+            var el = document.getElementById("ht-" + s[0]);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          } }));
+        }))),
+      sections.map(function (s) {
+        return h("section", { class: "panel howto", id: "ht-" + s[0] }, h("h2", { text: s[1] }), s[2]);
+      })
+    ];
+  }
+
   /* --- achievements --- */
 
   // Fill a {placeholder} in an achievement's text from the matching disc's
@@ -1034,7 +1150,7 @@
     return { page: parts[0] || "home", id: parts[1] || null };
   }
 
-  var TITLES = { home: "Home", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+  var TITLES = { home: "Home", howto: "How to Play", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
 
   function setTabs(page) {
     var links = document.querySelectorAll(".tabs a");
@@ -1070,6 +1186,7 @@
     var content, title;
     switch (r.page) {
       case "home": content = renderHome(); title = null; break;
+      case "howto": content = renderHowTo(); title = "How to Play"; break;
       case "looks": content = renderLooks(); title = "Looks"; break;
       case "wear": content = renderWear(); title = "Wear"; break;
       case "courses":

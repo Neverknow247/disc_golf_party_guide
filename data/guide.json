@@ -1,6 +1,6 @@
 {
   "game_version": "0.009.001",
-  "generated": "2026-12-05T14:12:08Z",
+  "generated": "2026-12-05T14:26:37Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -3693,5 +3693,425 @@
         }
       ]
     }
-  ]
+  ],
+  "howto": {
+    "keys": [
+      {
+        "id": "aim",
+        "name": "Aim (hold)",
+        "keys": [
+          "Left mouse"
+        ]
+      },
+      {
+        "id": "orbit",
+        "name": "Look around (hold)",
+        "keys": [
+          "Right mouse"
+        ]
+      },
+      {
+        "id": "throw",
+        "name": "Throw / carry on",
+        "keys": [
+          "Space",
+          "Enter"
+        ]
+      },
+      {
+        "id": "cancel",
+        "name": "Back / pause",
+        "keys": [
+          "Esc"
+        ]
+      },
+      {
+        "id": "aim_left",
+        "name": "Aim left",
+        "keys": [
+          "A"
+        ]
+      },
+      {
+        "id": "aim_right",
+        "name": "Aim right",
+        "keys": [
+          "D"
+        ]
+      },
+      {
+        "id": "loft_up",
+        "name": "Launch angle up",
+        "keys": [
+          "W"
+        ]
+      },
+      {
+        "id": "loft_down",
+        "name": "Launch angle down",
+        "keys": [
+          "S"
+        ]
+      },
+      {
+        "id": "reset_aim",
+        "name": "Aim at the basket",
+        "keys": [
+          "Backspace"
+        ]
+      },
+      {
+        "id": "step_left",
+        "name": "Step out left",
+        "keys": [
+          "Left arrow"
+        ]
+      },
+      {
+        "id": "step_right",
+        "name": "Step out right",
+        "keys": [
+          "Right arrow"
+        ]
+      },
+      {
+        "id": "step_forward",
+        "name": "Tee pad: forward",
+        "keys": [
+          "Up arrow"
+        ]
+      },
+      {
+        "id": "step_back",
+        "name": "Tee pad: back",
+        "keys": [
+          "Down arrow"
+        ]
+      },
+      {
+        "id": "power_up",
+        "name": "More power",
+        "keys": [
+          "X"
+        ]
+      },
+      {
+        "id": "power_down",
+        "name": "Less power",
+        "keys": [
+          "Z"
+        ]
+      },
+      {
+        "id": "hyzer",
+        "name": "Hyzer",
+        "keys": [
+          "Q"
+        ]
+      },
+      {
+        "id": "anhyzer",
+        "name": "Anhyzer",
+        "keys": [
+          "E"
+        ]
+      },
+      {
+        "id": "fine",
+        "name": "Fine control (hold)",
+        "keys": [
+          "Shift"
+        ]
+      },
+      {
+        "id": "disc_1",
+        "name": "Disc 1",
+        "keys": [
+          "1"
+        ]
+      },
+      {
+        "id": "disc_2",
+        "name": "Disc 2",
+        "keys": [
+          "2"
+        ]
+      },
+      {
+        "id": "disc_3",
+        "name": "Disc 3",
+        "keys": [
+          "3"
+        ]
+      },
+      {
+        "id": "disc_4",
+        "name": "Disc 4",
+        "keys": [
+          "4"
+        ]
+      },
+      {
+        "id": "disc_5",
+        "name": "Disc 5",
+        "keys": [
+          "5"
+        ]
+      },
+      {
+        "id": "disc_6",
+        "name": "Disc 6",
+        "keys": [
+          "6"
+        ]
+      },
+      {
+        "id": "disc_7",
+        "name": "Disc 7",
+        "keys": [
+          "7"
+        ]
+      },
+      {
+        "id": "disc_8",
+        "name": "Disc 8",
+        "keys": [
+          "8"
+        ]
+      },
+      {
+        "id": "disc_9",
+        "name": "Disc 9",
+        "keys": [
+          "9"
+        ]
+      },
+      {
+        "id": "disc_prev",
+        "name": "Slower disc",
+        "keys": [
+          "["
+        ]
+      },
+      {
+        "id": "disc_next",
+        "name": "Faster disc",
+        "keys": [
+          "]"
+        ]
+      },
+      {
+        "id": "throw_type",
+        "name": "Next throw type",
+        "keys": [
+          "T"
+        ]
+      },
+      {
+        "id": "rangefinder",
+        "name": "Rangefinder",
+        "keys": [
+          "F"
+        ]
+      },
+      {
+        "id": "hud_mode",
+        "name": "HUD details (hold: scorecard)",
+        "keys": [
+          "Tab"
+        ]
+      },
+      {
+        "id": "controls",
+        "name": "Controls card",
+        "keys": [
+          "F1"
+        ]
+      },
+      {
+        "id": "help",
+        "name": "Help panel",
+        "keys": [
+          "/",
+          "F2"
+        ]
+      },
+      {
+        "id": "contours",
+        "name": "Contour lines (on / off)",
+        "keys": [
+          "G"
+        ]
+      },
+      {
+        "id": "map",
+        "name": "Hole map",
+        "keys": [
+          "M"
+        ]
+      },
+      {
+        "id": "place_golfer",
+        "name": "Place golfer (practice)",
+        "keys": [
+          "P"
+        ]
+      },
+      {
+        "id": "overhead",
+        "name": "Overhead view",
+        "keys": [
+          "V"
+        ]
+      },
+      {
+        "id": "camera",
+        "name": "Camera behind the golfer",
+        "keys": [
+          "C"
+        ]
+      },
+      {
+        "id": "free_view",
+        "name": "Free view (on / off)",
+        "keys": [
+          "Ctrl"
+        ]
+      },
+      {
+        "id": "hand",
+        "name": "Left / right hand (practice)",
+        "keys": [
+          "H"
+        ]
+      },
+      {
+        "id": "new_wind",
+        "name": "New wind (practice)",
+        "keys": [
+          "N"
+        ]
+      },
+      {
+        "id": "restart",
+        "name": "Back to the spot (practice)",
+        "keys": [
+          "R"
+        ]
+      },
+      {
+        "id": "fullscreen",
+        "name": "Fullscreen",
+        "keys": [
+          "Alt+Enter"
+        ]
+      }
+    ],
+    "throws": [
+      {
+        "id": "backhand",
+        "name": "Backhand",
+        "putt": false,
+        "about": ""
+      },
+      {
+        "id": "forehand",
+        "name": "Forehand",
+        "putt": false,
+        "about": ""
+      },
+      {
+        "id": "kneel",
+        "name": "Kneeling",
+        "putt": false,
+        "about": "one knee down behind your marker - a low release that stays under branches, at 80% power"
+      },
+      {
+        "id": "tomahawk",
+        "name": "Hammer",
+        "putt": false,
+        "about": "overhead, forehand grip - rolls over and dives, finishing left (RH)"
+      },
+      {
+        "id": "thumber",
+        "name": "Thumber",
+        "putt": false,
+        "about": "overhead, thumb grip - rolls over and dives, finishing right (RH)"
+      },
+      {
+        "id": "scoober",
+        "name": "Scoober",
+        "putt": false,
+        "about": "short upside-down flip over the shoulder - pops up and drops"
+      },
+      {
+        "id": "putt",
+        "name": "Putt",
+        "putt": true,
+        "about": "staggered stance, a blend of spin and push (up to 55 ft)"
+      },
+      {
+        "id": "spin_putt",
+        "name": "Spin putt",
+        "putt": true,
+        "about": "staggered stance, released from the chest with a snap of the wrist. Lots of spin: flies on a flat line and cuts through the wind"
+      },
+      {
+        "id": "push_putt",
+        "name": "Push putt",
+        "putt": true,
+        "about": "square stance, a straight-arm swing up from the waist. Little spin: a soft, lofted arc into the chains that drifts in the wind. Mistimed, it goes high or low"
+      },
+      {
+        "id": "straddle",
+        "name": "Straddle putt",
+        "putt": true,
+        "about": "feet wide and square to the basket, crouched deep, swung up from between the knees and let go a foot off the ground. Spun like a spin putt: it arcs up, drops into the chains and holds its line in the wind"
+      },
+      {
+        "id": "turbo",
+        "name": "Turbo putt",
+        "putt": true,
+        "about": "the disc held flat above your head and pushed up and out. Little spin: floats over obstacles and drops"
+      },
+      {
+        "id": "jump_putt",
+        "name": "Jump putt",
+        "putt": true,
+        "about": "a spin putt with a jump - the legs add distance. Two stops on one meter: jump, then throw. Outside the 33 ft circle only"
+      }
+    ],
+    "skills": [
+      {
+        "name": "Power",
+        "about": "How hard you throw"
+      },
+      {
+        "name": "Control",
+        "about": "Slows down the timing of every throw and putt, so it's easier to get right"
+      },
+      {
+        "name": "Accuracy",
+        "about": "More room for error on every throw and putt"
+      },
+      {
+        "name": "Line Reading",
+        "about": "See more of the disc's flight path while aiming"
+      }
+    ],
+    "skill_start": 9,
+    "skill_max": 22,
+    "circle": "33 ft",
+    "step_out": "3 ft",
+    "max_wind": "12 mph",
+    "lessons": [
+      "Aim",
+      "Power and the throw",
+      "The bag",
+      "Hyzer and launch angle",
+      "Forehand",
+      "Wind and the map",
+      "Putting"
+    ]
+  }
 }

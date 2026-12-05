@@ -468,3 +468,18 @@ details.fb-details > .fb { margin-top: 6px; }
 .reward-look img { width: 100%; max-width: 220px; height: auto; display: block; flex-basis: 100%; }
 .goal { border-left-color: var(--tier, var(--accent)); }
 .goal-tier { margin: 22px 0 10px; padding-left: 10px; border-left: 6px solid var(--tier, var(--accent)); }
+
+/* How to Play */
+.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.howto { margin-top: 16px; }
+.howto h2 { margin-top: 0; font-size: 1.4rem; }
+.howto p { max-width: 75ch; }
+.steps li { margin-bottom: 8px; max-width: 75ch; }
+.throw-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 8px 0; }
+.throw-list dt { font-weight: 700; }
+.throw-list dd { margin: 0; max-width: 70ch; }
+kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--panel-2); color: var(--ink); white-space: nowrap; }
+.keys-table { border-collapse: collapse; width: 100%; max-width: 640px; }
+.keys-table th, .keys-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.keys-table th { font-weight: 600; }
+@media (max-width: 560px) { .throw-list { grid-template-columns: 1fr; } .throw-list dd { margin-bottom: 6px; } }
