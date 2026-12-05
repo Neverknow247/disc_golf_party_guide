@@ -495,8 +495,6 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 
 /* Request board */
 .req-board { margin-top: 28px; }
-.req-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-.req-filter button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .req-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .req-item { border-left: 4px solid var(--line); padding-top: 12px; padding-bottom: 12px; }
 .req-item p { margin: 4px 0 0; max-width: 80ch; }
