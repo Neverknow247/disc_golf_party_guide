@@ -179,7 +179,7 @@
    "title": "Celebration animations for big moments",
    "status": "received",
    "version": "",
-   "note": ""
+   "note": "Golfers already react to their throws and scores. Picking your own reactions isn't in yet."
   },
   {
    "num": "R21",
@@ -233,7 +233,7 @@
    "title": "Steam for all online play",
    "status": "received",
    "version": "",
-   "note": ""
+   "note": "Host a game uses a Steam friends lobby, with room codes as a fallback."
   },
   {
    "num": "R27",
