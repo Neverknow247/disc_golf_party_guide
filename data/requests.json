@@ -360,6 +360,15 @@
    "status": "received",
    "version": "",
    "note": ""
+  },
+  {
+   "num": "R42",
+   "at": "2026-12-05",
+   "type": "disc",
+   "title": "Code-named discs",
+   "status": "received",
+   "version": "",
+   "note": ""
   }
  ]
 }
