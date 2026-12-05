@@ -460,3 +460,11 @@ details.fb-details > .fb { margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* Rewards and long-term goals (Achievements page) */
+.reward-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; }
+.reward { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.reward-kind { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #6b7a70); background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.reward-look img { width: 100%; max-width: 220px; height: auto; display: block; flex-basis: 100%; }
+.goal { border-left-color: var(--tier, var(--accent)); }
+.goal-tier { margin: 22px 0 10px; padding-left: 10px; border-left: 6px solid var(--tier, var(--accent)); }

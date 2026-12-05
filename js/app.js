@@ -412,7 +412,7 @@
       ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the four rarity tiers."],
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
       ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
-      ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + " and the discs they give."],
+      ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + ", " + plural((d.goals || []).length, "long-term goal", "long-term goals") + " and everything they give."],
       ["#/requests", "Requests", "Ask for a feature, a disc, a hole type or a course."]
     ];
     var gen = "";
@@ -948,17 +948,66 @@
     return how.replace(/\{[a-z_]+\}/g, "").replace(/\s+/g, " ").trim();
   }
 
+  // One reward line: a disc links to its page, a look shows its picture and
+  // tier, anything else (accessory, bag, card decoration) says what it is.
+  function rewardItem(r) {
+    var kind = typeof r.kind === "string" ? r.kind : "";
+    var name = typeof r.name === "string" ? r.name : "";
+    if (kind === "disc") {
+      var d = discById(r.disc) || discByName(name);
+      return h("li", { class: "reward" }, h("span", { class: "reward-kind", text: "Disc" }),
+        d ? h("a", { href: "#/discs/" + encodeURIComponent(d.id), text: name }) : name);
+    }
+    if (kind === "look") {
+      var src = safeImg(r.img);
+      var md = discById(r.disc);
+      return h("li", { class: "reward reward-look" },
+        src ? h("img", { src: src, alt: name, width: 520, height: 312, loading: "lazy", decoding: "async" }) : null,
+        h("span", { class: "reward-kind", text: "Exclusive look" }),
+        md ? h("a", { href: "#/discs/" + encodeURIComponent(md.id), text: name }) : name,
+        r.tier ? [" ", tierBadge(r.tier)] : null);
+    }
+    return h("li", { class: "reward" }, h("span", { class: "reward-kind", text: kind ? kind.charAt(0).toUpperCase() + kind.slice(1) : "Reward" }), name);
+  }
+
+  function rewardList(a) {
+    var rs = Array.isArray(a.rewards) ? a.rewards : null;
+    if (!rs) {   // older data: disc names only
+      return h("p", { class: "gives" }, h("strong", { text: "Gives: " }),
+        a.gives && a.gives.length ? rewardNodes(a.gives) : h("span", { class: "muted", text: "nothing" }));
+    }
+    if (!rs.length) return h("p", { class: "gives muted", text: "The achievement itself, no item." });
+    return h("ul", { class: "reward-list" }, rs.map(rewardItem));
+  }
+
   function renderAchievements() {
-    return [
-      pageHead("Achievements", "What to do to earn each one, and the disc it unlocks."),
+    var goals = DATA.goals;
+    var out = [
+      pageHead("Achievements", "What to do to earn each achievement and long-term goal, and everything it gives: discs, exclusive looks, accessories and card decorations."),
       h("ul", { class: "ach-list" }, DATA.achievements.map(function (a) {
         return h("li", { class: "panel ach" },
           h("h3", { text: a.name }),
           h("p", { text: achievementHow(a) }),
-          h("p", { class: "gives" }, h("strong", { text: "Gives: " }),
-            a.gives && a.gives.length ? rewardNodes(a.gives) : h("span", { class: "muted", text: "no disc" })));
+          rewardList(a));
       }))
     ];
+    if (goals.length) {
+      out.push(h("h2", { id: "goals", text: "Long-term goals" }),
+        h("p", { class: "muted", text: "Bigger milestones that build up over many rounds, in three tiers: Regular, Veteran and Master." }));
+      ["Regular", "Veteran", "Master"].forEach(function (tier) {
+        var list = goals.filter(function (g) { return g.tier === tier; });
+        if (!list.length) return;
+        var col = safeColor(list[0].tier_color);
+        out.push(h("h3", { class: "goal-tier", style: col ? { "--tier": col } : null, text: tier }),
+          h("ul", { class: "ach-list" }, list.map(function (g) {
+            return h("li", { class: "panel ach goal", style: col ? { "--tier": col } : null },
+              h("h3", { text: g.name }),
+              h("p", { text: g.how || "" }),
+              rewardList(g));
+          })));
+      });
+    }
+    return out;
   }
 
   /* --- requests --- */
@@ -1073,7 +1122,7 @@
     })
     .then(function (json) {
       DATA = json;
-      ["brands", "discs", "courses", "achievements"].forEach(function (k) { if (!Array.isArray(DATA[k])) DATA[k] = []; });
+      ["brands", "discs", "courses", "achievements", "goals"].forEach(function (k) { if (!Array.isArray(DATA[k])) DATA[k] = []; });
       var vt = document.getElementById("version-tag");
       if (vt && DATA.game_version) vt.textContent = "Game v" + DATA.game_version;
       var fd = document.getElementById("footer-data");

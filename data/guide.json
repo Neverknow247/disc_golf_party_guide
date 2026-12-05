@@ -1,6 +1,6 @@
 {
   "game_version": "0.009.001",
-  "generated": "2026-12-05T14:02:55Z",
+  "generated": "2026-12-05T14:12:08Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -3079,6 +3079,13 @@
       "how": "An eagle or better on a hole",
       "gives": [
         "Two Under"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Two Under",
+          "disc": "two_under"
+        }
       ]
     },
     {
@@ -3087,6 +3094,13 @@
       "how": "A round of 9 or more holes with no bogey",
       "gives": [
         "Honor Roll"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Honor Roll",
+          "disc": "honor_roll"
+        }
       ]
     },
     {
@@ -3095,6 +3109,13 @@
       "how": "Three birdies in a row in a round",
       "gives": [
         "Butcher Bird"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Butcher Bird",
+          "disc": "butcher_bird"
+        }
       ]
     },
     {
@@ -3103,6 +3124,13 @@
       "how": "A birdie or better on the first hole of a round",
       "gives": [
         "Early Bird"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Early Bird",
+          "disc": "early_bird"
+        }
       ]
     },
     {
@@ -3111,6 +3139,13 @@
       "how": "Hole three putts from outside the circle in one round",
       "gives": [
         "A-Plus"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "A-Plus",
+          "disc": "a_plus"
+        }
       ]
     },
     {
@@ -3119,6 +3154,13 @@
       "how": "A throw of 300 ft or more",
       "gives": [
         "Space Rock"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Space Rock",
+          "disc": "space_rock"
+        }
       ]
     },
     {
@@ -3127,67 +3169,170 @@
       "how": "An 18-hole round with no penalty throw",
       "gives": [
         "Hall Monitor"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Hall Monitor",
+          "disc": "hall_monitor"
+        }
       ]
     },
     {
       "id": "under_par_18",
       "name": "In the Red",
       "how": "Finish an 18-hole round under par",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Skerry in Clear Red, Gold Foil",
+          "disc": "skerry",
+          "code": "clear.none.red.red.gold.std",
+          "tier": "rare",
+          "img": "img/rewards/feat_under_par_18.png"
+        }
+      ]
     },
     {
       "id": "ace",
       "name": "Chain Reaction",
       "how": "An ace (each mold's first ace gives a gold copy of it)",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "A gold-foil First Run copy of the mold that went in (each mold's first ace)"
+        }
+      ]
     },
     {
       "id": "beat_pro",
       "name": "Giant Slayer",
       "how": "Beat a Pro CPU golfer over 18 holes",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Dreadnought in Metal Flake Halo Charcoal / Red, Silver Foil",
+          "disc": "dreadnought",
+          "code": "flake.halo.charcoal.red.silver.std",
+          "tier": "legendary",
+          "img": "img/rewards/feat_beat_pro.png"
+        }
+      ]
     },
     {
       "id": "beat_three",
       "name": "Top of the Card",
       "how": "Beat three CPU golfers in one round of 18",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Sprinter in Metal Flake Purple, Gold Foil",
+          "disc": "sprinter",
+          "code": "flake.none.purple.purple.gold.std",
+          "tier": "rare",
+          "img": "img/rewards/feat_beat_three.png"
+        }
+      ]
     },
     {
       "id": "online_win",
       "name": "Party Winner",
       "how": "Win an online round of 18 holes",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Birdcage in Glow Sky",
+          "disc": "birdcage",
+          "code": "glow.none.sky.sky.auto.std",
+          "tier": "rare",
+          "img": "img/rewards/feat_online_win.png"
+        }
+      ]
     },
     {
       "id": "marathon",
       "name": "The Long Way",
       "how": "Finish an Extended layout",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Early Bird in Clear Burst Orange / Yellow, Gold Foil",
+          "disc": "early_bird",
+          "code": "clear.burst.orange.yellow.gold.std",
+          "tier": "legendary",
+          "img": "img/rewards/feat_marathon.png"
+        }
+      ]
     },
     {
       "id": "halves",
       "name": "Both Ways",
       "how": "Finish the Front 9 and the Back 9 of one course",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Alibi in Metal Flake Teal, Silver Foil",
+          "disc": "alibi",
+          "code": "flake.none.teal.teal.silver.std",
+          "tier": "rare",
+          "img": "img/rewards/feat_halves.png"
+        }
+      ]
     },
     {
       "id": "nines",
       "name": "Short Game",
       "how": "Finish all three 9-hole courses",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "A-Plus in Glow Lime",
+          "disc": "a_plus",
+          "code": "glow.none.lime.lime.auto.std",
+          "tier": "rare",
+          "img": "img/rewards/feat_nines.png"
+        }
+      ]
     },
     {
       "id": "road_trip",
       "name": "Road Trip",
       "how": "Finish the full layout of every course",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Dorsal in Navy, Holo Foil",
+          "disc": "dorsal",
+          "code": "solid.none.navy.navy.holo.std",
+          "tier": "legendary",
+          "img": "img/rewards/feat_road_trip.png"
+        }
+      ]
     },
     {
       "id": "collector",
       "name": "Shelf Stocker",
       "how": "Own 24 molds",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Hocus in Metal Flake Tie-Dye Magenta / Sky, Holo Foil",
+          "disc": "hocus",
+          "code": "flake.tiedye.magenta.sky.holo.std",
+          "tier": "legendary",
+          "img": "img/rewards/feat_collector.png"
+        }
+      ]
     },
     {
       "id": "midlife",
@@ -3195,6 +3340,13 @@
       "how": "Play 20 rounds",
       "gives": [
         "Midlife Crisis"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Midlife Crisis",
+          "disc": "midlife_crisis"
+        }
       ]
     },
     {
@@ -3203,25 +3355,343 @@
       "how": "Par or better on a hole where you took a penalty throw",
       "gives": [
         "Poltergeist"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Poltergeist",
+          "disc": "poltergeist"
+        }
       ]
     },
     {
       "id": "deans_list",
       "name": "Dean's List",
       "how": "An 18-hole round with no bogey",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "accessory",
+          "name": "Rosin bag"
+        }
+      ]
     },
     {
       "id": "clean_sheet",
       "name": "Clean Sheet",
       "how": "A round of 9 or more holes with no penalty throw",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "accessory",
+          "name": "Sun visor"
+        }
+      ]
     },
     {
       "id": "lucky_bounce",
       "name": "Lucky Bounce",
       "how": "Hole a throw from 100 ft or more that wasn't the tee shot",
-      "gives": []
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "accessory",
+          "name": "Lucky charm"
+        }
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "holes1000",
+      "name": "Regular Customer",
+      "how": "Play 1,000 holes",
+      "tier": "Regular",
+      "tier_color": "#73ccf2",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Bedrock in Metal Flake Swirl Navy / Sky, Silver Foil",
+          "disc": "bedrock",
+          "code": "flake.swirl.navy.sky.silver.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_holes1000.png"
+        }
+      ]
+    },
+    {
+      "id": "birdies500",
+      "name": "Birdie Feeder",
+      "how": "Make 500 birdies",
+      "tier": "Regular",
+      "tier_color": "#73ccf2",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Butcher Bird in Clear Swirl Sky / White, Gold Foil",
+          "disc": "butcher_bird",
+          "code": "clear.swirl.sky.white.gold.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_birdies500.png"
+        }
+      ]
+    },
+    {
+      "id": "c2_putts250",
+      "name": "Downtown",
+      "how": "Hole 250 putts from outside the circle (33 ft or more)",
+      "tier": "Regular",
+      "tier_color": "#73ccf2",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Lag Spike in Clear Burst Purple / Magenta, Silver Foil",
+          "disc": "lag_spike",
+          "code": "clear.burst.purple.magenta.silver.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_c2_putts250.png"
+        }
+      ]
+    },
+    {
+      "id": "golfers10",
+      "name": "Social Butterfly",
+      "how": "Play online with 10 different golfers",
+      "tier": "Regular",
+      "tier_color": "#73ccf2",
+      "rewards": [
+        {
+          "kind": "card sticker",
+          "name": "Party crowd"
+        }
+      ]
+    },
+    {
+      "id": "holes2500",
+      "name": "Course Regular",
+      "how": "Play 2,500 holes",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Koppar in Clear Halo Orange / Coral, Gold Foil",
+          "disc": "koppar",
+          "code": "clear.halo.orange.coral.gold.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_holes2500.png"
+        }
+      ]
+    },
+    {
+      "id": "birdies1500",
+      "name": "Birdie Machine",
+      "how": "Make 1,500 birdies",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Two Under in Metal Flake Tie-Dye Lime / Sky, Holo Foil",
+          "disc": "two_under",
+          "code": "flake.tiedye.lime.sky.holo.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_birdies1500.png"
+        }
+      ]
+    },
+    {
+      "id": "aces25",
+      "name": "Chain Gang",
+      "how": "Get 25 aces",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "card foil",
+          "name": "Comet"
+        }
+      ]
+    },
+    {
+      "id": "eagles10",
+      "name": "Eagle Eye",
+      "how": "Make 10 eagles or better",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "card sticker",
+          "name": "Eagle"
+        }
+      ]
+    },
+    {
+      "id": "throw500k",
+      "name": "Half a Million",
+      "how": "Throw 500,000 ft in all",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Power Trip in Glow Halo Yellow / Orange, Gold Foil",
+          "disc": "power_trip",
+          "code": "glow.halo.yellow.orange.gold.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_throw500k.png"
+        }
+      ]
+    },
+    {
+      "id": "silver_all",
+      "name": "Silver Lining",
+      "how": "Every course's patch silver or better",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "card border",
+          "name": "Silver Lining"
+        }
+      ]
+    },
+    {
+      "id": "molds55",
+      "name": "Disc Hoarder",
+      "how": "Own 55 molds",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Truffle Hog in Glow Tie-Dye Magenta / Yellow, Gold Foil",
+          "disc": "truffle_hog",
+          "code": "glow.tiedye.magenta.yellow.gold.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_molds55.png"
+        }
+      ]
+    },
+    {
+      "id": "online100",
+      "name": "Centurion",
+      "how": "Play 100 online rounds",
+      "tier": "Veteran",
+      "tier_color": "#bf8cff",
+      "rewards": [
+        {
+          "kind": "card border",
+          "name": "Centurion"
+        }
+      ]
+    },
+    {
+      "id": "holes5000",
+      "name": "Lifer",
+      "how": "Play 5,000 holes",
+      "tier": "Master",
+      "tier_color": "#ffb840",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Newton in Glow Burst Mint / White, Holo Foil",
+          "disc": "newton",
+          "code": "glow.burst.mint.white.holo.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_holes5000.png"
+        }
+      ]
+    },
+    {
+      "id": "albatross",
+      "name": "Albatross",
+      "how": "Make an albatross (three under on a hole)",
+      "tier": "Master",
+      "tier_color": "#ffb840",
+      "rewards": [
+        {
+          "kind": "card sticker",
+          "name": "Albatross"
+        }
+      ]
+    },
+    {
+      "id": "throw1m",
+      "name": "Million Footer",
+      "how": "Throw 1,000,000 ft in all",
+      "tier": "Master",
+      "tier_color": "#ffb840",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Coyote Bait in Charcoal, Holo Foil",
+          "disc": "coyote_bait",
+          "code": "solid.none.charcoal.charcoal.holo.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_throw1m.png"
+        }
+      ]
+    },
+    {
+      "id": "gold_all",
+      "name": "Golden Bag",
+      "how": "Every course's patch gold",
+      "tier": "Master",
+      "tier_color": "#ffb840",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Quark in Metal Flake Halo Yellow / Cream, Gold Foil",
+          "disc": "quark",
+          "code": "flake.halo.yellow.cream.gold.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_gold_all.png"
+        }
+      ]
+    },
+    {
+      "id": "stars5",
+      "name": "Star Collector",
+      "how": "Ace stars on 5 courses' patches",
+      "tier": "Master",
+      "tier_color": "#ffb840",
+      "rewards": [
+        {
+          "kind": "card sticker",
+          "name": "Ace stars"
+        }
+      ]
+    },
+    {
+      "id": "official_all",
+      "name": "Completionist",
+      "how": "Play every official layout of every course",
+      "tier": "Master",
+      "tier_color": "#ffb840",
+      "rewards": [
+        {
+          "kind": "look",
+          "name": "Dorsal in Glow Swirl Teal / Lime, Blue Foil",
+          "disc": "dorsal",
+          "code": "glow.swirl.teal.lime.blue.std",
+          "tier": "legendary",
+          "img": "img/rewards/goal_official_all.png"
+        }
+      ]
+    },
+    {
+      "id": "online_wins25",
+      "name": "Champion",
+      "how": "Win 25 online rounds",
+      "tier": "Master",
+      "tier_color": "#ffb840",
+      "rewards": [
+        {
+          "kind": "card foil",
+          "name": "Champion"
+        }
+      ]
     }
   ]
 }
