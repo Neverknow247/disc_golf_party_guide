@@ -1,6 +1,6 @@
 {
   "game_version": "0.009.000",
-  "generated": "2026-12-05T11:34:31Z",
+  "generated": "2026-12-05T13:42:54Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -1783,7 +1783,7 @@
         },
         {
           "n": 3,
-          "name": "Downhill Tunnel",
+          "name": "Down the Burrow",
           "par": 3,
           "len_m": 50.6,
           "has_b": false,
@@ -1847,7 +1847,7 @@
       ],
       "official": [
         {
-          "name": "Main",
+          "name": "Sprout",
           "set": "Full 9",
           "tee": "short",
           "basket": "A",
@@ -1857,7 +1857,7 @@
           "patch": true
         }
       ],
-      "patch_layout": "Main",
+      "patch_layout": "Sprout",
       "patch_soon": false
     },
     {
@@ -1866,8 +1866,8 @@
       "level": "Amateur",
       "about": "Nine short par 3s over a steep, hilly park meadow: birch groves, baskets on slopes, an island green and almost no out of bounds. A step up from Hazel Hollow.",
       "story": "The hills of Lagom Park aren't natural. They were built from the earth dug out for the city's tram tunnel, then planted with birches, and the parks department has looked after them ever since.\n\n\"Lagom\" means \"just the right amount\", and the city took it as a brief: not too hard, not too easy, always mown, always tidy. The signs come from the city sign shop, so the holes have numbers, not names. The regulars name them anyway: Morning Lawn, Birch Avenue, Hill Steps, The Island, Rope Run, The Slope, Hedge Line, Blossom Pocket and Clubhouse Green.",
-      "playable": false,
-      "coming_soon": true,
+      "playable": true,
+      "coming_soon": false,
       "long_tees_soon": false,
       "layouts": [
         {
@@ -1890,8 +1890,156 @@
           ]
         }
       ],
-      "holes": [],
-      "official": [],
+      "holes": [
+        {
+          "n": 1,
+          "name": "Morning Lawn",
+          "par": 3,
+          "len_m": 84.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_01.png",
+          "par_b": 3,
+          "len_b_m": 81.8,
+          "len_long_m": 113.1
+        },
+        {
+          "n": 2,
+          "name": "Birch Avenue",
+          "par": 3,
+          "len_m": 85.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_02.png",
+          "par_b": 3,
+          "len_b_m": 79.9,
+          "len_long_m": 109.8
+        },
+        {
+          "n": 3,
+          "name": "Hill Steps",
+          "par": 3,
+          "len_m": 80.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_03.png",
+          "par_b": 3,
+          "len_b_m": 63.0,
+          "len_long_m": 104.4
+        },
+        {
+          "n": 4,
+          "name": "The Island",
+          "par": 3,
+          "len_m": 65.0,
+          "has_b": false,
+          "long": true,
+          "img": "img/holes/lagom_04.png",
+          "len_long_m": 92.1
+        },
+        {
+          "n": 5,
+          "name": "Rope Run",
+          "par": 3,
+          "len_m": 120.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_05.png",
+          "par_b": 3,
+          "len_b_m": 100.7,
+          "len_long_m": 146.5
+        },
+        {
+          "n": 6,
+          "name": "The Slope",
+          "par": 3,
+          "len_m": 96.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_06.png",
+          "par_b": 3,
+          "len_b_m": 56.3,
+          "len_long_m": 120.6
+        },
+        {
+          "n": 7,
+          "name": "Hedge Line",
+          "par": 3,
+          "len_m": 71.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_07.png",
+          "par_b": 3,
+          "len_b_m": 81.9,
+          "len_long_m": 95.9
+        },
+        {
+          "n": 8,
+          "name": "Blossom Pocket",
+          "par": 3,
+          "len_m": 79.1,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_08.png",
+          "par_b": 3,
+          "len_b_m": 57.7,
+          "len_long_m": 104.7
+        },
+        {
+          "n": 9,
+          "name": "Clubhouse Green",
+          "par": 3,
+          "len_m": 89.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/lagom_09.png",
+          "par_b": 3,
+          "len_b_m": 86.0,
+          "len_long_m": 113.7
+        }
+      ],
+      "official": [
+        {
+          "name": "Blue A",
+          "set": "Full 9",
+          "tee": "long",
+          "basket": "A",
+          "par": 27,
+          "holes": 9,
+          "len_m": 990.1,
+          "patch": true
+        },
+        {
+          "name": "White A",
+          "set": "Full 9",
+          "tee": "short",
+          "basket": "A",
+          "par": 27,
+          "holes": 9,
+          "len_m": 758.3,
+          "patch": false
+        },
+        {
+          "name": "White B",
+          "set": "Full 9",
+          "tee": "short",
+          "basket": "B",
+          "par": 27,
+          "holes": 9,
+          "len_m": 661.6,
+          "patch": false
+        },
+        {
+          "name": "Blue B",
+          "set": "Full 9",
+          "tee": "long",
+          "basket": "B",
+          "par": 27,
+          "holes": 9,
+          "len_m": 899.4,
+          "patch": false
+        }
+      ],
       "patch_layout": "Blue A",
       "patch_soon": false
     },
@@ -1928,7 +2076,7 @@
       "holes": [
         {
           "n": 1,
-          "name": "Meadow Drift",
+          "name": "First Chair",
           "par": 4,
           "len_m": 176.0,
           "has_b": true,
@@ -2047,7 +2195,7 @@
           "patch": true
         },
         {
-          "name": "White A",
+          "name": "Green A",
           "set": "Full 9",
           "tee": "short",
           "basket": "A",
@@ -2057,7 +2205,7 @@
           "patch": false
         },
         {
-          "name": "White B",
+          "name": "Green B",
           "set": "Full 9",
           "tee": "short",
           "basket": "B",
@@ -2306,7 +2454,7 @@
         },
         {
           "n": 4,
-          "name": "Hollow Drop",
+          "name": "Windfall",
           "par": 3,
           "len_m": 83.0,
           "has_b": true,
@@ -2328,7 +2476,7 @@
         },
         {
           "n": 6,
-          "name": "Bottleneck",
+          "name": "Tree Island",
           "par": 3,
           "len_m": 119.0,
           "has_b": true,
@@ -2490,7 +2638,7 @@
           "patch": false
         },
         {
-          "name": "Gold A Front 9",
+          "name": "Pond Loop Gold A",
           "set": "Front 9",
           "tee": "short",
           "basket": "A",
@@ -2500,7 +2648,7 @@
           "patch": false
         },
         {
-          "name": "Gold B Front 9",
+          "name": "Pond Loop Gold B",
           "set": "Front 9",
           "tee": "short",
           "basket": "B",
@@ -2510,7 +2658,7 @@
           "patch": false
         },
         {
-          "name": "Gold A Back 9",
+          "name": "The Rows Gold A",
           "set": "Back 9",
           "tee": "short",
           "basket": "A",
@@ -2520,7 +2668,7 @@
           "patch": false
         },
         {
-          "name": "Gold B Back 9",
+          "name": "The Rows Gold B",
           "set": "Back 9",
           "tee": "short",
           "basket": "B",

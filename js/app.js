@@ -811,12 +811,22 @@
   // The official layouts (each hole set from each tee to each basket), like
   // the game's layout cards: the patch layout first, a strip of the tee
   // colour, holes, par, length, and which tees and baskets.
-  var TEE_STRIPS = { Gold: "#f2bf33", Black: "#29292b", White: "#f2f2ee", Blue: "#4d8cf2", Red: "#e64d40", Main: "#59cc59" };
+  // As the game's start.gd: the whole name ("Sprout"), else its first tee
+  // color word ("Pond Loop Gold A" -> Gold).
+  var TEE_STRIPS = { Gold: "#f2bf33", Black: "#29292b", White: "#f2f2ee", Blue: "#4d8cf2", Red: "#e64d40", Green: "#33ad52",
+    Sprout: "#8cd966", "Full Grown": "#38853d" };
+  function stripColor(name) {
+    name = String(name);
+    if (TEE_STRIPS[name]) return TEE_STRIPS[name];
+    var words = name.split(" ");
+    for (var i = 0; i < words.length; i++) if (TEE_STRIPS[words[i]]) return TEE_STRIPS[words[i]];
+    return "#8c9994";
+  }
   function officialList(c, compact) {
     var list = c.official || [];
     if (!list.length) return null;
     var items = list.map(function (o) {
-      var colour = TEE_STRIPS[String(o.name).split(" ")[0]] || "#8c9994";
+      var colour = stripColor(o.name);
       var meta = plural(o.holes, "hole", "holes") + " · par " + o.par + " · " + Math.round(o.len_m * FT_PER_M).toLocaleString("en-US") + " ft";
       return h("li", { class: "olayout" + (o.patch ? " patch" : "") },
         h("span", { class: "strip", style: { background: colour } }),
