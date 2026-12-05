@@ -408,6 +408,7 @@
     var playable = d.courses.filter(function (c) { return c.playable; }).length;
     var holes = d.courses.reduce(function (a, c) { return a + c.holes.length; }, 0);
     var cards = [
+      ["#/whatsnew", "What's New", (Array.isArray(d.whats_new) && d.whats_new.length ? "Version " + d.whats_new[0].version + ": " : "") + "what changed in each playtest build, and which player requests made it in."],
       ["#/howto", "How to Play", "Aiming, throwing, putting, wind, the rules and every key."],
       ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
       ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the four rarity tiers."],
@@ -928,6 +929,37 @@
     return out;
   }
 
+  /* --- what's new --- */
+
+  // Each playtest build's notes, newest first (guide.json "whats_new").
+  function renderWhatsNew() {
+    var builds = Array.isArray(DATA.whats_new) ? DATA.whats_new : [];
+    var out = [pageHead("What's New", "What changed in each playtest build. Items marked Player request came from requests sent through this guide: thank you!")];
+    if (!builds.length) { out.push(h("p", { class: "muted", text: "No notes yet." })); return out; }
+    builds.forEach(function (b, i) {
+      if (!b || typeof b !== "object") return;
+      var when = "";
+      if (typeof b.date === "string") {
+        var dt = new Date(b.date + "T12:00:00");
+        if (!isNaN(dt.getTime())) when = dt.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+      }
+      var secs = Array.isArray(b.sections) ? b.sections : [];
+      out.push(h("section", { class: "panel release" + (i === 0 ? " release-latest" : "") },
+        h("h2", {}, "Version " + String(b.version || "?"), i === 0 ? [" ", h("span", { class: "chip chip-soon", text: "Latest" })] : null),
+        when ? h("p", { class: "muted small", text: when }) : null,
+        secs.map(function (sec) {
+          var items = Array.isArray(sec.items) ? sec.items : [];
+          if (!items.length) return null;
+          return [h("h3", { text: String(sec.title || "") }),
+            h("ul", { class: "release-list" }, items.map(function (it) {
+              var text = typeof it === "string" ? it : String(it && it.text || "");
+              return h("li", {}, text, it && it.request ? [" ", h("span", { class: "chip chip-request", text: "Player request" })] : null);
+            }))];
+        })));
+    });
+    return out;
+  }
+
   /* --- how to play --- */
 
   // The keys and numbers come from the game (guide.json "howto"); the words
@@ -1150,7 +1182,7 @@
     return { page: parts[0] || "home", id: parts[1] || null };
   }
 
-  var TITLES = { home: "Home", howto: "How to Play", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
 
   function setTabs(page) {
     var links = document.querySelectorAll(".tabs a");
@@ -1187,6 +1219,7 @@
     switch (r.page) {
       case "home": content = renderHome(); title = null; break;
       case "howto": content = renderHowTo(); title = "How to Play"; break;
+      case "whatsnew": content = renderWhatsNew(); title = "What's New"; break;
       case "looks": content = renderLooks(); title = "Looks"; break;
       case "wear": content = renderWear(); title = "Wear"; break;
       case "courses":

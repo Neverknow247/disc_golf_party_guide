@@ -1,6 +1,6 @@
 {
   "game_version": "0.009.001",
-  "generated": "2026-12-05T14:26:37Z",
+  "generated": "2026-12-05T14:30:50Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -4113,5 +4113,436 @@
       "Wind and the map",
       "Putting"
     ]
-  }
+  },
+  "whats_new": [
+    {
+      "version": "0.009.001",
+      "date": "2026-12-05",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Lagom Park is now open to everyone, between Hazel Hollow and Vixen Valley in the course list.",
+              "request": false
+            },
+            {
+              "text": "Tee signs are redrawn with an illustrated hole map, a route cone to the basket, putt circles, and the B basket labeled.",
+              "request": false
+            },
+            {
+              "text": "Each course has its own tee sign style and font, with the course badge next to its name.",
+              "request": false
+            },
+            {
+              "text": "Course patches now show each course's badge: a hazelnut, a birch, a fox, or a barn, grayed out until earned.",
+              "request": false
+            },
+            {
+              "text": "Layouts have new names: Sprout and Full Grown, Green and Blue, Pond Loop and The Rows, each with its own tag color.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Five holes have new names, including Down the Burrow, First Chair, Windfall, and Tree Island.",
+              "request": false
+            },
+            {
+              "text": "Lagom Park shows hole numbers only, without hole names.",
+              "request": false
+            },
+            {
+              "text": "Golfer editor: eyebrows and facial hair now sit under Hair, and the match button offers Skin or Hair to fit the part.",
+              "request": false
+            },
+            {
+              "text": "Golfer editor: Paste shows the copied color, and duplicate parts are hidden, with plain parts listed first and wilder ones last.",
+              "request": false
+            },
+            {
+              "text": "Golfer editor: the golfer only zooms and turns when your mouse is over it, so scrolling the list no longer moves it.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Online, an out-of-bounds throw is now played from where the disc went out, not from the tee.",
+              "request": false
+            },
+            {
+              "text": "New trees no longer stop discs in open air between leaves; hits now match the leaves you see.",
+              "request": false
+            },
+            {
+              "text": "Golfer editor: switching categories now opens the list at the top, and clicking no longer blanks the part pictures.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.009.000",
+      "date": "2026-12-05",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "All-new golfers: build your look piece by piece, color each part, and save your own color schemes.",
+              "request": false
+            },
+            {
+              "text": "Pirate and elf pieces join the golfer editor, including elf ears and noses, peg legs, shoulder pets and two earnable sets.",
+              "request": false
+            },
+            {
+              "text": "Golfers now react on the course to parked throws, out-of-bounds shots, missed putts and their scores.",
+              "request": false
+            },
+            {
+              "text": "Over 40 card poses and 12 expressions for your player card, including moving poses.",
+              "request": false
+            },
+            {
+              "text": "Pick summer or winter when choosing a course. Winter brings snow on the ground, on the trees and falling.",
+              "request": false
+            },
+            {
+              "text": "Players who bought old-style cosmetics get their Birdie Bucks back once.",
+              "request": false
+            },
+            {
+              "text": "CPU golfers now respect mandatories and are penalized when they miss one.",
+              "request": true
+            },
+            {
+              "text": "Tee signs on player-made holes now draw their own flight lines.",
+              "request": true
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Hazel Hollow, Vixen Valley and Firfield Farm have a fresh look with new trees, rocks, flowers, grass and lakeside cattails.",
+              "request": false
+            },
+            {
+              "text": "The profile is now the Locker: Golfer, Bag, Card, Collection, Progress and Account tabs, all one size with a side menu.",
+              "request": false
+            },
+            {
+              "text": "The Pro Shop and Bag show disc cards with type, flight numbers, rarity and wear, plus a tidy info box.",
+              "request": false
+            },
+            {
+              "text": "Locked card poses, expressions and decorations can be previewed before you buy or earn them.",
+              "request": false
+            },
+            {
+              "text": "Trees between the camera and your golfer fade out so you can see your shot, and keep their shadows.",
+              "request": false
+            },
+            {
+              "text": "Play and Host pages show each layout's holes, lengths and when you last played it.",
+              "request": false
+            },
+            {
+              "text": "Online, the host now checks throws: impossible throws aren't played and cost a penalty stroke.",
+              "request": false
+            },
+            {
+              "text": "All text now uses American spelling.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Menus no longer jump back to the top after you pick something from a list.",
+              "request": false
+            },
+            {
+              "text": "Out-of-bounds stripes no longer shimmer in the distance.",
+              "request": false
+            },
+            {
+              "text": "Fixed invisible tree branches, floating logs and tiny stumps that blocked or looked wrong on the course.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.008.005",
+      "date": "2026-12-04",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Skills now go up to 22 and levels up to 42. Every skill must reach 10 before any goes higher.",
+              "request": false
+            },
+            {
+              "text": "Accessories like the rosin, energy bar, visor, and compass level up as you wear them, up to level 3.",
+              "request": false
+            },
+            {
+              "text": "Long-term goals: 19 goals in Regular, Veteran, and Master tiers, each giving an exclusive look or card decoration.",
+              "request": false
+            },
+            {
+              "text": "Diamond course patches for a birdie or better on every hole in one round, plus ace stars for each hole aced.",
+              "request": false
+            },
+            {
+              "text": "The Play page shows official layouts as cards with tee color, holes, par, length, your best score, and times played.",
+              "request": false
+            },
+            {
+              "text": "Online lobby: guests can ready up, and the round starts once everyone is ready.",
+              "request": false
+            },
+            {
+              "text": "A new kneeling drive throw style: a low backhand from one knee that stays under branches.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "The arrow keys now step and pivot, keeping your front foot planted behind the marker. Aim and loft stay on A, D, W, S.",
+              "request": true
+            },
+            {
+              "text": "Discs are sorted the same way in the bag and the Pro Shop: by speed, then glide, turn, fade, and name.",
+              "request": false
+            },
+            {
+              "text": "Each unlock now comes from exactly one goal, so no single achievement opens two items.",
+              "request": false
+            },
+            {
+              "text": "Leaving a round online returns a guest to the lobby while others play on. The host leaving ends it for all.",
+              "request": false
+            },
+            {
+              "text": "Mixed layouts are gone: the official layout you pick sets every hole, and hosting a game fits the screen.",
+              "request": false
+            },
+            {
+              "text": "The hole line now names the course and layout you're playing.",
+              "request": false
+            },
+            {
+              "text": "Vixen Valley: hole 2's B basket is raised, and hole 5's short tee moved slightly right.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Online, everyone now sees the thrower's real power meter, so clean releases no longer look orange or red.",
+              "request": false
+            },
+            {
+              "text": "Guest disc tiles in the daily shop now name their color and rarity.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.008.004",
+      "date": "2026-12-03",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "The Pro Shop's Today tab has a used bin: three played-in discs a day at their real wear, the same for everyone.",
+              "request": true
+            },
+            {
+              "text": "Old Printing, a new Legendary stamp edition with each brand's retro stamp, found only in the used bin and among rare found discs.",
+              "request": true
+            },
+            {
+              "text": "Mythic misprints: a new top tier over any look, with Offset, Double-Strike, Clipped and Triple-Strike stamps, each one of a kind.",
+              "request": false
+            },
+            {
+              "text": "Every trophy has a Custom order button that buys a fresh copy of that disc in its look for 10 times its price.",
+              "request": true
+            },
+            {
+              "text": "Profile > Stats keeps your longest throw and longest putt made, and the round's end tells you when you beat one.",
+              "request": true
+            },
+            {
+              "text": "Rounds are played on named layouts, like White A or Blue B, and you can build and save your own tee and basket mix.",
+              "request": false
+            },
+            {
+              "text": "Winning an online round pays 15 Birdie Bucks for each golfer you beat, scaled by the number of holes.",
+              "request": false
+            },
+            {
+              "text": "In the online lobby, a Bag button on each player's row lets you look through their bag.",
+              "request": false
+            },
+            {
+              "text": "A Guide & feedback button on the main menu opens the player guide.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "The shop's flight chart outlines the disc's own line and has a Compare button: your whole bag, the same disc type, or none.",
+              "request": true
+            },
+            {
+              "text": "Flight numbers changed by wear show in orange, with the printed numbers in the tooltip.",
+              "request": true
+            },
+            {
+              "text": "Discs whose turn and fade cancel out are now labeled Stable instead of Understable. Eight discs changed.",
+              "request": true
+            },
+            {
+              "text": "The end-of-round scorecard ranks everyone with a trophy and medals, and saved round cards show totals and every player's scores.",
+              "request": false
+            },
+            {
+              "text": "Course patches are earned on each course's patch layout, and gold needs silver first. Bigger bags and guest drivers now unlock by patches.",
+              "request": false
+            },
+            {
+              "text": "Look prices went up, so rare looks cost more.",
+              "request": false
+            },
+            {
+              "text": "Vixen Valley 3's drop zone moved to a small pad just over the footbridge.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "A stray disc no longer appears during the hole flyover.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.008.000",
+      "date": "2026-12-03",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Vixen Valley is open to play: nine holes with A and B baskets, short and long tees.",
+              "request": false
+            },
+            {
+              "text": "Golfer cards: design your own with shapes, borders, foils, stickers and a posed photo, and collect the cards of golfers you play online.",
+              "request": false
+            },
+            {
+              "text": "Course patches (bronze, silver, gold) for your bag and card, and new cards open from a pack in the menu.",
+              "request": false
+            },
+            {
+              "text": "Every finished round is saved. Profile > Stats shows each course hole by hole and every round's scorecard.",
+              "request": false
+            },
+            {
+              "text": "Each mold's first ace on an official course gives you a gold copy of that disc.",
+              "request": false
+            },
+            {
+              "text": "Two new accessories: the Sun visor (+1 Accuracy) and the Wind compass (+1 Line Reading).",
+              "request": false
+            },
+            {
+              "text": "A search box on the shop's Discs tab and the bag page finds discs by name or maker.",
+              "request": false
+            },
+            {
+              "text": "The Look editor has a pop-out color panel for each item, and beards get their own color.",
+              "request": false
+            },
+            {
+              "text": "A start-up splash screen, plus new Music and Voice volume sliders.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Crosswinds drift every disc, putts included, and Q and E tilt putts.",
+              "request": false
+            },
+            {
+              "text": "The ground shows its slopes with shading and soft mowing stripes.",
+              "request": false
+            },
+            {
+              "text": "Trees only fade when they're behind your golfer, so a tree you could hit is always visible.",
+              "request": false
+            },
+            {
+              "text": "Profile, Bag and Pro Shop open from the online lobby, and the other players stand with your golfer.",
+              "request": false
+            },
+            {
+              "text": "Accessories cost more, and the Disc retriever saves one disc per round. Editing an official hole now makes your own copy.",
+              "request": false
+            },
+            {
+              "text": "The wind sound is softer and quieter.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "The rangefinder reads fallen trunks and water towers by their real shape.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

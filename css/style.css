@@ -483,3 +483,12 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 .keys-table th, .keys-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: .92rem; }
 .keys-table th { font-weight: 600; }
 @media (max-width: 560px) { .throw-list { grid-template-columns: 1fr; } .throw-list dd { margin-bottom: 6px; } }
+
+/* What's New */
+.release { margin-top: 16px; }
+.release h2 { margin: 0; font-size: 1.5rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.release h3 { margin: 14px 0 6px; font-size: 1.1rem; }
+.release-latest { border-left: 4px solid var(--accent); }
+.release-list { margin: 0; padding-left: 1.2em; }
+.release-list li { margin-bottom: 5px; max-width: 80ch; }
+.chip-request { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-size: .72rem; }
