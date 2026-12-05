@@ -1,6 +1,6 @@
 {
-  "game_version": "0.008.004",
-  "generated": "2026-12-04T05:15:13Z",
+  "game_version": "0.009.000",
+  "generated": "2026-12-05T11:34:31Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -165,7 +165,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Honor Student (hole three putts from outside the circle in one round) to unlock",
+      "unlock": "Hole three putts from outside the circle in one round to unlock",
       "color": "#5bc3f2",
       "img": "img/discs/a_plus.png"
     },
@@ -355,7 +355,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Midlife Crisis (play 20 rounds) to unlock",
+      "unlock": "Play 20 rounds to unlock",
       "color": "#f23d88",
       "img": "img/discs/midlife_crisis.png"
     },
@@ -374,7 +374,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Moonshot (a throw of 300 ft or more) to unlock",
+      "unlock": "A throw of 300 ft or more to unlock",
       "color": "#f2ab79",
       "img": "img/discs/space_rock.png"
     },
@@ -583,7 +583,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Early Bird (a birdie or better on the first hole of a round) to unlock",
+      "unlock": "A birdie or better on the first hole of a round to unlock",
       "color": "#3d95f2",
       "img": "img/discs/early_bird.png"
     },
@@ -602,7 +602,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Two Under (an eagle or better on a hole) to unlock",
+      "unlock": "An eagle or better on a hole to unlock",
       "color": "#a279f2",
       "img": "img/discs/two_under.png"
     },
@@ -811,7 +811,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Back From the Dead (par or better on a hole where you took a penalty throw) to unlock",
+      "unlock": "Par or better on a hole where you took a penalty throw to unlock",
       "color": "#a2f23d",
       "img": "img/discs/poltergeist.png"
     },
@@ -887,7 +887,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Straight A's (a round of 9 or more holes with no bogey) to unlock",
+      "unlock": "A round of 9 or more holes with no bogey to unlock",
       "color": "#d479f2",
       "img": "img/discs/honor_roll.png"
     },
@@ -944,7 +944,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn Bird Dog (three birdies in a row in a round) to unlock",
+      "unlock": "Three birdies in a row in a round to unlock",
       "color": "#d6f279",
       "img": "img/discs/butcher_bird.png"
     },
@@ -963,7 +963,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Earn By the Book (an 18-hole round with no penalty throw) to unlock",
+      "unlock": "An 18-hole round with no penalty throw to unlock",
       "color": "#5bf264",
       "img": "img/discs/hall_monitor.png"
     },
@@ -1890,7 +1890,7 @@
       ],
       "holes": [],
       "official": [],
-      "patch_layout": "Short A",
+      "patch_layout": "Blue A",
       "patch_soon": false
     },
     {
