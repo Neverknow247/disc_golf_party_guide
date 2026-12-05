@@ -158,6 +158,7 @@ main { padding-top: 24px; padding-bottom: 48px; min-height: 70vh; }
 /* ---------- generic pieces ---------- */
 
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 70ch; }
+.story p { max-width: 70ch; }
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 

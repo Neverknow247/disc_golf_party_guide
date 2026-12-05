@@ -409,7 +409,7 @@
     var holes = d.courses.reduce(function (a, c) { return a + c.holes.length; }, 0);
     var cards = [
       ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
-      ["#/looks", "Looks", "Colours, finishes, foils and stamps, and the four rarity tiers."],
+      ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the four rarity tiers."],
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
       ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
       ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + " and the discs they give."],
@@ -648,7 +648,7 @@
         h("h3", { style: { "margin-top": "14px" }, text: "Foils" }), chips(L.foils),
         h("h3", { style: { "margin-top": "14px" }, text: "Editions" }), chips(L.editions))));
     out.push(h("div", { class: "panel", style: { "margin-top": "16px" } },
-      h("h3", { text: "Colours" }),
+      h("h3", { text: "Colors" }),
       h("ul", { class: "swatches" }, (L.colors || []).map(function (c) {
         var col = safeColor(c.hex);
         return h("li", {}, h("span", { class: "swatch", style: col ? { "--sw": col } : null, "aria-hidden": "true" }), h("span", { text: c.name }));
@@ -868,6 +868,10 @@
         soon ? h("span", { class: "badge chip-soon", text: "Coming soon" }) : null),
       h("h1", { tabindex: "-1", style: { "margin-top": "8px" }, text: c.name }),
       h("p", { class: "lead", text: c.about }),
+      // The course's story: made up for the game (each course its own place
+      // with its own owner), a paragraph per blank line.
+      c.story ? h("h2", { text: "The story" }) : null,
+      c.story ? h("div", { class: "story" }, String(c.story).split(/\n\s*\n/).map(function (para) { return h("p", { text: para }); })) : null,
       h("h2", { text: "Layouts" }),
       (c.official || []).length ? officialList(c, false) : layoutList(c),
       (c.official || []).length ? h("h3", { text: "Hole sets" }) : null,
