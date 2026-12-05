@@ -369,6 +369,15 @@
    "status": "received",
    "version": "",
    "note": ""
+  },
+  {
+   "num": "R43",
+   "at": "2026-12-05",
+   "type": "other",
+   "title": "No pay when the host leaves mid-round",
+   "status": "received",
+   "version": "",
+   "note": "On the Known Issues page."
   }
  ]
 }

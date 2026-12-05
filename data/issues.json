@@ -7,6 +7,13 @@
    "title": "The menu golfer's arm bends oddly after a throw",
    "about": "On the main menu, as the golfer goes from a throw back to standing, the throwing arm can twist through odd angles for a moment. It's only the look; play isn't affected.",
    "workaround": ""
+  },
+  {
+   "ref": "R43",
+   "area": "Online",
+   "title": "A round that ends when the host leaves pays nothing",
+   "about": "If the host quits or drops out partway through an online round, the round ends for everyone and nobody gets the Birdie Bucks or XP for the holes already played.",
+   "workaround": "Rounds against CPU golfers and offline rounds aren't affected."
   }
  ]
 }
