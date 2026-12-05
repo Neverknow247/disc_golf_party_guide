@@ -412,6 +412,7 @@
       ["#/howto", "How to Play", "Aiming, throwing, putting, wind, the rules and every key."],
       ["#/progression", "Progression", "How you earn Birdie Bucks and XP, levels and skill points, and every bag and accessory."],
       ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
+      ["#/compare", "Compare Discs", "Up to four discs side by side: their flights from above and their numbers."],
       ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the four rarity tiers."],
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
       ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
@@ -592,6 +593,7 @@
             h("dt", { text: "Shop" }), h("dd", { text: sold }),
             brand && brand.trait ? [h("dt", { text: "Plastic" }), h("dd", { text: brand.trait.name + ": " + brand.trait.note })] : null))),
       brand && brand.about ? h("p", { class: "muted", style: { "margin-top": "14px" } }, h("strong", { text: d.brand_name + ": " }), brand.about) : null,
+      h("p", { style: { "margin-top": "12px" } }, h("a", { class: "btn btn-small", href: compareHref([d.id]), text: "Compare with other discs" })),
       stages.length ? h("details", { class: "fb-details" },
         h("summary", { text: "Worn flight numbers" }),
         h("div", { class: "table-scroll" }, h("table", {},
@@ -599,6 +601,128 @@
           h("tbody", {}, wornRows))),
         h("p", { class: "small muted" }, "More on the ", h("a", { href: "#/wear", text: "Wear page" }), ".")) : null,
       feedbackWidget({ type: "disc", id: d.id, name: d.name, label: d.name }));
+  }
+
+  /* --- compare discs --- */
+
+  var CMP_COLORS = ["#f08a24", "#3fa7e0", "#d45ad0", "#5fc26a"];
+  var CMP_MAX = 4;
+
+  // The discs in the address (#/compare/id1,id2), known ones only, at most 4.
+  function compareIds(raw) {
+    var out = [];
+    String(raw || "").split(",").forEach(function (id) {
+      if (id && discById(id) && out.indexOf(id) < 0 && out.length < CMP_MAX) out.push(id);
+    });
+    return out;
+  }
+  function compareHref(ids) { return "#/compare" + (ids.length ? "/" + ids.map(encodeURIComponent).join(",") : ""); }
+
+  // The overhead chart: each disc's flight line from the tee (bottom) up the
+  // fairway, with distance lines every 50 ft.
+  function flightChart(discs) {
+    var NS = "http://www.w3.org/2000/svg";
+    var el = function (tag, attrs) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, String(attrs[k]));
+      return e;
+    };
+    var far = 100, wide = 40;
+    discs.forEach(function (d) {
+      (Array.isArray(d.flight) ? d.flight : []).forEach(function (p) {
+        far = Math.max(far, Number(p[1]) || 0);
+        wide = Math.max(wide, Math.abs(Number(p[0]) || 0));
+      });
+    });
+    far = Math.ceil((far + 20) / 50) * 50;
+    wide = Math.ceil((wide + 15) / 25) * 25;
+    var W = 360, H = 520, padT = 14, padB = 26;
+    var sy = (H - padT - padB) / far, sx = Math.min(sy, (W / 2 - 10) / wide);
+    var X = function (a) { return W / 2 + a * sx; }, Y = function (b) { return H - padB - b * sy; };
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, class: "cmp-chart", role: "img",
+      "aria-label": "Flight lines from above: " + discs.map(function (d) { return d.name; }).join(", ") });
+    for (var f = 50; f <= far; f += 50) {
+      svg.appendChild(el("line", { x1: 0, x2: W, y1: Y(f), y2: Y(f), class: "cmp-grid" }));
+      var t = el("text", { x: 4, y: Y(f) - 3, class: "cmp-tick" }); t.textContent = f + " ft"; svg.appendChild(t);
+    }
+    svg.appendChild(el("line", { x1: X(0), x2: X(0), y1: Y(0), y2: Y(far), class: "cmp-center" }));
+    discs.forEach(function (d, i) {
+      var pts = (Array.isArray(d.flight) ? d.flight : []).map(function (p) { return X(Number(p[0]) || 0).toFixed(1) + "," + Y(Number(p[1]) || 0).toFixed(1); });
+      if (pts.length < 2) return;
+      svg.appendChild(el("polyline", { points: pts.join(" "), class: "cmp-shadow" }));
+      svg.appendChild(el("polyline", { points: pts.join(" "), class: "cmp-line", stroke: CMP_COLORS[i] }));
+      var last = d.flight[d.flight.length - 1];
+      svg.appendChild(el("circle", { cx: X(last[0]), cy: Y(last[1]), r: 5, fill: CMP_COLORS[i], class: "cmp-dot" }));
+    });
+    var tee = el("text", { x: W / 2, y: H - 8, class: "cmp-tick", "text-anchor": "middle" }); tee.textContent = "Tee"; svg.appendChild(tee);
+    return svg;
+  }
+
+  function renderCompare(raw) {
+    var ids = compareIds(raw);
+    var discs = ids.map(discById);
+    var sorted = DATA.discs.slice().sort(function (a, b) { return a.speed - b.speed || a.name.localeCompare(b.name); });
+    var go = function (list) { location.hash = compareHref(list); };
+
+    var picker = h("select", { id: "cmp-add", "aria-label": "Add a disc", disabled: ids.length >= CMP_MAX, onchange: function (e) {
+      var v = e.target.value; if (v) go(ids.concat([v]));
+    } }, h("option", { value: "", text: ids.length >= CMP_MAX ? "Four discs at most" : "Add a disc..." }),
+      ["Putter", "Approach", "Midrange", "Fairway", "Distance"].map(function (cat) {
+        var list = sorted.filter(function (d) { return d.category === cat && ids.indexOf(d.id) < 0; });
+        return list.length ? h("optgroup", { label: cat }, list.map(function (d) {
+          return h("option", { value: d.id, text: d.name + "  (" + [d.speed, d.glide, d.turn, d.fade].join(" / ") + ")" });
+        })) : null;
+      }));
+
+    var chips = h("ul", { class: "cmp-chips" }, discs.map(function (d, i) {
+      return h("li", { style: { "--c": CMP_COLORS[i] } },
+        h("span", { class: "cmp-swatch", "aria-hidden": "true" }),
+        h("a", { href: "#/discs/" + encodeURIComponent(d.id), text: d.name }),
+        h("button", { type: "button", class: "cmp-x", "aria-label": "Remove " + d.name, text: "×", onclick: function () {
+          go(ids.filter(function (x) { return x !== d.id; }));
+        } }));
+    }));
+
+    var out = [
+      pageHead("Compare Discs", "Pick up to four discs to see their flights side by side, from above, with their numbers."),
+      h("div", { class: "cmp-bar" }, chips, picker, ids.length ? h("button", { type: "button", class: "btn btn-small", text: "Clear", onclick: function () { go([]); } }) : null)
+    ];
+    if (!discs.length) {
+      out.push(h("p", { class: "muted", text: "Add a disc to start. You can also open any disc on the Discs page and press Compare." }));
+      return out;
+    }
+    var far = function (d) { var f = d.flight || []; return f.length ? Math.round(f[f.length - 1][1]) : 0; };
+    var side = function (d) {
+      var f = d.flight || []; if (!f.length) return "";
+      var x = Math.round(f[f.length - 1][0]);
+      return x === 0 ? "straight" : Math.abs(x) + " ft " + (x > 0 ? "right" : "left");
+    };
+    var row = function (label, fn) {
+      return h("tr", {}, h("th", { scope: "row", text: label }), discs.map(function (d, i) {
+        var v = fn(d, i);
+        return h("td", {}, v);
+      }));
+    };
+    out.push(h("div", { class: "cmp-layout" },
+      h("figure", { class: "panel cmp-figure" }, flightChart(discs),
+        h("figcaption", { class: "small muted", text: "A right-handed backhand thrown at each disc's own sweet spot (the white notch on the power bar), flat, with no wind, to where it lands. Skips and rolls not shown. A left-handed or forehand throw mirrors it." })),
+      h("div", { class: "table-scroll cmp-table-wrap" }, h("table", { class: "cmp-table" },
+        h("thead", {}, h("tr", {}, h("th", { text: "" }), discs.map(function (d, i) {
+          return h("th", { scope: "col", style: { "--c": CMP_COLORS[i] } }, h("span", { class: "cmp-swatch", "aria-hidden": "true" }), d.name);
+        }))),
+        h("tbody", {},
+          row("Type", function (d) { return d.category; }),
+          row("Brand", function (d) { return d.brand_name; }),
+          row("Speed", function (d) { return fmtNum(d.speed); }),
+          row("Glide", function (d) { return fmtNum(d.glide); }),
+          row("Turn", function (d) { return fmtNum(d.turn); }),
+          row("Fade", function (d) { return fmtNum(d.fade); }),
+          row("Stability", function (d) { return h("span", { class: stabClass(d.stability), text: d.stability }); }),
+          row("Carry", function (d) { return far(d) + " ft"; }),
+          row("Lands", function (d) { return side(d); }),
+          row("Price", function (d) { return priceNode(d); }),
+          row("Unlock", function (d) { return d.unlock; }))))));
+    return out;
   }
 
   /* --- looks --- */
@@ -1380,7 +1504,7 @@
     return { page: parts[0] || "home", id: parts[1] || null };
   }
 
-  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
 
   function setTabs(page) {
     var links = document.querySelectorAll(".tabs a");
@@ -1393,7 +1517,7 @@
   function render(force) {
     if (!DATA) return;
     var r = parseRoute();
-    var pageKey = r.page + (r.page === "courses" && r.id ? "/" + r.id : "");
+    var pageKey = r.page + ((r.page === "courses" || r.page === "compare") && r.id ? "/" + r.id : "");
 
     // Opening or closing a disc only touches the modal, not the grid.
     if (r.page === "discs") {
@@ -1420,6 +1544,7 @@
       case "whatsnew": content = renderWhatsNew(); title = "What's New"; break;
       case "progression": content = renderProgression(); title = "Progression"; break;
       case "issues": content = renderIssues(); title = "Known Issues"; break;
+      case "compare": content = renderCompare(r.id); title = "Compare Discs"; break;
       case "looks": content = renderLooks(); title = "Looks"; break;
       case "wear": content = renderWear(); title = "Wear"; break;
       case "courses":

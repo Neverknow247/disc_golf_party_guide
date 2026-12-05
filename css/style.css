@@ -529,3 +529,27 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 .issue-report { margin-top: 24px; }
 .issue-report h2 { margin-top: 0; }
 .chip-fixed { background: #3fb36b; color: #08140c; border-color: #3fb36b; }
+
+/* Compare discs */
+.cmp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 16px; }
+.cmp-bar select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font: inherit; max-width: 100%; }
+.cmp-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cmp-chips li { display: flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--c); border-radius: 999px; padding: 3px 4px 3px 10px; }
+.cmp-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c); margin-right: 4px; vertical-align: -1px; }
+.cmp-x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 50%; }
+.cmp-x:hover { color: var(--ink); background: var(--line); }
+.cmp-layout { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 800px) { .cmp-layout { grid-template-columns: 1fr; } }
+.cmp-figure { margin: 0; }
+.cmp-chart { width: 100%; height: auto; display: block; background: color-mix(in srgb, var(--fairway) 14%, var(--panel)); border-radius: 8px; }
+.cmp-grid { stroke: var(--line); stroke-width: 1; }
+.cmp-center { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 4; opacity: .6; }
+.cmp-tick { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.cmp-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-shadow { fill: none; stroke: rgba(0,0,0,.55); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-dot { stroke: rgba(0,0,0,.6); stroke-width: 1.5; }
+.cmp-table { border-collapse: collapse; width: 100%; }
+.cmp-table th, .cmp-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .93rem; }
+.cmp-table thead th { font-size: 1rem; white-space: nowrap; }
+.cmp-table tbody th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.cmp-bar select { width: auto; flex: 0 1 320px; }
