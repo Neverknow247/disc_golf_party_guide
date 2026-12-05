@@ -511,3 +511,13 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 .req-received .req-status { background: var(--panel-2); color: var(--ink); border-color: var(--line); }
 .btn-small { padding: 5px 12px; font-size: .88rem; }
 .req-list .panel + .panel { margin-top: 0; }
+
+/* Progression */
+.prog-table { margin: 6px 0 10px; max-width: 900px; }
+.prog-table thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.prog-levels { margin: 8px 0; }
+.prog-levels summary { cursor: pointer; font-weight: 600; }
+.prog-table thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.prog-levels { margin: 8px 0; }
+.prog-levels summary { cursor: pointer; font-weight: 600; }
+.prog-table .nowrap { white-space: nowrap; }

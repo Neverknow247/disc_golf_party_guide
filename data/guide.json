@@ -1,6 +1,6 @@
 {
   "game_version": "0.009.001",
-  "generated": "2026-12-05T14:30:50Z",
+  "generated": "2026-12-05T14:38:40Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -4544,5 +4544,368 @@
         }
       ]
     }
-  ]
+  ],
+  "progression": {
+    "currency": "Birdie Bucks",
+    "money": {
+      "per_hole": 6,
+      "par": 4,
+      "birdie": 12,
+      "eagle": 30,
+      "ace": 100,
+      "finish_per_hole": 2,
+      "level_mult": {
+        "Beginner": 1.0,
+        "Amateur": 1.1,
+        "Veteran": 1.25,
+        "Pro": 1.5
+      },
+      "cpu_beaten": {
+        "Beginner": 10,
+        "Amateur": 20,
+        "Veteran": 35,
+        "Pro": 50
+      },
+      "cpu_min_holes": 9,
+      "cpu_full_holes": 18,
+      "online_win": 15,
+      "custom_per_hole": 3,
+      "custom_max_holes": 18,
+      "lesson": 120,
+      "first_finish": [
+        {
+          "course": "meadows",
+          "bb": 100
+        },
+        {
+          "course": "lagom",
+          "bb": 135
+        },
+        {
+          "course": "vixen",
+          "bb": 165
+        },
+        {
+          "course": "firfield",
+          "bb": 235
+        }
+      ]
+    },
+    "xp": {
+      "per_hole": 10,
+      "bogey": 2,
+      "par": 5,
+      "birdie": 9,
+      "eagle": 14,
+      "ace": 25,
+      "finish_per_hole": 3,
+      "max_level": 42,
+      "levels": [
+        {
+          "level": 2,
+          "need": 120,
+          "total": 120
+        },
+        {
+          "level": 3,
+          "need": 200,
+          "total": 320
+        },
+        {
+          "level": 4,
+          "need": 340,
+          "total": 660
+        },
+        {
+          "level": 5,
+          "need": 450,
+          "total": 1110
+        },
+        {
+          "level": 6,
+          "need": 580,
+          "total": 1690
+        },
+        {
+          "level": 7,
+          "need": 720,
+          "total": 2410
+        },
+        {
+          "level": 8,
+          "need": 860,
+          "total": 3270
+        },
+        {
+          "level": 9,
+          "need": 1000,
+          "total": 4270
+        },
+        {
+          "level": 10,
+          "need": 1150,
+          "total": 5420
+        },
+        {
+          "level": 11,
+          "need": 1300,
+          "total": 6720
+        },
+        {
+          "level": 12,
+          "need": 1450,
+          "total": 8170
+        },
+        {
+          "level": 13,
+          "need": 1600,
+          "total": 9770
+        },
+        {
+          "level": 14,
+          "need": 1750,
+          "total": 11520
+        },
+        {
+          "level": 15,
+          "need": 1900,
+          "total": 13420
+        },
+        {
+          "level": 16,
+          "need": 2050,
+          "total": 15470
+        },
+        {
+          "level": 17,
+          "need": 2200,
+          "total": 17670
+        },
+        {
+          "level": 18,
+          "need": 2350,
+          "total": 20020
+        },
+        {
+          "level": 19,
+          "need": 2500,
+          "total": 22520
+        },
+        {
+          "level": 20,
+          "need": 2650,
+          "total": 25170
+        },
+        {
+          "level": 21,
+          "need": 2800,
+          "total": 27970
+        },
+        {
+          "level": 22,
+          "need": 2950,
+          "total": 30920
+        },
+        {
+          "level": 23,
+          "need": 3100,
+          "total": 34020
+        },
+        {
+          "level": 24,
+          "need": 3250,
+          "total": 37270
+        },
+        {
+          "level": 25,
+          "need": 3400,
+          "total": 40670
+        },
+        {
+          "level": 26,
+          "need": 3550,
+          "total": 44220
+        },
+        {
+          "level": 27,
+          "need": 3700,
+          "total": 47920
+        },
+        {
+          "level": 28,
+          "need": 3850,
+          "total": 51770
+        },
+        {
+          "level": 29,
+          "need": 4000,
+          "total": 55770
+        },
+        {
+          "level": 30,
+          "need": 4150,
+          "total": 59920
+        },
+        {
+          "level": 31,
+          "need": 4300,
+          "total": 64220
+        },
+        {
+          "level": 32,
+          "need": 4450,
+          "total": 68670
+        },
+        {
+          "level": 33,
+          "need": 4600,
+          "total": 73270
+        },
+        {
+          "level": 34,
+          "need": 4750,
+          "total": 78020
+        },
+        {
+          "level": 35,
+          "need": 4900,
+          "total": 82920
+        },
+        {
+          "level": 36,
+          "need": 5050,
+          "total": 87970
+        },
+        {
+          "level": 37,
+          "need": 5200,
+          "total": 93170
+        },
+        {
+          "level": 38,
+          "need": 5350,
+          "total": 98520
+        },
+        {
+          "level": 39,
+          "need": 5500,
+          "total": 104020
+        },
+        {
+          "level": 40,
+          "need": 5650,
+          "total": 109670
+        },
+        {
+          "level": 41,
+          "need": 5800,
+          "total": 115470
+        },
+        {
+          "level": 42,
+          "need": 5950,
+          "total": 121420
+        }
+      ]
+    },
+    "skills": {
+      "start": 9,
+      "max": 22,
+      "all_first": 10,
+      "peak": 25
+    },
+    "bags": [
+      {
+        "name": "Starter bag",
+        "discs": 6,
+        "pockets": 1,
+        "price": 0,
+        "unlock": "Every golfer has it"
+      },
+      {
+        "name": "Sling bag",
+        "discs": 9,
+        "pockets": 1,
+        "price": 1000,
+        "unlock": "Earn 3 bronze or better course patches to unlock"
+      },
+      {
+        "name": "Tour bag",
+        "discs": 12,
+        "pockets": 2,
+        "price": 3000,
+        "unlock": "Earn 6 silver or better course patches to unlock"
+      },
+      {
+        "name": "Pro Bag",
+        "discs": 15,
+        "pockets": 3,
+        "price": 6000,
+        "unlock": "Earn 10 gold course patches to unlock"
+      }
+    ],
+    "accessories": [
+      {
+        "name": "Rangefinder",
+        "about": "See how far away anything is",
+        "price": 600,
+        "levels": false,
+        "unlock": "Play 18 holes to unlock"
+      },
+      {
+        "name": "Rosin bag",
+        "about": "+1 Control, up to +3 as it levels up with use",
+        "price": 1500,
+        "levels": true,
+        "unlock": "An 18-hole round with no bogey to unlock"
+      },
+      {
+        "name": "Energy bar",
+        "about": "+1 Power, up to +3 as it levels up with use",
+        "price": 1500,
+        "levels": true,
+        "unlock": "Throw 25,000 ft in all to unlock"
+      },
+      {
+        "name": "Sun visor",
+        "about": "+1 Accuracy, up to +3 as it levels up with use",
+        "price": 1500,
+        "levels": true,
+        "unlock": "A round of 9 or more holes with no penalty throw to unlock"
+      },
+      {
+        "name": "Wind compass",
+        "about": "+1 Line Reading, up to +3 as it levels up with use",
+        "price": 1500,
+        "levels": true,
+        "unlock": "Play 54 holes to unlock"
+      },
+      {
+        "name": "Disc retriever",
+        "about": "Fish one disc a round back out of the water",
+        "price": 500,
+        "levels": false,
+        "unlock": "Play 36 holes to unlock"
+      },
+      {
+        "name": "Lucky charm",
+        "about": "Rounds of 9+ holes: sometimes you spot a beat-in disc on the way to a tee - any disc in the shop, good for a few rounds",
+        "price": 2500,
+        "levels": false,
+        "unlock": "Hole a throw from 100 ft or more that wasn't the tee shot to unlock"
+      },
+      {
+        "name": "Grip gloves",
+        "about": "A mistimed throw goes only half as far wrong",
+        "price": 1800,
+        "levels": false,
+        "unlock": "Land 10 throws from 100 ft or more within 10 ft of the basket to unlock"
+      }
+    ],
+    "gear_levels": [
+      0,
+      5000,
+      20000
+    ]
+  }
 }

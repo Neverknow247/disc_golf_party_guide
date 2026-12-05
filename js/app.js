@@ -410,6 +410,7 @@
     var cards = [
       ["#/whatsnew", "What's New", (Array.isArray(d.whats_new) && d.whats_new.length ? "Version " + d.whats_new[0].version + ": " : "") + "what changed in each playtest build, and which player requests made it in."],
       ["#/howto", "How to Play", "Aiming, throwing, putting, wind, the rules and every key."],
+      ["#/progression", "Progression", "How you earn Birdie Bucks and XP, levels and skill points, and every bag and accessory."],
       ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
       ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the four rarity tiers."],
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
@@ -929,6 +930,98 @@
     return out;
   }
 
+  /* --- progression --- */
+
+  // What a round pays, XP and levels, skills, bags and accessories: the
+  // numbers come from the game (guide.json "progression").
+  function renderProgression() {
+    var P = DATA.progression && typeof DATA.progression === "object" ? DATA.progression : {};
+    var M = P.money || {}, X = P.xp || {}, S = P.skills || {};
+    var cur = typeof P.currency === "string" ? P.currency : currency();
+    var n = function (v) { return (Number(v) || 0).toLocaleString("en-US"); };
+    var bb = function (v) { return n(v) + " " + cur; };
+    var row = function (a, b) { return h("tr", {}, h("th", { scope: "row", text: a }), h("td", { text: b })); };
+    var table = function (rows, head) {
+      return h("table", { class: "keys-table prog-table" },
+        head ? h("thead", {}, h("tr", {}, head.map(function (t) { return h("th", { scope: "col", text: t }); }))) : null,
+        h("tbody", {}, rows));
+    };
+    var courseName = function (id) { var c = courseById(id); return c ? c.name : id; };
+    var lm = M.level_mult || {}, cpu = M.cpu_beaten || {};
+    var LV = ["Beginner", "Amateur", "Veteran", "Pro"];
+    var levels = Array.isArray(X.levels) ? X.levels : [];
+    var at = function (lv) { for (var i = 0; i < levels.length; i++) if (levels[i].level === lv) return levels[i]; return null; };
+    var gl = Array.isArray(P.gear_levels) ? P.gear_levels : [];
+    var top = X.max_level || 42;
+
+    var sections = [
+      ["money", cur, [
+        h("p", { text: cur + " are the game's money: discs, looks, bags, accessories and cosmetics all cost them. A finished round pays at the end. Practice, the hole editor and a round you quit pay nothing." }),
+        h("h3", { text: "Each hole" }),
+        table([row("Every hole finished", bb(M.per_hole)), row("Par", "+" + bb(M.par)), row("Birdie", "+" + bb(M.birdie)),
+          row("Eagle or better", "+" + bb(M.eagle)), row("Ace", "+" + bb(M.ace) + " (instead of the birdie or eagle bonus)"),
+          row("Finishing the round", bb(M.finish_per_hole) + " per hole in it")]),
+        h("p", { text: "All of that is multiplied by the course's level:" }),
+        table(LV.filter(function (k) { return lm[k] != null; }).map(function (k) {
+          var cs = (DATA.courses || []).filter(function (c) { return c.playable && c.level === k; }).map(function (c) { return c.name; });
+          return row(k, "x" + lm[k] + (cs.length ? " (" + cs.join(", ") + ")" : ""));
+        })),
+        h("h3", { text: "On top" }),
+        h("ul", {},
+          h("li", { text: "Each CPU golfer you beat (a lower total) in a round of " + (M.cpu_min_holes || 9) + " holes or more: " +
+            LV.filter(function (k) { return cpu[k] != null; }).map(function (k) { return k + " " + n(cpu[k]); }).join(", ") +
+            ". A 9-hole round pays half of that, " + (M.cpu_full_holes || 18) + " holes the full amount." }),
+          h("li", { text: "Winning an online round (a lower total than everyone else): " + bb(M.online_win) + " for each golfer you beat, scaled the same way. A tie wins nothing." }),
+          Array.isArray(M.first_finish) && M.first_finish.length ? h("li", { text: "The first time you finish each layout, a one-time bonus. The full courses pay " +
+            M.first_finish.map(function (f) { return courseName(f.course) + " " + n(f.bb); }).join(", ") + "." }) : null,
+          h("li", { text: "Finishing the tutorial (not skipping it): " + bb(M.lesson) + ", once." }),
+          h("li", { text: "A course of your own (or an official hole you edited) pays a flat " + bb(M.custom_per_hole) + " per hole, for up to " + (M.custom_max_holes || 18) + " holes, and nothing else." }))]],
+      ["xp", "XP and levels", [
+        h("p", { text: "XP comes from the same finished rounds that pay " + cur + ", on the game's own courses only. Each level after the first gives you a skill point. Your level goes online with your golfer, so others see it." }),
+        table([row("Every hole played", n(X.per_hole) + " XP"), row("Bogey", "+" + n(X.bogey) + " XP"), row("Par", "+" + n(X.par) + " XP"),
+          row("Birdie", "+" + n(X.birdie) + " XP"), row("Eagle or better", "+" + n(X.eagle) + " XP"),
+          row("Ace", "+" + n(X.ace) + " XP (instead of the birdie or eagle bonus)"),
+          row("Finishing the round with no hole picked up", n(X.finish_per_hole) + " XP per hole in it")]),
+        h("p", { text: "A double bogey or worse gives only the hole's own XP. Levels go up to " + top + ": the first few come quickly, then each takes 150 XP more than the one before." }),
+        at(10) && at(32) && at(top) ? h("p", { class: "muted", text: "For a sense of pace: Level 10 takes " + n(at(10).total) + " XP in all, Level 32 takes " + n(at(32).total) + ", and Level " + top + " takes " + n(at(top).total) + "." }) : null,
+        h("details", { class: "prog-levels" }, h("summary", { text: "XP for every level" }),
+          table(levels.map(function (l) { return h("tr", {}, h("td", { text: "Level " + l.level }), h("td", { text: n(l.need) + " XP" }), h("td", { text: n(l.total) + " XP" })); }),
+            ["Level", "From the level before", "In all"]))]],
+      ["skills", "Skills", [
+        h("p", {}, "Your golfer starts with " + (S.start || 9) + " skill points and gets one more each level. Spend them on Power, Control, Accuracy and Line Reading (what each does is on the ",
+          h("a", { href: "#/howto", text: "How to Play page" }), ")."),
+        h("ul", {},
+          h("li", { text: "No skill goes past " + (S.all_first || 10) + " until all four have " + (S.all_first || 10) + ". After that, one skill can go up to " + (S.max || 22) + "." }),
+          h("li", { text: "Moving points between skills is free, any time, in the Player Editor." }),
+          h("li", { text: "A skill accessory adds up to 3 more, so a skill can play at up to " + (S.peak || 25) + "." }))]],
+      ["bags", "Bags", [
+        h("p", { text: "A bigger bag carries more discs and has more pockets for accessories. Bags are kept for good." }),
+        table((P.bags || []).map(function (b) {
+          return h("tr", {}, h("th", { scope: "row", text: String(b.name || "") }), h("td", { text: b.discs + " discs" }),
+            h("td", { text: plural(b.pockets, "pocket", "pockets") }), h("td", { class: "nowrap", text: b.price ? bb(b.price) : "Free" }), h("td", { text: String(b.unlock || "").replace(/ to unlock$/, "") }));
+        }), ["Bag", "Discs", "Accessories", "Price", "How it opens"])]],
+      ["gear", "Accessories", [
+        h("p", { text: "Accessories go in your bag's pockets and are kept for good once bought." +
+          (gl.length > 2 ? " The four skill accessories level up as you wear them: they get the XP of every round they're in your bag, reaching level 2 (+2) at " + n(gl[1]) + " XP and level 3 (+3) at " + n(gl[2]) + " XP in all." : "") }),
+        table((P.accessories || []).map(function (a) {
+          return h("tr", {}, h("th", { scope: "row", text: String(a.name || "") }), h("td", { text: String(a.about || "") }),
+            h("td", { class: "nowrap", text: a.price ? bb(a.price) : "" }), h("td", { text: String(a.unlock || "").replace(/ to unlock$/, "") }));
+        }), ["Accessory", "What it does", "Price", "How it opens"])]]
+    ];
+    return [
+      pageHead("Progression", "How you earn " + cur + " and XP, what levels and skill points do, and the bags and accessories to spend on."),
+      h("nav", { class: "panel toc", "aria-label": "On this page" },
+        h("ul", {}, sections.map(function (s) {
+          return h("li", {}, h("a", { href: "#/progression", text: s[1], onclick: function (e) {
+            e.preventDefault();
+            var el = document.getElementById("pg-" + s[0]);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          } }));
+        }))),
+      sections.map(function (s) { return h("section", { class: "panel howto", id: "pg-" + s[0] }, h("h2", { text: s[1] }), s[2]); })
+    ];
+  }
+
   /* --- what's new --- */
 
   // Each playtest build's notes, newest first (guide.json "whats_new").
@@ -1251,7 +1344,7 @@
     return { page: parts[0] || "home", id: parts[1] || null };
   }
 
-  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
 
   function setTabs(page) {
     var links = document.querySelectorAll(".tabs a");
@@ -1289,6 +1382,7 @@
       case "home": content = renderHome(); title = null; break;
       case "howto": content = renderHowTo(); title = "How to Play"; break;
       case "whatsnew": content = renderWhatsNew(); title = "What's New"; break;
+      case "progression": content = renderProgression(); title = "Progression"; break;
       case "looks": content = renderLooks(); title = "Looks"; break;
       case "wear": content = renderWear(); title = "Wear"; break;
       case "courses":
