@@ -521,3 +521,10 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 .prog-levels { margin: 8px 0; }
 .prog-levels summary { cursor: pointer; font-weight: 600; }
 .prog-table .nowrap { white-space: nowrap; }
+
+/* Known issues */
+.issue { margin-top: 14px; border-left: 4px solid var(--over); }
+.issue h2 { margin: 0; font-size: 1.25rem; }
+.issue p { margin: 6px 0 0; max-width: 80ch; }
+.issue-report { margin-top: 24px; }
+.issue-report h2 { margin-top: 0; }

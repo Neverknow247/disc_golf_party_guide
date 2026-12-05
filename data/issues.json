@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-05",
+ "issues": [
+  {
+   "ref": "R38",
+   "area": "Playing a hole",
+   "title": "Your putting stance can stay on for the next tee shot",
+   "about": "If you picked a putting stance yourself (say, switched from a spin putt to a push putt), the next hole can start in that stance with a driver in hand.",
+   "workaround": "Before your tee shot, click Backhand (or your usual throw) in the throw box, or press T until it comes up."
+  },
+  {
+   "ref": "R30",
+   "area": "Main menu",
+   "title": "The menu golfer's arm bends oddly after a throw",
+   "about": "On the main menu, as the golfer goes from a throw back to standing, the throwing arm can twist through odd angles for a moment. It's only the look; play isn't affected.",
+   "workaround": ""
+  }
+ ]
+}

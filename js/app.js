@@ -416,6 +416,7 @@
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
       ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
       ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + ", " + plural((d.goals || []).length, "long-term goal", "long-term goals") + " and everything they give."],
+      ["#/issues", "Known Issues", "Bugs we know about and haven’t fixed yet, with ways around them for now."],
       ["#/requests", "Requests", "Ask for a feature, a disc, a hole type or a course, and see where every request stands."]
     ];
     var gen = "";
@@ -930,6 +931,40 @@
     return out;
   }
 
+  /* --- known issues --- */
+
+  // Bugs we know about and haven't fixed yet (data/issues.json, kept by hand).
+  function renderIssues() {
+    var box = h("div", { class: "issues" }, h("p", { class: "muted", text: "Loading..." }));
+    fetch("data/issues.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        clear(box);
+        var list = j && Array.isArray(j.issues) ? j.issues.filter(function (x) { return x && typeof x === "object"; }) : [];
+        if (!list.length) append(box, h("p", { text: "No known issues right now." }));
+        list.forEach(function (x) {
+          append(box, h("section", { class: "panel issue" },
+            h("div", { class: "req-head" },
+              x.ref ? h("span", { class: "req-num", text: String(x.ref) }) : null,
+              h("h2", { text: String(x.title || "") }),
+              x.area ? h("span", { class: "chip chip-plain", text: String(x.area) }) : null),
+            x.about ? h("p", { text: String(x.about) }) : null,
+            x.workaround ? h("p", {}, h("strong", { text: "For now: " }), String(x.workaround)) : null));
+        });
+        if (typeof j.updated === "string") append(box, h("p", { class: "muted small", text: "Updated " + j.updated + "." }));
+      })
+      .catch(function () { clear(box); append(box, h("p", { class: "muted", text: "The list couldn't be loaded right now." })); });
+    return [
+      pageHead("Known Issues", "Bugs we know about and haven't fixed yet, so you don't need to report them again."),
+      box,
+      h("section", { class: "panel issue-report" },
+        h("h2", { text: "Found a bug?" }),
+        h("p", {}, "Send it from the ", h("a", { href: "#/requests", text: "Requests page" }),
+          " with the type Other. Say what you were doing, what happened and what you expected, and which hole or menu it was on. The game version is sent with it."),
+        h("p", {}, "Fixed bugs are listed under Fixed on the ", h("a", { href: "#/whatsnew", text: "What's New page" }), "."))
+    ];
+  }
+
   /* --- progression --- */
 
   // What a round pays, XP and levels, skills, bags and accessories: the
@@ -1344,7 +1379,7 @@
     return { page: parts[0] || "home", id: parts[1] || null };
   }
 
-  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
 
   function setTabs(page) {
     var links = document.querySelectorAll(".tabs a");
@@ -1383,6 +1418,7 @@
       case "howto": content = renderHowTo(); title = "How to Play"; break;
       case "whatsnew": content = renderWhatsNew(); title = "What's New"; break;
       case "progression": content = renderProgression(); title = "Progression"; break;
+      case "issues": content = renderIssues(); title = "Known Issues"; break;
       case "looks": content = renderLooks(); title = "Looks"; break;
       case "wear": content = renderWear(); title = "Wear"; break;
       case "courses":
