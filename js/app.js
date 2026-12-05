@@ -947,7 +947,8 @@
             h("div", { class: "req-head" },
               x.ref ? h("span", { class: "req-num", text: String(x.ref) }) : null,
               h("h2", { text: String(x.title || "") }),
-              x.area ? h("span", { class: "chip chip-plain", text: String(x.area) }) : null),
+              x.area ? h("span", { class: "chip chip-plain", text: String(x.area) }) : null,
+              x.fixed_next ? h("span", { class: "chip chip-fixed", text: "Fixed for the next build" }) : null),
             x.about ? h("p", { text: String(x.about) }) : null,
             x.workaround ? h("p", {}, h("strong", { text: "For now: " }), String(x.workaround)) : null));
         });

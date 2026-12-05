@@ -6,7 +6,8 @@
    "area": "Playing a hole",
    "title": "Your putting stance can stay on for the next tee shot",
    "about": "If you picked a putting stance yourself (say, switched from a spin putt to a push putt), the next hole can start in that stance with a driver in hand.",
-   "workaround": "Before your tee shot, click Backhand (or your usual throw) in the throw box, or press T until it comes up."
+   "workaround": "Before your tee shot, click Backhand (or your usual throw) in the throw box, or press T until it comes up.",
+   "fixed_next": true
   },
   {
    "ref": "R30",

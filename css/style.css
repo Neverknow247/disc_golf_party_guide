@@ -528,3 +528,4 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 .issue p { margin: 6px 0 0; max-width: 80ch; }
 .issue-report { margin-top: 24px; }
 .issue-report h2 { margin-top: 0; }
+.chip-fixed { background: #3fb36b; color: #08140c; border-color: #3fb36b; }

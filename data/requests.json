@@ -341,7 +341,7 @@
    "title": "Reset the disc and stance on a new hole",
    "status": "received",
    "version": "",
-   "note": ""
+   "note": "Fixed for the next playtest build: a new hole always starts with your last throw."
   },
   {
    "num": "R40",
