@@ -378,6 +378,15 @@
    "status": "received",
    "version": "",
    "note": "On the Known Issues page."
+  },
+  {
+   "num": "R44",
+   "at": "2026-12-05",
+   "type": "other",
+   "title": "More realistic wind for each course and hole",
+   "status": "received",
+   "version": "",
+   "note": ""
   }
  ]
 }
