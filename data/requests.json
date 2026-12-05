@@ -405,6 +405,15 @@
    "status": "built",
    "version": "",
    "note": "Fixed on this site."
+  },
+  {
+   "num": "R47",
+   "at": "2026-12-05",
+   "type": "feature",
+   "title": "A simple eye color, with advanced options",
+   "status": "received",
+   "version": "",
+   "note": ""
   }
  ]
 }
