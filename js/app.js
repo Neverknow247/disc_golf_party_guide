@@ -415,7 +415,7 @@
       ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
       ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
       ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + ", " + plural((d.goals || []).length, "long-term goal", "long-term goals") + " and everything they give."],
-      ["#/requests", "Requests", "Ask for a feature, a disc, a hole type or a course."]
+      ["#/requests", "Requests", "Ask for a feature, a disc, a hole type or a course, and see where every request stands."]
     ];
     var gen = "";
     if (d.generated) {
@@ -1161,11 +1161,80 @@
   /* --- requests --- */
 
   function renderRequests() {
+    var board = h("section", { class: "req-board", "aria-labelledby": "board-title" },
+      h("h2", { id: "board-title", text: "What's been asked" }),
+      h("p", { class: "muted", text: "Every request sent so far and where it stands. Ask about one by its number." }),
+      h("p", { class: "muted", text: "Loading..." }));
+    loadRequestBoard(board);
     return [
       pageHead("Requests", "Something you'd love to see in Disc Golf Party? A feature, a new disc, a type of hole, a whole course? Tell us here."),
       h("p", { text: "Requests are read by the developer. Not every idea makes it in, but every one is read. One idea per request works best." }),
-      h("div", { class: "req-form" }, requestForm())
+      h("div", { class: "req-form" }, requestForm()),
+      board
     ];
+  }
+
+  var REQ_STATUS = {
+    built: ["Built", "Built in the game"],
+    in_game: ["Already in the game", "Already in the game"],
+    ideas: ["On the ideas list", "On the ideas list"],
+    received: ["Received", "Received and read"]
+  };
+  var REQ_ORDER = ["built", "in_game", "ideas", "received"];
+
+  // The board's rows come from data/requests.json (kept in step with the
+  // developer's list), fetched when the tab opens.
+  function loadRequestBoard(board) {
+    var fill = function (rows, updated) {
+      while (board.childNodes.length > 2) board.removeChild(board.lastChild);
+      if (!rows.length) { append(board, h("p", { class: "muted", text: "No requests yet." })); return; }
+      var state = { status: "all" };
+      var list = h("ol", { class: "req-list" });
+      var draw = function () {
+        clear(list);
+        rows.filter(function (r) { return state.status === "all" || r.status === state.status; }).forEach(function (r) {
+          var st = REQ_STATUS[r.status] || REQ_STATUS.received;
+          var ver = r.status === "built" && typeof r.version === "string" && r.version ? " in " + r.version : "";
+          append(list, h("li", { class: "panel req-item req-" + (REQ_STATUS[r.status] ? r.status : "received") },
+            h("div", { class: "req-head" },
+              h("span", { class: "req-num", text: String(r.num || "") }),
+              h("strong", { text: String(r.title || "") }),
+              h("span", { class: "chip req-status", text: st[0] + ver })),
+            typeof r.note === "string" && r.note ? h("p", { text: r.note }) : null,
+            h("p", { class: "muted small", text: (r.type === "feature" ? "Feature" : "Other") + (r.at ? " - sent " + r.at : "") })));
+        });
+        if (!list.firstChild) append(list, h("li", { class: "muted", text: "None right now." }));
+      };
+      var counts = {};
+      rows.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+      var bar = h("div", { class: "req-filter", role: "group", "aria-label": "Show" });
+      var mk = function (key, label) {
+        var b = h("button", { type: "button", class: "btn btn-small", "aria-pressed": key === state.status ? "true" : "false", text: label, onclick: function () {
+          state.status = key;
+          var bs = bar.querySelectorAll("button");
+          for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i] === b ? "true" : "false");
+          draw();
+        } });
+        return b;
+      };
+      append(bar, mk("all", "All (" + rows.length + ")"));
+      REQ_ORDER.forEach(function (k) { if (counts[k]) append(bar, mk(k, REQ_STATUS[k][0] + " (" + counts[k] + ")")); });
+      append(board, bar);
+      append(board, list);
+      if (updated) append(board, h("p", { class: "muted small", text: "Updated " + updated + "." }));
+      draw();
+    };
+    fetch("data/requests.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        var rows = j && Array.isArray(j.requests) ? j.requests.filter(function (r) { return r && typeof r === "object"; }) : [];
+        rows.sort(function (a, b) { return (parseInt(String(b.num).slice(1), 10) || 0) - (parseInt(String(a.num).slice(1), 10) || 0); });
+        fill(rows, typeof j.updated === "string" ? j.updated : "");
+      })
+      .catch(function () {
+        while (board.childNodes.length > 2) board.removeChild(board.lastChild);
+        append(board, h("p", { class: "muted", text: "The list couldn't be loaded right now." }));
+      });
   }
 
   function renderNotFound() {

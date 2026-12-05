@@ -1,0 +1,365 @@
+{
+ "updated": "2026-12-05",
+ "requests": [
+  {
+   "num": "R1",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Used discs in the daily shop",
+   "status": "built",
+   "version": "0.008.004",
+   "note": "The Pro Shop's used bin, with Old Printing stamps you can only find used."
+  },
+  {
+   "num": "R2",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Online chat",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R3",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Special-order discs at a premium",
+   "status": "built",
+   "version": "0.008.004",
+   "note": "A Custom order button on every trophy, at 10 times the disc's price."
+  },
+  {
+   "num": "R4",
+   "at": "2026-12-03",
+   "type": "other",
+   "title": "Basket lights for glow rounds",
+   "status": "ideas",
+   "version": "",
+   "note": "Night and glow rounds are on the ideas list."
+  },
+  {
+   "num": "R5",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Easier-to-read flight lines in the shop",
+   "status": "built",
+   "version": "0.008.004",
+   "note": "The disc's own line is outlined, and a Compare button picks which of your bag's lines show."
+  },
+  {
+   "num": "R6",
+   "at": "2026-12-03",
+   "type": "other",
+   "title": "A no-wind option in practice",
+   "status": "in_game",
+   "version": "",
+   "note": "In practice, click the wind indicator for the wind editor: Calm, Random or your own. A perfect-throw option isn't in yet."
+  },
+  {
+   "num": "R7",
+   "at": "2026-12-03",
+   "type": "other",
+   "title": "Are the stability ratings right?",
+   "status": "built",
+   "version": "0.008.004",
+   "note": "Discs whose turn and fade cancel out are now Stable. Eight discs changed."
+  },
+  {
+   "num": "R8",
+   "at": "2026-12-03",
+   "type": "other",
+   "title": "Moving on the tee pad",
+   "status": "built",
+   "version": "0.008.005",
+   "note": "The arrow keys move you across and along the pad."
+  },
+  {
+   "num": "R9",
+   "at": "2026-12-03",
+   "type": "other",
+   "title": "Stepping out around a tree",
+   "status": "built",
+   "version": "0.008.005",
+   "note": "The arrow keys step out, and you pivot on your front foot."
+  },
+  {
+   "num": "R10",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Track long putts",
+   "status": "built",
+   "version": "0.008.004",
+   "note": "Records for your longest throw and longest putt made, under Stats."
+  },
+  {
+   "num": "R11",
+   "at": "2026-12-03",
+   "type": "other",
+   "title": "Show when wear changes a disc's numbers",
+   "status": "built",
+   "version": "0.008.004",
+   "note": "Numbers changed by wear show in orange, with the printed ones in the tooltip."
+  },
+  {
+   "num": "R12",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Weather",
+   "status": "ideas",
+   "version": "",
+   "note": "Weather is on the ideas list."
+  },
+  {
+   "num": "R13",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Custom dyed discs",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R14",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Take pictures in the game",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R15",
+   "at": "2026-12-03",
+   "type": "other",
+   "title": "CPU golfers ignore mandos",
+   "status": "built",
+   "version": "0.009.000",
+   "note": "CPU golfers now play mandos like everyone else."
+  },
+  {
+   "num": "R16",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Custom disc markers",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R17",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Custom lines on tee signs",
+   "status": "built",
+   "version": "0.009.000",
+   "note": "Tee signs on player-made holes now draw lines that fit the hole. Drawing your own isn't in yet."
+  },
+  {
+   "num": "R18",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "A party mode with power-ups",
+   "status": "ideas",
+   "version": "",
+   "note": "Party play styles are on the ideas list."
+  },
+  {
+   "num": "R19",
+   "at": "2026-12-03",
+   "type": "feature",
+   "title": "Create a disc",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R20",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Celebration animations for big moments",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R21",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Country flags",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R22",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "More languages",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R23",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Playoffs for ties",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R24",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "A mobile version",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R25",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Crossplay",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R26",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Steam for all online play",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R27",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "An accessory that slows disc wear",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R28",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "An accessory for more Birdie Bucks",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R29",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "An accessory for more XP",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R30",
+   "at": "2026-12-04",
+   "type": "other",
+   "title": "The menu golfer's arm bends oddly",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R31",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "More ground skip on drives",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R32",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Lock skill points at some point",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R33",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "A run-up from the fairway",
+   "status": "received",
+   "version": "",
+   "note": "Throws from the tee and the fairway already get the same arm speed: the run-up is only how it looks."
+  },
+  {
+   "num": "R34",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Step buttons next to the throw types",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R35",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Build holes from real terrain data",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R36",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Glow discs that need a flashlight",
+   "status": "ideas",
+   "version": "",
+   "note": "Night and glow rounds are on the ideas list."
+  },
+  {
+   "num": "R37",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "The same weather for everyone on a hole",
+   "status": "in_game",
+   "version": "",
+   "note": "Each hole has one wind for every golfer on the card, online too."
+  },
+  {
+   "num": "R38",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Reset the disc and stance on a new hole",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R40",
+   "at": "2026-12-04",
+   "type": "feature",
+   "title": "Tournaments",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R41",
+   "at": "2026-12-04",
+   "type": "other",
+   "title": "Putting too easy?",
+   "status": "received",
+   "version": "",
+   "note": ""
+  }
+ ]
+}

@@ -492,3 +492,22 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 .release-list { margin: 0; padding-left: 1.2em; }
 .release-list li { margin-bottom: 5px; max-width: 80ch; }
 .chip-request { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-size: .72rem; }
+
+/* Request board */
+.req-board { margin-top: 28px; }
+.req-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.req-filter button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.req-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.req-item { border-left: 4px solid var(--line); padding-top: 12px; padding-bottom: 12px; }
+.req-item p { margin: 4px 0 0; max-width: 80ch; }
+.req-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.req-num { font: 700 .8rem/1 ui-monospace, Consolas, monospace; color: var(--muted); }
+.req-built { border-left-color: #3fb36b; }
+.req-built .req-status { background: #3fb36b; color: #08140c; border-color: #3fb36b; }
+.req-in_game { border-left-color: #4aa3df; }
+.req-in_game .req-status { background: #4aa3df; color: #061018; border-color: #4aa3df; }
+.req-ideas { border-left-color: var(--accent); }
+.req-ideas .req-status { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.req-received .req-status { background: var(--panel-2); color: var(--ink); border-color: var(--line); }
+.btn-small { padding: 5px 12px; font-size: .88rem; }
+.req-list .panel + .panel { margin-top: 0; }
