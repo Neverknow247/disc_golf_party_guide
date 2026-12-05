@@ -170,6 +170,9 @@ main { padding-top: 24px; padding-bottom: 48px; min-height: 70vh; }
   padding: 18px;
 }
 .panel + .panel { margin-top: 16px; }
+/* Side by side in a grid the gap spaces them: no stacking margin, or every
+   card after the first sits lower than the first. */
+.grid > .panel { margin-top: 0; }
 
 .grid { display: grid; gap: 16px; }
 .grid-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
@@ -215,6 +218,10 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--lin
 th { font-family: var(--head); font-size: 1.05rem; font-weight: 600; letter-spacing: .03em; color: var(--muted); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .table-scroll { overflow-x: auto; }
+/* The Wear page's tables: the name column the same width in each, the rest
+   even, so the columns line up from table to table. */
+.wear-table { table-layout: fixed; min-width: 520px; }
+.wear-table th:first-child { width: 34%; }
 
 /* ---------- home ---------- */
 

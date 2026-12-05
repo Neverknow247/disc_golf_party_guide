@@ -760,10 +760,10 @@
     out.push(wearCalc());
 
     out.push(h("h2", { text: "Wear stages" }));
-    out.push(h("div", { class: "panel table-scroll" }, h("table", {},
-      h("thead", {}, h("tr", {}, h("th", { class: "num", text: "From" }), h("th", { text: "Stage" }), h("th", { class: "num", text: "Turn change" }), h("th", { class: "num", text: "Fade change" }))),
+    out.push(h("div", { class: "panel table-scroll" }, h("table", { class: "wear-table" },
+      h("thead", {}, h("tr", {}, h("th", { text: "Stage" }), h("th", { class: "num", text: "From" }), h("th", { class: "num", text: "Turn change" }), h("th", { class: "num", text: "Fade change" }))),
       h("tbody", {}, (W.stages || []).map(function (s) {
-        return h("tr", {}, h("td", { class: "num", text: fmtNum(s.from) + "%" }), h("td", { text: s.name }), h("td", { class: "num", text: fmtSigned(s.turn) }), h("td", { class: "num", text: fmtSigned(s.fade) }));
+        return h("tr", {}, h("td", { text: s.name }), h("td", { class: "num", text: fmtNum(s.from) + "%" }), h("td", { class: "num", text: fmtSigned(s.turn) }), h("td", { class: "num", text: fmtSigned(s.fade) }));
       })))));
     if (W.limits) {
       out.push(h("p", { class: "small muted", text: "Limits: fade never below " + fmtNum(W.limits.fade_min) + ", turn never below " + fmtNum(W.limits.turn_min) + ", turn + fade never below " + fmtNum(W.limits.turn_plus_fade_min) + ". A worn disc never gets less understable than it started." }));
@@ -773,7 +773,7 @@
     }
 
     out.push(h("h2", { text: "Plastic grades" }));
-    out.push(h("div", { class: "panel table-scroll" }, h("table", {},
+    out.push(h("div", { class: "panel table-scroll" }, h("table", { class: "wear-table" },
       h("thead", {}, h("tr", {}, h("th", { text: "Grade" }), h("th", { text: "Finishes" }), h("th", { class: "num", text: "Crack chance at 100%" }))),
       h("tbody", {}, (W.grades || []).map(function (g) {
         return h("tr", {}, h("td", { text: g.name }), h("td", { text: (g.finishes || []).join(", ") }), h("td", { class: "num", text: fmtNum(Math.round(g.crack_chance * 1000) / 10) + "%" }));
@@ -782,7 +782,7 @@
 
     var gradeNames = (W.grades || []).map(function (g) { return g.name; });
     out.push(h("h2", { text: "Wear per event" }));
-    out.push(h("div", { class: "panel table-scroll" }, h("table", {},
+    out.push(h("div", { class: "panel table-scroll" }, h("table", { class: "wear-table" },
       h("thead", {}, h("tr", {}, h("th", { text: "Event" }),
         [0, 1, 2].map(function (i) { return h("th", { class: "num", text: gradeNames[i] || ["Base", "Mid-grade", "Premium"][i] }); }))),
       h("tbody", {}, (W.events || []).map(function (e) {
