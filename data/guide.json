@@ -1348,18 +1348,18 @@
       ],
       [
         "uncommon",
-        "A pattern, or a coloured foil"
+        "A pattern, or a colored foil"
       ],
       [
         "common",
-        "A new plastic colour"
+        "A new plastic color"
       ]
     ],
     "same_flight": "A look changes only how the disc looks (and its plastic grade for wear): same mold, same flight numbers.",
     "how": [
       [
         "One tier per look",
-        "A look is made of parts: its plastic colour, finish, pattern, foil and stamp. Its tier is the highest one any part reaches (the rules above, checked from the top). Parts don't add up: a Metal Flake disc with a pattern is Legendary, not Rare plus Uncommon."
+        "A look is made of parts: its plastic color, finish, pattern, foil and stamp. Its tier is the highest one any part reaches (the rules above, checked from the top). Parts don't add up: a Metal Flake disc with a pattern is Legendary, not Rare plus Uncommon."
       ],
       [
         "The price",
@@ -1375,7 +1375,7 @@
       ],
       [
         "Mythic misprints",
-        "A misprint can happen on any look, from plain plastic to holo. There are four kinds: Offset (struck off-centre and crooked), Double-Strike (a fainter second strike turned over the first), Clipped (struck so far off that part of the stamp runs off the disc) and Triple-Strike, the rarest. Every misprint is struck its own way, so no two are the same, not even two bought from the same day's shop."
+        "A misprint can happen on any look, from plain plastic to holo. There are four kinds: Offset (struck off-center and crooked), Double-Strike (a fainter second strike turned over the first), Clipped (struck so far off that part of the stamp runs off the disc) and Triple-Strike, the rarest. Every misprint is struck its own way, so no two are the same, not even two bought from the same day's shop."
       ]
     ],
     "examples": [

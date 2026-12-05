@@ -607,7 +607,7 @@
 
   function renderLooks() {
     var L = DATA.looks || {};
-    var out = [pageHead("Looks", "Every disc can come in different looks: colours, finishes, patterns, foils and special stamps.")];
+    var out = [pageHead("Looks", "Every disc can come in different looks: colors, finishes, patterns, foils and special stamps.")];
     if (L.same_flight) out.push(h("p", { class: "callout", text: L.same_flight }));
 
     out.push(h("h2", { text: "Rarity tiers" }));
