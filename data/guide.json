@@ -1,6 +1,6 @@
 {
   "game_version": "0.009.000",
-  "generated": "2026-12-05T13:49:04Z",
+  "generated": "2026-12-05T13:52:59Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -2638,7 +2638,7 @@
           "patch": false
         },
         {
-          "name": "Pond Loop Gold A",
+          "name": "Pond Loop A",
           "set": "Front 9",
           "tee": "short",
           "basket": "A",
@@ -2648,7 +2648,7 @@
           "patch": false
         },
         {
-          "name": "Pond Loop Gold B",
+          "name": "Pond Loop B",
           "set": "Front 9",
           "tee": "short",
           "basket": "B",
@@ -2658,7 +2658,7 @@
           "patch": false
         },
         {
-          "name": "The Rows Gold A",
+          "name": "The Rows A",
           "set": "Back 9",
           "tee": "short",
           "basket": "A",
@@ -2668,7 +2668,7 @@
           "patch": false
         },
         {
-          "name": "The Rows Gold B",
+          "name": "The Rows B",
           "set": "Back 9",
           "tee": "short",
           "basket": "B",
