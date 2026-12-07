@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-07",
  "requests": [
   {
    "num": "R1",
@@ -411,6 +411,42 @@
    "at": "2026-12-05",
    "type": "feature",
    "title": "A simple eye color, with advanced options",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R48",
+   "at": "2026-12-05",
+   "type": "feature",
+   "title": "See your line when throwing from inside or right by a tree",
+   "status": "received",
+   "version": "",
+   "note": "Trees between the camera and your golfer already fade; the tree you stand in doesn't yet."
+  },
+  {
+   "num": "R49",
+   "at": "2026-12-06",
+   "type": "other",
+   "title": "Discs clip leaves and trunks just outside the drawn tree",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R50",
+   "at": "2026-12-06",
+   "type": "other",
+   "title": "Skips that change with snow, water and winter ice",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R51",
+   "at": "2026-12-06",
+   "type": "other",
+   "title": "One wind for the round, turning with each hole's direction",
    "status": "received",
    "version": "",
    "note": ""
