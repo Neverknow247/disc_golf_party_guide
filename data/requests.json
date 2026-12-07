@@ -420,9 +420,9 @@
    "at": "2026-12-05",
    "type": "feature",
    "title": "See your line when throwing from inside or right by a tree",
-   "status": "received",
+   "status": "in_game",
    "version": "",
-   "note": "Trees between the camera and your golfer already fade; the tree you stand in doesn't yet."
+   "note": "Trees between the camera and your golfer fade out of the way. Update to the latest build if they don’t."
   },
   {
    "num": "R49",
