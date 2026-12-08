@@ -403,51 +403,156 @@
     return [h("h1", { tabindex: "-1", text: title }), lead ? h("p", { class: "lead", text: lead }) : null];
   }
 
+  // A pick that changes once a week and is the same for everyone that week.
+  function weekPick(list, salt) {
+    if (!list.length) return null;
+    var wk = Math.floor(Date.now() / (7 * 24 * 3600 * 1000)) + (salt || 0);
+    return list[((wk % list.length) + list.length) % list.length];
+  }
+
+  var ROOM_DOORS = [
+    ["#/discs", "Pro Shop", "Every disc and its flight, side-by-side compares, looks and wear.", "door-red"],
+    ["#/courses", "Course Map", "Every course and hole card, and the story of each place.", "door-green"],
+    ["#/howto", "Caddie Book", "How to play, how levels and skills work, every achievement.", "door-tan"],
+    ["#/whatsnew", "The Board", "What's new, what's known, what's been asked for. Pin your own note.", "door-paper"],
+    ["#/locals", "Locals", "The golfers you'll meet on the courses. Coming later.", "door-dark"]
+  ];
+
   function renderHome() {
     var d = DATA;
-    var playable = d.courses.filter(function (c) { return c.playable; }).length;
-    var holes = d.courses.reduce(function (a, c) { return a + c.holes.length; }, 0);
-    var cards = [
-      ["#/whatsnew", "What's New", (Array.isArray(d.whats_new) && d.whats_new.length ? "Version " + d.whats_new[0].version + ": " : "") + "what changed in each playtest build, and which player requests made it in."],
-      ["#/howto", "How to Play", "Aiming, throwing, putting, wind, the rules and every key."],
-      ["#/progression", "Progression", "How you earn Birdie Bucks and XP, levels and skill points, and every bag and accessory."],
-      ["#/discs", "Discs", plural(d.discs.length, "disc", "discs") + " from " + plural(d.brands.length, "brand", "brands") + ": flight numbers, prices and how to unlock each one."],
-      ["#/compare", "Compare Discs", "Up to four discs side by side: their flights from above and their numbers."],
-      ["#/looks", "Looks", "Colors, finishes, foils and stamps, and the rarity tiers from Common to Mythic."],
-      ["#/wear", "Wear", "How discs wear and crack, and a calculator for worn flight numbers."],
-      ["#/courses", "Courses", plural(d.courses.length, "course", "courses") + " (" + playable + " playable now, " + holes + " holes with maps) and what each layout unlocks."],
-      ["#/achievements", "Achievements", plural(d.achievements.length, "achievement", "achievements") + ", " + plural((d.goals || []).length, "long-term goal", "long-term goals") + " and everything they give."],
-      ["#/issues", "Known Issues", "Bugs we know about and haven’t fixed yet, with ways around them for now."],
-      ["#/requests", "Requests", "Ask for a feature, a disc, a hole type or a course, and see where every request stands."]
-    ];
-    var gen = "";
-    if (d.generated) {
-      var dt = new Date(d.generated);
-      if (!isNaN(dt.getTime())) gen = dt.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    var out = [];
+    var builds = Array.isArray(d.whats_new) ? d.whats_new : [];
+    var latest = builds[0] && typeof builds[0] === "object" ? builds[0] : null;
+    var news = [];
+    if (latest && Array.isArray(latest.sections)) {
+      latest.sections.forEach(function (sec) {
+        (Array.isArray(sec.items) ? sec.items : []).forEach(function (it) {
+          var t = typeof it === "string" ? it : String(it && it.text || "");
+          if (t) news.push(t);
+        });
+      });
     }
+    var when = "";
+    if (latest && typeof latest.date === "string") {
+      var dt = new Date(latest.date + "T12:00:00");
+      if (!isNaN(dt.getTime())) when = dt.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    var welcome = h("section", { class: "sign welcome" },
+      latest ? h("span", { class: "sign-tag", text: "Latest build v" + String(latest.version || "?") + (when ? " · " + when : "") }) : null,
+      h("h1", { tabindex: "-1", text: "Welcome to the clubhouse" }),
+      h("p", { class: "lead", text: "Learn how the game works, study every hole and disc, read the stories behind the courses, and tell us what you think. Grab a seat; the scorecards are by the door." }),
+      news.length ? [h("h2", { text: "New in this build" }),
+        h("ul", { class: "dot-list" }, news.slice(0, 3).map(function (t) {
+          var m = /^([^:.!?]{2,40}):\s*(.*)$/.exec(t);
+          return h("li", {}, m ? [h("strong", { text: m[1] + ":" }), " " + (m[2].length > 110 ? m[2].slice(0, 107).replace(/\s+\S*$/, "") + "..." : m[2])] : t);
+        }))] : null,
+      h("a", { class: "btn btn-primary", href: "#/whatsnew", text: "Everything new, known and asked for" }));
+
+    // Hole of the week: a mapped hole on a playable course.
+    var holes = [];
+    d.courses.forEach(function (c) {
+      if (!c.playable || c.coming_soon) return;
+      (c.holes || []).forEach(function (hole) { if (safeImg(hole.img)) holes.push({ c: c, hole: hole }); });
+    });
+    var hw = weekPick(holes, 0);
+    var spot = weekPick(d.discs.filter(function (x) { return x.for_sale && safeImg(x.img); }), 3);
+    var side = h("div", { class: "home-side" },
+      hw ? h("a", { class: "sign sign-link week-hole", href: "#/courses/" + encodeURIComponent(hw.c.id) },
+        h("span", { class: "sign-strip", text: "Hole of the week" }),
+        h("img", { src: safeImg(hw.hole.img), alt: "Hole card for " + hw.c.name + " hole " + hw.hole.n, width: 480, height: 800 }),
+        h("span", { class: "sign-body" },
+          h("span", { class: "sign-title", text: hw.c.name + " " + hw.hole.n + " · " + String(hw.hole.name || "") }),
+          h("span", { class: "muted small", text: "Par " + hw.hole.par + ", " + fmtLen(hw.hole.len_m) }))) : null,
+      spot ? h("a", { class: "sign sign-link week-disc", href: "#/discs/" + encodeURIComponent(spot.id) },
+        h("img", { src: safeImg(spot.img), alt: "", width: 84, height: 84 }),
+        h("span", { class: "sign-body" },
+          h("span", { class: "kicker", text: "Disc spotlight" }),
+          h("span", { class: "sign-title", text: spot.name }),
+          h("span", { class: "muted small", text: String(spot.stability || "") + " " + String(spot.category || "").toLowerCase() + " · " + [spot.speed, spot.glide, spot.turn, spot.fade].map(fmtNum).join(" / ") }))) : null);
+
+    out.push(h("div", { class: "home-top" }, welcome, side));
+
+    out.push(h("section", { class: "rooms-section", "aria-labelledby": "rooms-title" },
+      h("h2", { id: "rooms-title", text: "Pick a room" }),
+      h("div", { class: "doors" }, ROOM_DOORS.map(function (r) {
+        return h("a", { class: "door " + r[3], href: r[0] }, h("span", { class: "door-name", text: r[1] }), h("span", { class: "door-text", text: r[2] }));
+      }))));
+
+    // A line of lore from one of the playable courses, a new one each week.
+    var lore = [];
+    d.courses.forEach(function (c) {
+      if (!c.playable || typeof c.story !== "string") return;
+      c.story.split(/\n\s*\n/).forEach(function (para) {
+        para.split(/(?<=[.!?])\s+/).forEach(function (sent) { if (sent.length > 40 && sent.length < 170) lore.push({ c: c, t: sent }); });
+      });
+    });
+    var lw = weekPick(lore, 1);
+    if (lw) {
+      out.push(h("section", { class: "lore-band" },
+        h("div", {}, h("span", { class: "kicker", text: "Overheard at the scorers' table" }), h("p", { class: "lore-quote", text: "“" + lw.t + "”" })),
+        h("a", { class: "btn btn-light", href: "#/courses/" + encodeURIComponent(lw.c.id), text: "Read " + lw.c.name + "'s story" })));
+    }
+
+    out.push(h("section", { class: "cta", "aria-labelledby": "cta-title" },
+      h("h2", { id: "cta-title", text: "Tell us what you think" }),
+      h("p", { text: "You're playtesting, so your opinion shapes the game. Every disc, course and hole here has a Like / Dislike button and a box to say why, and anyone can send a request." }),
+      h("div", { class: "fb-actions" },
+        h("a", { class: "btn btn-primary", href: "#/discs", text: "Rate the discs" }),
+        h("a", { class: "btn", href: "#/courses", text: "Rate the courses and holes" }),
+        h("a", { class: "btn", href: "#/requests", text: "Make a request" }))));
+    if (d.game_version) out.push(h("p", { class: "muted small", text: "Data from game version " + d.game_version + "." }));
+    return out;
+  }
+
+  function renderLocals() {
     return [
-      h("section", { class: "hero" },
-        h("h1", { tabindex: "-1", text: "Disc Golf Party" }),
-        h("p", { class: "lead", text: "A disc golf game you play with friends. This is the playtest guide: every disc, look, course and achievement in the current build, straight from the game." }),
-        h("p", { class: "muted" }, "Data from game version ", h("strong", { text: d.game_version || "?" }), gen ? " (" + gen + ")." : ".")),
-      h("div", { class: "grid home-cards" },
-        cards.map(function (c) {
-          return h("a", { class: "home-card", href: c[0] }, h("h2", { text: c[1] }), h("p", { text: c[2] }));
-        })),
-      h("section", { class: "cta", "aria-labelledby": "cta-title" },
-        h("h2", { id: "cta-title", text: "Tell us what you think" }),
-        h("p", { text: "You're playtesting, so your opinion shapes the game. Every disc, course and hole in this guide has a Like / Dislike button and a box to say why." }),
-        h("ul", {},
-          h("li", { text: "Like something? Say what makes it fun, so it stays that way." }),
-          h("li", { text: "Dislike something? Say what feels wrong: too hard, too easy, unfair, boring, confusing." }),
-          h("li", { text: "Want something new? Send a request: a feature, a disc, a hole type or a whole course." })),
-        h("p", { class: "muted small", text: "Everything sent is read by the developer." }),
-        h("div", { class: "fb-actions" },
-          h("a", { class: "btn btn-primary", href: "#/discs", text: "Rate the discs" }),
-          h("a", { class: "btn", href: "#/courses", text: "Rate the courses and holes" }),
-          h("a", { class: "btn", href: "#/requests", text: "Make a request" })))
+      pageHead("The Locals", "The regulars you'll meet on the courses. Every local will have a home course, a favorite disc and a story of their own."),
+      h("div", { class: "sign locals-soon" },
+        h("span", { class: "sign-tag", text: "Coming later" }),
+        h("h2", { text: "Pull up a chair" }),
+        h("p", { text: "The locals haven't arrived yet. When they do, each one gets a card here: where they play, what's in their bag, the hole they always talk about, and how you've done against them." }),
+        h("p", { class: "muted", text: "Keep an ear out at the scorers' table. Some of them like to leave clues." })),
+      h("div", { class: "locals-row" }, DATA.courses.filter(function (c) { return c.playable; }).map(function (c) {
+        return h("div", { class: "local-card" }, h("span", { class: "local-face", "aria-hidden": "true" }), h("strong", { text: "A local" }), h("span", { class: "muted small", text: "Home course: " + c.name }));
+      }))
     ];
   }
+
+  /* --- lost discs (an easter egg) --- */
+
+  var LOST_KEY = "dgp_lost_discs";
+  var LOST_SPOTS = ["footer", "howto", "achievements", "firfield"];
+  function lostFound() {
+    try { var v = JSON.parse(localStorage.getItem(LOST_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function lostDisc(spot) {
+    return h("button", { type: "button", class: "lost-disc lost-" + spot, "data-lost": spot, "aria-label": "Something is lying in the grass" });
+  }
+  var toastTimer = null;
+  function toast(text) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 4200);
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-lost]");
+    if (!b) return;
+    var spot = b.getAttribute("data-lost");
+    if (LOST_SPOTS.indexOf(spot) < 0) return;
+    var found = lostFound();
+    var isNew = found.indexOf(spot) < 0;
+    if (isNew) { found.push(spot); try { localStorage.setItem(LOST_KEY, JSON.stringify(found)); } catch (e) { /* private mode */ } }
+    b.classList.add("spin");
+    setTimeout(function () { b.classList.remove("spin"); }, 700);
+    var n = found.length, all = LOST_SPOTS.length;
+    if (!isNew) toast("You already picked this one up. " + n + " of " + all + " lost discs found.");
+    else if (n < all) toast("You found a lost disc! " + n + " of " + all + ". The rest are hidden around the clubhouse.");
+    else toast("All " + all + " lost discs found. The clubhouse owes you one.");
+  });
 
   /* --- discs --- */
 
@@ -1507,14 +1612,38 @@
     return { page: parts[0] || "home", id: parts[1] || null };
   }
 
-  var TITLES = { home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+  // Each page sits in one room of the clubhouse; a room with more than one
+  // page shows them as tabs under the header.
+  var ROOMS = {
+    clubhouse: [["home", "Clubhouse", "#/"]],
+    shop: [["discs", "Discs", "#/discs"], ["compare", "Compare", "#/compare"], ["looks", "Looks", "#/looks"], ["wear", "Wear", "#/wear"]],
+    map: [["courses", "Courses", "#/courses"]],
+    caddie: [["howto", "How to Play", "#/howto"], ["progression", "Progression", "#/progression"], ["achievements", "Achievements", "#/achievements"]],
+    board: [["whatsnew", "What's New", "#/whatsnew"], ["issues", "Known Issues", "#/issues"], ["requests", "Requests", "#/requests"]],
+    locals: [["locals", "Locals", "#/locals"]]
+  };
+  function roomOf(page) {
+    for (var r in ROOMS) if (ROOMS[r].some(function (p) { return p[0] === page; })) return r;
+    return null;
+  }
+
+  var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
 
   function setTabs(page) {
+    var room = roomOf(page);
     var links = document.querySelectorAll(".tabs a");
     for (var i = 0; i < links.length; i++) {
-      if (links[i].getAttribute("data-route") === page) links[i].setAttribute("aria-current", "page");
+      if (links[i].getAttribute("data-room") === room) links[i].setAttribute("aria-current", "page");
       else links[i].removeAttribute("aria-current");
     }
+    var sub = document.getElementById("subnav"), list = document.getElementById("subtabs");
+    if (!sub || !list) return;
+    clear(list);
+    var pages = room ? ROOMS[room] : [];
+    sub.hidden = pages.length < 2;
+    pages.forEach(function (p) {
+      list.appendChild(h("li", {}, h("a", { href: p[2], "aria-current": p[0] === page ? "page" : null, text: p[1] })));
+    });
   }
 
   function render(force) {
@@ -1529,11 +1658,11 @@
       }
       if (r.id) {
         var d = discById(r.id);
-        if (d) { openModal(discDetail(d), d.name); document.title = d.name + " - Disc Golf Party Guide"; }
+        if (d) { openModal(discDetail(d), d.name); document.title = d.name + " - Disc Golf Party Clubhouse"; }
         else { history.replaceState(null, "", "#/discs"); closeModal(); }
       } else {
         if (modal.open) { modalFromApp = false; closeModal(); }
-        document.title = "Discs - Disc Golf Party Guide";
+        document.title = "Discs - Disc Golf Party Clubhouse";
       }
       return;
     }
@@ -1556,8 +1685,10 @@
         break;
       case "achievements": content = renderAchievements(); title = "Achievements"; break;
       case "requests": content = renderRequests(); title = "Requests"; break;
+      case "locals": content = renderLocals(); title = "Locals"; break;
       default: content = renderNotFound(); title = "Not found";
     }
+    if (r.page === "howto" || r.page === "achievements" || (r.page === "courses" && r.id === "firfield")) content = [].concat(content, lostDisc(r.page === "courses" ? "firfield" : r.page));
     mount(content, pageKey, title);
     setTabs(TITLES[r.page] ? r.page : null);
   }
@@ -1567,7 +1698,7 @@
     append(main, content);
     lastPage = pageKey;
     setTabs(pageKey.split("/")[0]);
-    document.title = (title ? title + " - " : "") + "Disc Golf Party Guide";
+    document.title = (title ? title + " - " : "") + "Disc Golf Party Clubhouse";
     if (!firstRender) {
       window.scrollTo(0, 0);
       var h1 = main.querySelector("h1");
