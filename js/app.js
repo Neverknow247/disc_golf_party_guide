@@ -522,7 +522,7 @@
   /* --- lost discs (an easter egg) --- */
 
   var LOST_KEY = "dgp_lost_discs";
-  var LOST_SPOTS = ["footer", "howto", "achievements", "firfield"];
+  var LOST_SPOTS = ["footer", "looks", "throws", "pond"];
   function lostFound() {
     try { var v = JSON.parse(localStorage.getItem(LOST_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
   }
@@ -545,10 +545,10 @@
     if (LOST_SPOTS.indexOf(spot) < 0) return;
     var found = lostFound();
     var isNew = found.indexOf(spot) < 0;
-    if (isNew) { found.push(spot); try { localStorage.setItem(LOST_KEY, JSON.stringify(found)); } catch (e) { /* private mode */ } }
+    if (isNew) { found = found.filter(function (x) { return LOST_SPOTS.indexOf(x) >= 0; }); found.push(spot); try { localStorage.setItem(LOST_KEY, JSON.stringify(found)); } catch (e) { /* private mode */ } }
     b.classList.add("spin");
     setTimeout(function () { b.classList.remove("spin"); }, 700);
-    var n = found.length, all = LOST_SPOTS.length;
+    var n = found.filter(function (x) { return LOST_SPOTS.indexOf(x) >= 0; }).length, all = LOST_SPOTS.length;
     if (!isNew) toast("You already picked this one up. " + n + " of " + all + " lost discs found.");
     else if (n < all) toast("You found a lost disc! " + n + " of " + all + ". The rest are hidden around the clubhouse.");
     else toast("All " + all + " lost discs found. The clubhouse owes you one.");
@@ -885,7 +885,7 @@
       h("ul", { class: "swatches" }, (L.colors || []).map(function (c) {
         var col = safeColor(c.hex);
         return h("li", {}, h("span", { class: "swatch", style: col ? { "--sw": col } : null, "aria-hidden": "true" }), h("span", { text: c.name }));
-      }))));
+      }).concat([h("li", {}, h("button", { type: "button", class: "swatch lost-swatch", "data-lost": "looks", "aria-label": "Finders Keepers" }), h("span", { text: "Finders Keepers" }))]))));
 
     out.push(h("h2", { text: "Example looks" }));
     function lookCard(e) {
@@ -1146,7 +1146,11 @@
         facts.push(h("span", { class: "fact muted", text: "Long tees coming soon" }));
       }
       var nm = holeName(c, hole);
+      var pond = c.id === "firfield" && hole.n === 1 && src;
       return h("article", { class: "panel hole", id: "hole-" + hole.n },
+        pond ? h("div", { class: "map-frame" }, h("button", { type: "button", class: "map-btn", "aria-label": "Enlarge the map of hole " + hole.n + ", " + hole.name, onclick: function () { showMap(c, hole); } },
+          h("img", { src: src, alt: "Map of hole " + hole.n + ", " + hole.name, width: 480, height: 800, loading: "lazy", decoding: "async" })),
+          h("button", { type: "button", class: "pond-disc", "data-lost": "pond", "aria-label": "Something is floating in the pond" })) :
         src ? h("button", { type: "button", class: "map-btn", "aria-label": "Enlarge the map of hole " + hole.n + ", " + hole.name, onclick: function () { showMap(c, hole); } },
           h("img", { src: src, alt: "Map of hole " + hole.n + ", " + hole.name, width: 480, height: 800, loading: "lazy", decoding: "async" })) : h("div"),
         h("div", {},
@@ -1359,6 +1363,9 @@
         p("Hold ", k("hyzer"), " to tilt the disc to hyzer, and ", k("anhyzer"), " for anhyzer. For a right-handed backhand, hyzer curves left and anhyzer curves right; a forehand does the opposite."),
         p("Launch angle is how high the throw starts: hold ", k("aim"), " and drag up or down, or hold ", k("loft_up"), " / ", k("loft_down"), ". Throw higher to clear a bush, lower to stay under branches.")]],
       ["types", "Throws and putts", [
+        h("figure", { class: "flight-art" },
+          h("span", { class: "flight-line", "aria-hidden": "true" }),
+          h("button", { type: "button", class: "lost-disc flight-disc", "data-lost": "throws", "aria-label": "Something is lying in the grass" })),
         p("Press ", k("throw_type"), " for the next throw type (Shift with it goes back), or click its button. Pick a disc with the number keys (your bag goes slowest to fastest), ", k("disc_prev"), " / ", k("disc_next"), ", or a click."),
         h("dl", { class: "throw-list" }, throws.filter(function (t) { return !t.putt; }).map(function (t) {
           var dflt = t.id === "forehand" ? "Sidearm, palm up: it spins the other way to a backhand, so a right-hander's forehand turns left and fades right."
@@ -1719,7 +1726,6 @@
       case "locals": content = renderLocals(); title = "Locals"; break;
       default: content = renderNotFound(); title = "Not found";
     }
-    if (r.page === "howto" || r.page === "achievements" || (r.page === "courses" && r.id === "firfield")) content = [].concat(content, lostDisc(r.page === "courses" ? "firfield" : r.page));
     mount(content, pageKey, title);
   }
 
