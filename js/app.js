@@ -581,13 +581,13 @@
       h("h2", { id: "modal-title", text: "The clubhouse owes you one" }),
       h("p", { class: "reveal-lead", text: "You found all " + LOST_SPOTS.length + " lost discs. Here's a code for the game:" }),
       h("div", { class: "reveal-code-row" }, codeBox, copyBtn),
-      h("p", { class: "reveal-how" }, "In the game, open ", h("strong", { text: "Locker › Account" }), " and type it into ", h("strong", { text: "Redeem" }), ". Capitals and apostrophes don't matter."),
+      h("p", { class: "reveal-how" }, "In the game, open ", h("strong", { text: "Locker › Account" }), " and type it into ", h("strong", { text: "Redeem a code" }), ". Capitals and apostrophes don't matter."),
       h("div", { class: "reveal-prize" },
         h("span", { class: "gold-seal", "aria-hidden": "true" }, h("span", { text: "Club" }), h("span", { text: "house" })),
         h("div", {},
           h("p", { class: "reveal-disc" }, h("strong", { text: "Jolt" }), " · Benchwarmer Labs"),
           h("p", { class: "reveal-flight", text: "Fairway driver · 8 / 5 / 0 / 2" }),
-          h("p", { class: "reveal-note", text: "A Clubhouse exclusive with a gold stamp. It isn't sold in the shop. One per save." }))),
+          h("p", { class: "reveal-note", text: "A Clubhouse exclusive with a gold stamp. It isn't sold in the shop. One per golfer." }))),
       h("p", { class: "reveal-later", text: "Lost the code? Click any lost disc you've found to see this again." })
     ), "The clubhouse owes you one");
   }
