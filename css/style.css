@@ -551,3 +551,218 @@ kbd { display: inline-block; font: 600 .82rem/1.2 ui-monospace, Consolas, monosp
 .cmp-table thead th { font-size: 1rem; white-space: nowrap; }
 .cmp-table tbody th { color: var(--muted); font-weight: 600; white-space: nowrap; }
 .cmp-bar select { width: auto; flex: 0 1 320px; }
+
+/* =====================================================================
+   The Clubhouse look (2026-12-08): cream signboards, barn red and forest
+   green, the slab lettering of the game's hole cards. Overrides the
+   colors above and restyles the shared pieces; page layouts stay as they
+   were.
+   ===================================================================== */
+
+:root {
+  --bg: #efe3c8;
+  --panel: #fbf5e8;
+  --panel-2: #f5ead3;
+  --ink: #2a1d14;
+  --muted: #5e4c3c;
+  --line: #d6c3a0;
+  --edge: #2a1d14;
+  --accent: #8c2b22;
+  --accent-ink: #fbf5e8;
+  --accent-soft: #f6dcd2;
+  --orange: #c9551a;
+  --fairway: #23402c;
+  --fairway-soft: #dfe8d6;
+  --focus: #c9551a;
+  --shadow: 4px 4px 0 var(--edge);
+  --radius: 14px;
+  --display: "Alfa Slab One", Rockwell, "Roboto Slab", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161b17;
+    --panel: #212922;
+    --panel-2: #283129;
+    --ink: #f1e6cf;
+    --muted: #c3b49c;
+    --line: #3f4a40;
+    --edge: #050806;
+    --accent: #e0745f;
+    --accent-ink: #1b0f0b;
+    --accent-soft: #3b231d;
+    --orange: #f0884a;
+    --fairway: #8fcaa0;
+    --fairway-soft: #1f3326;
+    --focus: #f0884a;
+  }
+}
+
+h1, h2, .brand-name, .disc-name { font-family: var(--display); font-weight: 400; letter-spacing: 0; }
+h1 { color: var(--fairway); font-size: clamp(2.1rem, 5vw, 3rem); line-height: 1.05; }
+h2 { color: var(--accent); font-size: clamp(1.4rem, 3vw, 1.8rem); }
+h3 { color: var(--fairway); }
+
+/* header: one bar, the rooms on the right */
+.site-header { background: #23402c; color: #f5ead3; position: sticky; top: 0; z-index: 30; box-shadow: 0 3px 0 var(--edge); }
+@media (prefers-color-scheme: dark) { .site-header { background: #0f1f15; } }
+.header-inner { padding-top: 12px; padding-bottom: 12px; gap: 10px 20px; }
+.brand, .brand:hover { color: #f5ead3; }
+.brand-mark {
+  width: 44px; height: 44px; border: 3px solid #f5ead3; background: #8c2b22; box-shadow: none;
+  background-image: radial-gradient(ellipse 15px 6px at 50% 50%, transparent 0 10px, #f5ead3 10px 12px, transparent 12px);
+}
+.brand-name { font-size: 1.5rem; }
+.brand-sub { font-family: var(--body); font-size: .72rem; font-weight: 600; letter-spacing: .16em; color: #cfe0c9; opacity: 1; }
+.rooms .tabs { gap: 4px; flex-wrap: wrap; overflow: visible; }
+.rooms .tabs a {
+  font-family: var(--body); font-size: .95rem; font-weight: 600; text-transform: none; letter-spacing: 0;
+  color: #f5ead3; padding: 9px 13px; border: 0; border-radius: 8px;
+}
+.rooms .tabs a:hover { background: rgba(245, 234, 211, .14); color: #fff; }
+.rooms .tabs a[aria-current="page"] { background: #f5ead3; color: #23402c; }
+
+/* the pages of a room: a rail down the left, like the Locker in the game */
+/* jump links stop just under the header, which stays on screen */
+html { scroll-padding-top: calc(var(--header-h, 72px) + 16px); }
+.wrap.layout, .site-header .wrap, .site-footer .wrap { max-width: 1440px; padding-left: 20px; padding-right: 20px; }
+.layout { display: flex; gap: 20px; align-items: flex-start; }
+.layout > main { flex: 1 1 auto; min-width: 0; }
+.rail[hidden] { display: none; }
+.rail {
+  flex: 0 0 200px; position: sticky; top: calc(var(--header-h, 72px) + 20px); margin-top: 24px;
+  max-height: calc(100vh - var(--header-h, 72px) - 40px); overflow-y: auto;
+  background: #23402c; border: 3px solid var(--edge); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px;
+}
+@media (prefers-color-scheme: dark) { .rail { background: #0f1f15; } }
+.rail-title { margin: 2px 6px 10px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #cfe0c9; }
+.rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rail-list a {
+  display: flex; flex-direction: column; gap: 1px; min-height: 44px; justify-content: center;
+  padding: 8px 12px; border-radius: 9px; text-decoration: none; color: #f5ead3;
+}
+.rail-list a:hover { background: rgba(245, 234, 211, .12); color: #fff; }
+.rail-list a[aria-current="page"] { background: #f5ead3; color: #23402c; }
+.rail-name { font-weight: 700; font-size: .98rem; line-height: 1.2; }
+.rail-note { font-size: .76rem; opacity: .8; line-height: 1.25; }
+
+/* phones and narrow windows: the rooms scroll sideways in one row so the
+   header stays short, and the rail becomes a row of buttons above the page */
+@media (max-width: 860px) {
+  .wrap.layout, .site-header .wrap, .site-footer .wrap { padding-left: 12px; padding-right: 12px; }
+  .header-inner { padding-top: 8px; padding-bottom: 0; }
+  .rooms { width: 100%; }
+  .rooms .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
+  .layout { flex-direction: column; gap: 0; }
+  .rail { position: static; flex: none; width: 100%; max-height: none; margin-top: 16px; padding: 8px; }
+  .rail-title { display: none; }
+  .rail-list { flex-direction: row; overflow-x: auto; }
+  .rail-list a { flex: none; }
+  .rail-note { display: none; }
+}
+
+/* boards and cards: a dark edge and a hard shadow, like a painted sign */
+.panel, .cta, .home-card, .disc-card, .fb {
+  border: 2px solid var(--edge); border-radius: var(--radius); box-shadow: var(--shadow); background: var(--panel);
+}
+.disc-card:hover, .home-card:hover { border-color: var(--edge); transform: translateY(-3px); }
+.callout { border-left-color: var(--fairway); border-radius: 0 10px 10px 0; }
+.btn { border: 2px solid var(--edge); border-radius: 10px; font-weight: 700; min-height: 44px; }
+.btn:hover { border-color: var(--edge); background: var(--panel-2); }
+.btn-primary { background: var(--fairway); border-color: var(--fairway); color: var(--bg); }
+.btn-primary:hover { background: var(--fairway); color: var(--bg); filter: brightness(1.1); }
+.btn-light { background: #f5ead3; color: #23402c; border-color: #f5ead3; }
+.btn-light:hover { background: #fff; color: #23402c; }
+input[type="text"], input[type="search"], input[type="number"], select, textarea { border: 2px solid var(--edge); border-radius: 8px; background: var(--panel); }
+kbd { border: 2px solid var(--edge); border-bottom-width: 4px; background: var(--panel-2); }
+
+/* home */
+.sign { background: var(--panel); border: 3px solid var(--edge); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--edge); }
+.sign-link { display: flex; text-decoration: none; color: var(--ink); transition: transform .15s ease; }
+.sign-link:hover { color: var(--ink); transform: translateY(-3px); }
+.sign-tag {
+  align-self: flex-start; display: inline-block; background: #8c2b22; color: #f5ead3;
+  font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 6px;
+}
+.sign-strip { display: block; background: #23402c; color: #f5ead3; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 8px 14px; }
+.sign-body { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; }
+.sign-title { font-family: var(--display); font-size: 1.2rem; color: var(--accent); line-height: 1.15; }
+.kicker { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fairway); }
+
+.home-top { display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch; }
+.welcome { flex: 999 1 480px; min-width: 0; padding: 30px; display: flex; flex-direction: column; gap: 14px; }
+.welcome h1, .welcome h2, .welcome p { margin: 0; }
+.welcome h2 { font-size: 1.35rem; margin-top: 6px; }
+.welcome .btn { align-self: flex-start; }
+.dot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.dot-list li { position: relative; padding-left: 20px; }
+.dot-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+.home-side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.week-hole { flex-direction: column; overflow: hidden; }
+.week-hole img { display: block; width: 100%; height: 250px; object-fit: cover; object-position: top; }
+.week-disc { align-items: center; gap: 4px; padding-left: 12px; }
+.week-disc img { width: 84px; height: 84px; object-fit: contain; flex: none; }
+
+.rooms-section { margin-top: 40px; }
+.rooms-section h2 { color: var(--fairway); margin: 0 0 16px; }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.door {
+  display: flex; flex-direction: column; gap: 8px; min-height: 160px; padding: 22px 18px;
+  border: 3px solid var(--edge); border-radius: 14px 14px 6px 6px; text-decoration: none; transition: transform .15s ease;
+}
+.door:hover { transform: translateY(-3px); }
+.door-name { font-family: var(--display); font-size: 1.5rem; line-height: 1.1; }
+.door-text { font-size: .95rem; line-height: 1.45; }
+.door-red, .door-red:hover { background: #8c2b22; color: #f5ead3; }
+.door-red .door-text { color: #f6dcd2; }
+.door-green, .door-green:hover { background: #23402c; color: #f5ead3; }
+.door-green .door-text { color: #d6e6d2; }
+.door-tan, .door-tan:hover { background: #d9b77a; color: #2a1d14; }
+.door-paper, .door-paper:hover { background: var(--panel); color: var(--ink); }
+.door-paper .door-name { color: var(--accent); }
+.door-dark, .door-dark:hover { background: #4a3a2c; color: #f5ead3; border-style: dashed; border-color: #d9b77a; }
+.door-dark .door-text { color: #e7d9c2; }
+
+.lore-band {
+  margin-top: 36px; background: #23402c; color: #f5ead3; border-radius: var(--radius); padding: 28px;
+  display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: center;
+}
+.lore-band > div { flex: 999 1 420px; min-width: 0; }
+.lore-band .kicker { color: #cfe0c9; }
+.lore-quote { font-family: var(--display); font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.3; margin: 8px 0 0; }
+.lore-band .btn { flex: 1 1 200px; }
+.cta { margin-top: 36px; }
+
+/* locals */
+.locals-soon { padding: 28px; max-width: 760px; display: flex; flex-direction: column; gap: 10px; }
+.locals-soon h2, .locals-soon p { margin: 0; }
+.locals-row { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.local-card { background: var(--panel); border: 2px dashed var(--muted); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.local-face { height: 110px; border-radius: 9px; background: var(--panel-2) radial-gradient(circle at 50% 38%, var(--line) 0 18px, transparent 19px), radial-gradient(ellipse 34px 26px at 50% 100%, var(--line) 0 99%, transparent 100%); }
+
+/* footer */
+.site-footer { background: #2a1d14; color: #e7d9c2; border-top: 0; margin-top: 24px; }
+.footer-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.site-footer .version-tag { background: rgba(245, 234, 211, .12); border-color: rgba(245, 234, 211, .3); }
+
+/* lost discs: small discs hidden around the site */
+.lost-disc {
+  width: 44px; height: 44px; padding: 0; border: 0; cursor: pointer; flex: none;
+  background: radial-gradient(ellipse 8px 3px at 50% 46%, #e8834a 0 99%, transparent 100%),
+              radial-gradient(ellipse 13px 6px at 50% 50%, #c9551a 0 99%, transparent 100%);
+  transition: transform .2s ease;
+}
+.lost-disc:hover { transform: rotate(25deg); }
+.lost-disc.spin { animation: lost-spin .7s ease; }
+@keyframes lost-spin { from { transform: rotate(0) scale(1); } 50% { transform: rotate(540deg) scale(1.5); } to { transform: rotate(720deg) scale(1); } }
+main .lost-disc { display: block; margin: 28px 0 0 auto; opacity: .85; }
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); z-index: 50;
+  background: var(--orange); color: #fff; font-weight: 600; padding: 14px 18px; border-radius: 10px;
+  border: 2px solid var(--edge); box-shadow: 4px 4px 0 var(--edge); max-width: calc(100% - 32px);
+  transition: transform .25s ease, opacity .25s ease; pointer-events: none; opacity: 0; visibility: hidden;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .lost-disc.spin { animation: none; }
+  .door, .sign-link, .toast { transition: none; }
+}

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Disc Golf Party - Player Guide</title>
-  <meta name="description" content="Player guide for the disc golf game Disc Golf Party: how to play, discs, looks, wear, courses and achievements. Tell us what you think.">
+  <title>Disc Golf Party - The Clubhouse</title>
+  <meta name="description" content="The clubhouse for the disc golf game Disc Golf Party: how the game works, every disc, course and hole, the stories behind them, and what players have asked for. Tell us what you think.">
   <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,42 +20,48 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">Disc Golf Party</span>
-          <span class="brand-sub">Player Guide</span>
+          <span class="brand-sub">The Clubhouse</span>
         </span>
       </a>
-      <span class="version-tag" id="version-tag"></span>
+      <nav class="rooms" aria-label="Rooms">
+        <ul class="tabs">
+          <li><a href="#/" data-room="clubhouse">Clubhouse</a></li>
+          <li><a href="#/discs" data-room="shop">Pro Shop</a></li>
+          <li><a href="#/courses" data-room="map">Course Map</a></li>
+          <li><a href="#/howto" data-room="caddie">Caddie Book</a></li>
+          <li><a href="#/whatsnew" data-room="board">The Board</a></li>
+          <li><a href="#/locals" data-room="locals">Locals</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <nav class="tabbar" aria-label="Sections">
-    <div class="wrap">
-      <ul class="tabs">
-        <li><a href="#/" data-route="home">Home</a></li>
-        <li><a href="#/howto" data-route="howto">How to Play</a></li>
-        <li><a href="#/whatsnew" data-route="whatsnew">What's New</a></li>
-        <li><a href="#/progression" data-route="progression">Progression</a></li>
-        <li><a href="#/discs" data-route="discs">Discs</a></li>
-        <li><a href="#/compare" data-route="compare">Compare</a></li>
-        <li><a href="#/looks" data-route="looks">Looks</a></li>
-        <li><a href="#/wear" data-route="wear">Wear</a></li>
-        <li><a href="#/courses" data-route="courses">Courses</a></li>
-        <li><a href="#/achievements" data-route="achievements">Achievements</a></li>
-        <li><a href="#/issues" data-route="issues">Known Issues</a></li>
-        <li><a href="#/requests" data-route="requests">Requests</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <main id="main" class="wrap" tabindex="-1">
-    <p class="loading">Loading the guide...</p>
-  </main>
+  <div class="wrap layout">
+    <aside class="rail" id="rail" hidden>
+      <nav aria-label="In this room">
+        <p class="rail-title" id="rail-title"></p>
+        <ul class="rail-list" id="subtabs"></ul>
+      </nav>
+    </aside>
+  <main id="main" tabindex="-1">
+      <p class="loading">Loading the guide...</p>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>Disc Golf Party player guide. Everything here comes straight from the game, so it may change between playtest builds.</p>
-      <p id="footer-data"></p>
+      <div class="footer-row">
+        <div>
+          <p>Disc Golf Party clubhouse. Everything here comes straight from the game, so it may change between playtest builds.</p>
+          <p id="footer-data"></p>
+        </div>
+        <span class="version-tag" id="version-tag"></span>
+        <button type="button" class="lost-disc" data-lost="footer" aria-label="Something is lying in the grass"></button>
+      </div>
     </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <dialog id="modal" class="modal" aria-labelledby="modal-title">
     <div class="modal-inner">
