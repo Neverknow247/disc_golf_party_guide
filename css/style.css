@@ -766,3 +766,35 @@ main .lost-disc { display: block; margin: 28px 0 0 auto; opacity: .85; }
   .lost-disc.spin { animation: none; }
   .door, .sign-link, .toast { transition: none; }
 }
+
+/* the hidden lost discs: one posing as a color on Looks, one at the end of
+   a flight line in How to Play, one floating in Firfield 1's pond */
+.lost-swatch {
+  padding: 0; cursor: pointer; --sw: #c9551a;
+  background: radial-gradient(circle at 50% 50%, #e8834a 0 34%, #c9551a 35% 62%, #a94512 63%);
+}
+.lost-swatch:hover { transform: rotate(25deg); }
+.lost-swatch.spin { animation: lost-spin .7s ease; }
+
+.flight-art {
+  float: right; position: relative; width: 120px; height: 150px; margin: -6px 0 8px 18px;
+}
+.flight-line {
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 150'%3E%3Cpath d='M30 146 C 36 96, 96 82, 86 34' fill='none' stroke='%235e4c3c' stroke-width='2.5' stroke-dasharray='6 6' stroke-linecap='round'/%3E%3Crect x='22' y='140' width='16' height='8' rx='2' fill='%235e4c3c'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+@media (prefers-color-scheme: dark) {
+  .flight-line { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 150'%3E%3Cpath d='M30 146 C 36 96, 96 82, 86 34' fill='none' stroke='%23c3b49c' stroke-width='2.5' stroke-dasharray='6 6' stroke-linecap='round'/%3E%3Crect x='22' y='140' width='16' height='8' rx='2' fill='%23c3b49c'/%3E%3C/svg%3E"); }
+}
+.flight-art .flight-disc { position: absolute; left: 64px; top: 11px; margin: 0; opacity: 1; display: block; }
+@media (max-width: 560px) { .flight-art { width: 90px; height: 112px; } .flight-art .flight-disc { left: 46px; top: 0; } }
+
+.map-frame { position: relative; width: 100%; max-width: 170px; margin: 0 auto; }
+.pond-disc {
+  position: absolute; left: 44%; top: 34%; width: 26px; height: 26px; padding: 0; border: 0; cursor: pointer;
+  background: radial-gradient(ellipse 5px 2px at 50% 52%, #e8834a 0 99%, transparent 100%),
+              radial-gradient(ellipse 8px 3.5px at 50% 55%, #c9551a 0 99%, transparent 100%);
+  opacity: .9; transition: transform .2s ease;
+}
+.pond-disc:hover { transform: rotate(20deg); }
+.pond-disc.spin { animation: lost-spin .7s ease; }
