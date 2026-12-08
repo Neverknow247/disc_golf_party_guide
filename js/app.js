@@ -387,6 +387,7 @@
   }
   function onModalClosed() {
     clear(modalBody);
+    modal.classList.remove("modal-reveal");
     var r = parseRoute();
     if (r.page === "discs" && r.id) {
       if (modalFromApp) { modalFromApp = false; history.back(); }
@@ -549,10 +550,47 @@
     b.classList.add("spin");
     setTimeout(function () { b.classList.remove("spin"); }, 700);
     var n = found.filter(function (x) { return LOST_SPOTS.indexOf(x) >= 0; }).length, all = LOST_SPOTS.length;
+    if (n >= all) { setTimeout(openReveal, isNew ? 750 : 0); return; }
     if (!isNew) toast("You already picked this one up. " + n + " of " + all + " lost discs found.");
-    else if (n < all) toast("You found a lost disc! " + n + " of " + all + ". The rest are hidden around the clubhouse.");
-    else toast("All " + all + " lost discs found. The clubhouse owes you one.");
+    else toast("You found a lost disc! " + n + " of " + all + ". The rest are hidden around the clubhouse.");
   });
+
+  /* the reward for all 4: a code for the game's Redeem box (Locker > Account).
+     Kept lightly scrambled so it isn't plain text in the source. */
+  function clubCode() {
+    try { return atob("==wc1NXZKByJul2YzlGR".split("").reverse().join("")); } catch (e) { return ""; }
+  }
+  function openReveal() {
+    var code = clubCode();
+    var codeBox = h("span", { class: "reveal-code", text: code });
+    // both labels sit in the same spot so the button keeps its size when it says "Copied"
+    var copyBtn = h("button", { type: "button", class: "btn reveal-copy", "aria-label": "Copy code" },
+      h("span", { class: "copy-label", text: "Copy code" }), h("span", { class: "copied-label", "aria-hidden": "true", text: "Copied" }));
+    copyBtn.addEventListener("click", function () {
+      function done() {
+        copyBtn.classList.add("copied"); copyBtn.setAttribute("aria-label", "Copied");
+        setTimeout(function () { copyBtn.classList.remove("copied"); copyBtn.setAttribute("aria-label", "Copy code"); }, 2000);
+      }
+      function pick() { var r = document.createRange(); r.selectNodeContents(codeBox); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { if (document.execCommand("copy")) done(); } catch (e) { /* the code stays selected to copy by hand */ } }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, pick);
+      else pick();
+    });
+    modal.classList.add("modal-reveal");
+    openModal(h("div", { class: "reveal" },
+      h("p", { class: "kicker", text: "Lost and found" }),
+      h("h2", { id: "modal-title", text: "The clubhouse owes you one" }),
+      h("p", { class: "reveal-lead", text: "You found all " + LOST_SPOTS.length + " lost discs. Here's a code for the game:" }),
+      h("div", { class: "reveal-code-row" }, codeBox, copyBtn),
+      h("p", { class: "reveal-how" }, "In the game, open ", h("strong", { text: "Locker › Account" }), " and type it into ", h("strong", { text: "Redeem a code" }), ". Capitals and apostrophes don't matter."),
+      h("div", { class: "reveal-prize" },
+        h("span", { class: "gold-seal", "aria-hidden": "true" }, h("span", { text: "Club" }), h("span", { text: "house" })),
+        h("div", {},
+          h("p", { class: "reveal-disc" }, h("strong", { text: "Jolt" }), " · Benchwarmer Labs"),
+          h("p", { class: "reveal-flight", text: "Fairway driver · 8 / 5 / 0 / 2" }),
+          h("p", { class: "reveal-note", text: "A Clubhouse exclusive with a gold stamp. It isn't sold in the shop. One per golfer." }))),
+      h("p", { class: "reveal-later", text: "Lost the code? Click any lost disc you've found to see this again." })
+    ), "The clubhouse owes you one");
+  }
 
   /* --- discs --- */
 
