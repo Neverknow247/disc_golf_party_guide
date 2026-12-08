@@ -558,7 +558,7 @@
   /* the reward for all 4: a code for the game's Redeem box (Locker > Account).
      Kept lightly scrambled so it isn't plain text in the source. */
   function clubCode() {
-    try { return atob("==Qeht2bgMHdhhGd".split("").reverse().join("")); } catch (e) { return ""; }
+    try { return atob("==wc1NXZKByJul2YzlGR".split("").reverse().join("")); } catch (e) { return ""; }
   }
   function openReveal() {
     var code = clubCode();
