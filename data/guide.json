@@ -1,6 +1,6 @@
 {
-  "game_version": "0.009.003",
-  "generated": "2026-12-05T17:31:25Z",
+  "game_version": "0.009.004",
+  "generated": "2026-12-08T19:55:00Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -14776,14 +14776,14 @@
       },
       {
         "id": "hyzer",
-        "name": "Hyzer",
+        "name": "Hyzer or anhyzer: left side down",
         "keys": [
           "Q"
         ]
       },
       {
         "id": "anhyzer",
-        "name": "Anhyzer",
+        "name": "Hyzer or anhyzer: right side down",
         "keys": [
           "E"
         ]
@@ -14959,7 +14959,7 @@
       },
       {
         "id": "hand",
-        "name": "Left / right hand (practice)",
+        "name": "Swap hands (a round: one throw)",
         "keys": [
           "H"
         ]
@@ -15101,6 +15101,106 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.009.004",
+      "date": "2026-12-08",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Advanced wind: every course has its own wind, some with a main direction, and each hole is more or less sheltered by how it faces and what's around it.",
+              "request": true
+            },
+            {
+              "text": "Advanced skips: discs skip on snow, skip and plane off water, and slide on ice; firm ground is a little livelier.",
+              "request": true
+            },
+            {
+              "text": "Mini disc markers: your marker lies on the ground at your lie, and you stand behind it. Pick one under Bag > Marker; more are sold in the Pro Shop's Accessories tab under Markers, and a few are earned.",
+              "request": true
+            },
+            {
+              "text": "Records on your golfer card, and each disc's longest throw.",
+              "request": true
+            },
+            {
+              "text": "Off-hand throws: once a hole you can throw with your other hand (less power, a smaller sweet spot). Your back foot now plants behind your lie for every stance.",
+              "request": true
+            },
+            {
+              "text": "Practice: a wind you set by hand stays from hole to hole (N rolls a new one), and a Perfect throw toggle in the wind panel.",
+              "request": true
+            },
+            {
+              "text": "Photos also go into Steam's screenshot library, with a flash when you take one; Settings opens your photos folder. You can set one of your photos as a course's picture in Profile > Stats.",
+              "request": true
+            },
+            {
+              "text": "A free My flag sticker for your golfer card, once you've picked a flag.",
+              "request": true
+            },
+            {
+              "text": "Jolt: a new exclusive fairway driver (8 / 5 / 0 / 2), given only by a code, with the Clubhouse limited-edition stamp.",
+              "request": false
+            },
+            {
+              "text": "Hole editor: drag the tee sign's backhand and forehand lines by hand.",
+              "request": true
+            },
+            {
+              "text": "Firfield: a barn behind 18 with a pro shop yard, a farm set at every tee (sign, bench and bin), planted tree fields on the back nine, walks between holes, a fort on 10, a stone wall on 2, and small touches round the farm.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Playoffs: only a tie for first plays off. The round's pay waits until it's decided, then everyone is paid by the final order. Disc wear counts in playoff holes.",
+              "request": true
+            },
+            {
+              "text": "CPU golfers try other launch angles to get past up and down mandos; weaker ones sometimes miss one.",
+              "request": true
+            },
+            {
+              "text": "Q always tilts the disc's left side down and E its right, for every throw and either hand.",
+              "request": false
+            },
+            {
+              "text": "Worn flight numbers show in orange in the Pro Shop's used bin and on the Tab line.",
+              "request": true
+            },
+            {
+              "text": "Golfer editor: colors are labeled, only the main ones show (a + button shows the rest), eye liner is on the Face page, and the mouth is always black. The Cheeky expression is gone (its 400 BB were paid back).",
+              "request": true
+            },
+            {
+              "text": "Names are up to 16 letters, and the Locker header always fits yours.",
+              "request": true
+            },
+            {
+              "text": "On the tee you can step anywhere on the tee box (the step buttons and the outline are gone).",
+              "request": true
+            },
+            {
+              "text": "The flags are sharper, and the US flag has all 50 stars.",
+              "request": false
+            },
+            {
+              "text": "The throwing arm no longer twists at the end of a throw.",
+              "request": true
+            },
+            {
+              "text": "A putting stance you pick by hand on a green carries onto the next tee again, while that fix is reworked.",
+              "request": true
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.009.003",
       "date": "2026-12-05",

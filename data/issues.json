@@ -1,13 +1,6 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "issues": [
-  {
-   "ref": "R30",
-   "area": "Main menu",
-   "title": "The menu golfer's arm bends oddly after a throw",
-   "about": "On the main menu, as the golfer goes from a throw back to standing, the throwing arm can twist through odd angles for a moment. It's only the look; play isn't affected.",
-   "workaround": ""
-  },
   {
    "ref": "R43",
    "area": "Online",
