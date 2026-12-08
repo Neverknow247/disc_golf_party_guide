@@ -603,8 +603,7 @@ h2 { color: var(--accent); font-size: clamp(1.4rem, 3vw, 1.8rem); }
 h3 { color: var(--fairway); }
 
 /* header: one bar, the rooms on the right */
-.site-header { background: #23402c; color: #f5ead3; }
-@media (min-width: 900px) { .site-header { position: sticky; top: 0; z-index: 30; } }
+.site-header { background: #23402c; color: #f5ead3; position: sticky; top: 0; z-index: 30; box-shadow: 0 3px 0 var(--edge); }
 @media (prefers-color-scheme: dark) { .site-header { background: #0f1f15; } }
 .header-inner { padding-top: 12px; padding-bottom: 12px; gap: 10px 20px; }
 .brand, .brand:hover { color: #f5ead3; }
@@ -622,17 +621,40 @@ h3 { color: var(--fairway); }
 .rooms .tabs a:hover { background: rgba(245, 234, 211, .14); color: #fff; }
 .rooms .tabs a[aria-current="page"] { background: #f5ead3; color: #23402c; }
 
-/* the pages of a room, under the header */
-.subnav { background: var(--panel-2); border-bottom: 2px solid var(--edge); }
-.subnav[hidden] { display: none; }
-.subtabs { list-style: none; margin: 0; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.subtabs a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
-  border: 2px solid var(--edge); border-radius: 999px; background: var(--panel);
-  color: var(--ink); font-weight: 600; font-size: .95rem; text-decoration: none;
+/* the pages of a room: a rail down the left, like the Locker in the game */
+.layout { display: flex; gap: 28px; align-items: flex-start; }
+.layout > main { flex: 1 1 auto; min-width: 0; }
+.rail[hidden] { display: none; }
+.rail {
+  flex: 0 0 230px; position: sticky; top: 92px; margin-top: 24px;
+  max-height: calc(100vh - 110px); overflow-y: auto;
+  background: #23402c; border: 3px solid var(--edge); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px;
 }
-.subtabs a:hover { color: var(--ink); background: var(--bg); }
-.subtabs a[aria-current="page"] { background: var(--fairway); border-color: var(--fairway); color: var(--bg); }
+@media (prefers-color-scheme: dark) { .rail { background: #0f1f15; } }
+.rail-title { margin: 2px 6px 10px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #cfe0c9; }
+.rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rail-list a {
+  display: flex; flex-direction: column; gap: 1px; min-height: 44px; justify-content: center;
+  padding: 8px 12px; border-radius: 9px; text-decoration: none; color: #f5ead3;
+}
+.rail-list a:hover { background: rgba(245, 234, 211, .12); color: #fff; }
+.rail-list a[aria-current="page"] { background: #f5ead3; color: #23402c; }
+.rail-name { font-weight: 700; font-size: .98rem; line-height: 1.2; }
+.rail-note { font-size: .76rem; opacity: .8; line-height: 1.25; }
+
+/* phones and narrow windows: the rooms scroll sideways in one row so the
+   header stays short, and the rail becomes a row of buttons above the page */
+@media (max-width: 860px) {
+  .header-inner { padding-top: 8px; padding-bottom: 0; }
+  .rooms { width: 100%; }
+  .rooms .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
+  .layout { flex-direction: column; gap: 0; }
+  .rail { position: static; flex: none; width: 100%; max-height: none; margin-top: 16px; padding: 8px; }
+  .rail-title { display: none; }
+  .rail-list { flex-direction: row; overflow-x: auto; }
+  .rail-list a { flex: none; }
+  .rail-note { display: none; }
+}
 
 /* boards and cards: a dark edge and a hard shadow, like a painted sign */
 .panel, .cta, .home-card, .disc-card, .fb {

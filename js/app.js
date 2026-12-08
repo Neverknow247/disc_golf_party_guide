@@ -1110,11 +1110,10 @@
     if (!c) return renderNotFound();
     var soon = c.coming_soon || !c.playable;
     var out = [
-      h("a", { class: "back-link", href: "#/courses", text: "← All courses" }),
-      h("div", { class: "course-badges" },
+      h("h1", { tabindex: "-1", text: c.name }),
+      h("div", { class: "course-badges", style: { "margin-bottom": "10px" } },
         h("span", { class: "badge level-badge", text: c.level }),
         soon ? h("span", { class: "badge chip-soon", text: "Coming soon" }) : null),
-      h("h1", { tabindex: "-1", style: { "margin-top": "8px" }, text: c.name }),
       h("p", { class: "lead", text: c.about }),
       // The course's story: made up for the game (each course its own place
       // with its own owner), a paragraph per blank line.
@@ -1629,20 +1628,43 @@
 
   var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
 
-  function setTabs(page) {
+  var ROOM_NAMES = { shop: "Pro Shop", map: "Course Map", caddie: "Caddie Book", board: "The Board", locals: "Locals" };
+  var PAGE_NOTES = {
+    discs: "Every disc and its flight", compare: "Up to four side by side", looks: "Colors, finishes, rarity", wear: "Worn discs and cracks",
+    howto: "Aim, throw, putt, the rules", progression: "Bucks, XP, levels, gear", achievements: "Discs you earn, not buy",
+    whatsnew: "Each playtest build", issues: "Bugs we know about", requests: "Ask for something new",
+    locals: "Who plays where"
+  };
+
+  // The room's pages down the left side, like the Locker's rail in the
+  // game. The Course Map lists its courses instead. The Clubhouse has none.
+  function setTabs(pageKey) {
+    var parts = String(pageKey || "").split("/");
+    var page = parts[0], id = parts[1] || null;
     var room = roomOf(page);
     var links = document.querySelectorAll(".tabs a");
     for (var i = 0; i < links.length; i++) {
       if (links[i].getAttribute("data-room") === room) links[i].setAttribute("aria-current", "page");
       else links[i].removeAttribute("aria-current");
     }
-    var sub = document.getElementById("subnav"), list = document.getElementById("subtabs");
-    if (!sub || !list) return;
+    var rail = document.getElementById("rail"), list = document.getElementById("subtabs"), title = document.getElementById("rail-title");
+    if (!rail || !list) return;
     clear(list);
-    var pages = room ? ROOMS[room] : [];
-    sub.hidden = pages.length < 2;
-    pages.forEach(function (p) {
-      list.appendChild(h("li", {}, h("a", { href: p[2], "aria-current": p[0] === page ? "page" : null, text: p[1] })));
+    var items = [];
+    if (room === "map" && DATA) {
+      items.push(["#/courses", "All courses", plural(DATA.courses.length, "course", "courses"), !id]);
+      DATA.courses.forEach(function (c) {
+        items.push(["#/courses/" + encodeURIComponent(c.id), c.name, c.playable && !c.coming_soon ? c.level : "Coming soon", c.id === id]);
+      });
+    } else if (room && room !== "clubhouse") {
+      ROOMS[room].forEach(function (p) { items.push([p[2], p[1], PAGE_NOTES[p[0]] || "", p[0] === page]); });
+    }
+    rail.hidden = !items.length;
+    document.body.classList.toggle("has-rail", items.length > 0);
+    if (title) title.textContent = ROOM_NAMES[room] || "";
+    items.forEach(function (it) {
+      list.appendChild(h("li", {}, h("a", { href: it[0], "aria-current": it[3] ? "page" : null },
+        h("span", { class: "rail-name", text: it[1] }), it[2] ? h("span", { class: "rail-note", text: it[2] }) : null)));
     });
   }
 
@@ -1690,14 +1712,13 @@
     }
     if (r.page === "howto" || r.page === "achievements" || (r.page === "courses" && r.id === "firfield")) content = [].concat(content, lostDisc(r.page === "courses" ? "firfield" : r.page));
     mount(content, pageKey, title);
-    setTabs(TITLES[r.page] ? r.page : null);
   }
 
   function mount(content, pageKey, title) {
     clear(main);
     append(main, content);
     lastPage = pageKey;
-    setTabs(pageKey.split("/")[0]);
+    setTabs(pageKey);
     document.title = (title ? title + " - " : "") + "Disc Golf Party Clubhouse";
     if (!firstRender) {
       window.scrollTo(0, 0);

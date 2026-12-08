@@ -36,13 +36,17 @@
     </div>
   </header>
 
-  <nav class="subnav" id="subnav" aria-label="In this room" hidden>
-    <div class="wrap"><ul class="subtabs" id="subtabs"></ul></div>
-  </nav>
-
-  <main id="main" class="wrap" tabindex="-1">
-    <p class="loading">Loading the guide...</p>
-  </main>
+  <div class="wrap layout">
+    <aside class="rail" id="rail" hidden>
+      <nav aria-label="In this room">
+        <p class="rail-title" id="rail-title"></p>
+        <ul class="rail-list" id="subtabs"></ul>
+      </nav>
+    </aside>
+  <main id="main" tabindex="-1">
+      <p class="loading">Loading the guide...</p>
+    </main>
+  </div>
 
   <footer class="site-footer">
     <div class="wrap">
