@@ -1517,21 +1517,31 @@
 
   /* --- requests --- */
 
+  // Open requests (received, on the ideas list) and the request form.
   function renderRequests() {
     var board = h("section", { class: "req-board", "aria-labelledby": "board-title" },
-      h("h2", { id: "board-title", text: "Open requests" }),
-      h("p", { class: "muted", text: "Requests waiting for a look or on the ideas list, newest first. Ask about one by its number." }),
-      h("p", { class: "muted", text: "Loading..." }));
-    var done = h("section", { class: "req-board req-done", "aria-labelledby": "done-title", hidden: true },
-      h("h2", { id: "done-title", text: "Finished requests" }),
-      h("p", { class: "muted", text: "Requests players sent that are now in the game. Thank you for every one!" }));
-    loadRequestBoard(board, done);
+      h("h2", { id: "board-title", text: "Waiting for a look" }),
+      h("p", { class: "muted", text: "Requests waiting for a look or on the ideas list, newest first. Ask about one by its number." }));
+    var list = h("div", {}, h("p", { class: "muted", text: "Loading..." }));
+    board.appendChild(list);
+    loadRequests(list, false);
     return [
-      pageHead("Requests", "Something you'd love to see in Disc Golf Party? A feature, a new disc, a type of hole, a whole course? Tell us here."),
+      pageHead("Open Requests", "Something you'd love to see in Disc Golf Party? A feature, a new disc, a type of hole, a whole course? Tell us here."),
       h("p", { text: "Requests are read by the developer. Not every idea makes it in, but every one is read. One idea per request works best." }),
       h("div", { class: "req-form" }, requestForm()),
       board,
-      done
+      h("p", {}, h("a", { href: "#/finished", text: "See the requests that made it into the game" }))
+    ];
+  }
+
+  // Finished requests: built, newest build first, then already in the game.
+  function renderFinished() {
+    var list = h("div", {}, h("p", { class: "muted", text: "Loading..." }));
+    loadRequests(list, true);
+    return [
+      pageHead("Finished Requests", "Requests players sent that are now in the game. Thank you for every one!"),
+      list,
+      h("p", {}, h("a", { href: "#/requests", text: "Send a request of your own" }))
     ];
   }
 
@@ -1557,43 +1567,36 @@
       h("p", { class: "muted small", text: (r.type === "feature" ? "Feature" : "Other") + (r.at ? " - sent " + r.at : "") }));
   }
 
-  // The board's rows come from data/requests.json (kept in step with the
-  // developer's list), fetched when the tab opens. Open requests (received,
-  // on the ideas list) go in `board`, newest first; finished ones in `done`:
-  // built, newest build first, then those already in the game.
-  function loadRequestBoard(board, done) {
-    var fill = function (rows, updated) {
-      while (board.childNodes.length > 2) board.removeChild(board.lastChild);
-      var finished = function (r) { return r.status === "built" || r.status === "in_game"; };
-      var open = rows.filter(function (r) { return !finished(r); });
-      var built = rows.filter(function (r) { return r.status === "built"; });
-      built.sort(function (a, b) {
-        var va = String(a.version || ""), vb = String(b.version || "");
-        return va === vb ? reqNum(b) - reqNum(a) : (va < vb ? 1 : -1);
-      });
-      var fin = built.concat(rows.filter(function (r) { return r.status === "in_game"; }));
-      var list = h("ol", { class: "req-list" });
-      open.forEach(function (r) { append(list, requestItem(r)); });
-      if (!open.length) append(list, h("li", { class: "muted", text: rows.length ? "None open right now." : "No requests yet." }));
-      append(board, list);
-      if (fin.length) {
-        var flist = h("ol", { class: "req-list" });
-        fin.forEach(function (r) { append(flist, requestItem(r)); });
-        append(done, flist);
-        done.hidden = false;
-      }
-      if (updated) append(fin.length ? done : board, h("p", { class: "muted small", text: "Updated " + updated + "." }));
-    };
+  // The rows come from data/requests.json (kept in step with the
+  // developer's list), fetched when the page opens.
+  function loadRequests(box, finishedOnly) {
+    var isDone = function (r) { return r.status === "built" || r.status === "in_game"; };
     fetch("data/requests.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (j) {
         var rows = j && Array.isArray(j.requests) ? j.requests.filter(function (r) { return r && typeof r === "object"; }) : [];
         rows.sort(function (a, b) { return reqNum(b) - reqNum(a); });
-        fill(rows, typeof j.updated === "string" ? j.updated : "");
+        var pick;
+        if (finishedOnly) {
+          var built = rows.filter(function (r) { return r.status === "built"; });
+          built.sort(function (a, b) {
+            var va = String(a.version || ""), vb = String(b.version || "");
+            return va === vb ? reqNum(b) - reqNum(a) : (va < vb ? 1 : -1);
+          });
+          pick = built.concat(rows.filter(function (r) { return r.status === "in_game"; }));
+        } else {
+          pick = rows.filter(function (r) { return !isDone(r); });
+        }
+        clear(box);
+        var list = h("ol", { class: "req-list" });
+        pick.forEach(function (r) { append(list, requestItem(r)); });
+        if (!pick.length) append(list, h("li", { class: "muted", text: finishedOnly ? "None finished yet." : (rows.length ? "None open right now." : "No requests yet.") }));
+        append(box, list);
+        if (typeof j.updated === "string" && j.updated) append(box, h("p", { class: "muted small", text: "Updated " + j.updated + "." }));
       })
       .catch(function () {
-        while (board.childNodes.length > 2) board.removeChild(board.lastChild);
-        append(board, h("p", { class: "muted", text: "The list couldn't be loaded right now." }));
+        clear(box);
+        append(box, h("p", { class: "muted", text: "The list couldn't be loaded right now." }));
       });
   }
 
@@ -1618,7 +1621,7 @@
     shop: [["discs", "Discs", "#/discs"], ["compare", "Compare", "#/compare"], ["looks", "Looks", "#/looks"], ["wear", "Wear", "#/wear"]],
     map: [["courses", "Courses", "#/courses"]],
     caddie: [["howto", "How to Play", "#/howto"], ["progression", "Progression", "#/progression"], ["achievements", "Achievements", "#/achievements"]],
-    board: [["whatsnew", "What's New", "#/whatsnew"], ["issues", "Known Issues", "#/issues"], ["requests", "Requests", "#/requests"]],
+    board: [["whatsnew", "What's New", "#/whatsnew"], ["issues", "Known Issues", "#/issues"], ["requests", "Open Requests", "#/requests"], ["finished", "Finished Requests", "#/finished"]],
     locals: [["locals", "Locals", "#/locals"]]
   };
   function roomOf(page) {
@@ -1626,13 +1629,13 @@
     return null;
   }
 
-  var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Requests" };
+  var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Open Requests", finished: "Finished Requests" };
 
   var ROOM_NAMES = { shop: "Pro Shop", map: "Course Map", caddie: "Caddie Book", board: "The Board", locals: "Locals" };
   var PAGE_NOTES = {
     discs: "Every disc and its flight", compare: "Up to four side by side", looks: "Colors, finishes, rarity", wear: "Worn discs and cracks",
     howto: "Aim, throw, putt, the rules", progression: "Bucks, XP, levels, gear", achievements: "Discs you earn, not buy",
-    whatsnew: "Each playtest build", issues: "Bugs we know about", requests: "Ask for something new",
+    whatsnew: "Each playtest build", issues: "Bugs we know about", requests: "Ask, and what's waiting", finished: "Now in the game",
     locals: "Who plays where"
   };
 
@@ -1706,7 +1709,8 @@
         else { content = renderCourses(); title = "Courses"; }
         break;
       case "achievements": content = renderAchievements(); title = "Achievements"; break;
-      case "requests": content = renderRequests(); title = "Requests"; break;
+      case "requests": content = renderRequests(); title = "Open Requests"; break;
+      case "finished": content = renderFinished(); title = "Finished Requests"; break;
       case "locals": content = renderLocals(); title = "Locals"; break;
       default: content = renderNotFound(); title = "Not found";
     }
