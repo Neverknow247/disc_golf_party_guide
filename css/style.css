@@ -823,3 +823,7 @@ main .lost-disc { display: block; margin: 28px 0 0 auto; opacity: .85; }
   color: #5a3d0c; font-family: var(--display); font-size: .78rem; line-height: 1; text-transform: uppercase; letter-spacing: .04em;
   box-shadow: 0 0 0 2px #2a1d14, 3px 3px 0 2px #2a1d14;
 }
+.reveal-copy { display: inline-grid; place-items: center; }
+.reveal-copy > span { grid-area: 1 / 1; }
+.reveal-copy .copied-label, .reveal-copy.copied .copy-label { visibility: hidden; }
+.reveal-copy.copied .copied-label { visibility: visible; }

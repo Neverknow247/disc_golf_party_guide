@@ -563,10 +563,15 @@
   function openReveal() {
     var code = clubCode();
     var codeBox = h("span", { class: "reveal-code", text: code });
-    var copyBtn = h("button", { type: "button", class: "btn reveal-copy", text: "Copy code" });
+    // both labels sit in the same spot so the button keeps its size when it says "Copied"
+    var copyBtn = h("button", { type: "button", class: "btn reveal-copy", "aria-label": "Copy code" },
+      h("span", { class: "copy-label", text: "Copy code" }), h("span", { class: "copied-label", "aria-hidden": "true", text: "Copied" }));
     copyBtn.addEventListener("click", function () {
-      function done() { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy code"; }, 2000); }
-      function pick() { var r = document.createRange(); r.selectNodeContents(codeBox); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      function done() {
+        copyBtn.classList.add("copied"); copyBtn.setAttribute("aria-label", "Copied");
+        setTimeout(function () { copyBtn.classList.remove("copied"); copyBtn.setAttribute("aria-label", "Copy code"); }, 2000);
+      }
+      function pick() { var r = document.createRange(); r.selectNodeContents(codeBox); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); try { if (document.execCommand("copy")) done(); } catch (e) { /* the code stays selected to copy by hand */ } }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, pick);
       else pick();
     });
