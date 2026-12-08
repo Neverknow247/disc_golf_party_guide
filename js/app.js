@@ -500,7 +500,7 @@
       h("div", { class: "fb-actions" },
         h("a", { class: "btn btn-primary", href: "#/discs", text: "Rate the discs" }),
         h("a", { class: "btn", href: "#/courses", text: "Rate the courses and holes" }),
-        h("a", { class: "btn", href: "#/requests", text: "Make a request" }))));
+        h("a", { class: "btn", href: "#/ask", text: "Make a request" }))));
     if (d.game_version) out.push(h("p", { class: "muted small", text: "Data from game version " + d.game_version + "." }));
     return out;
   }
@@ -1188,7 +1188,7 @@
       box,
       h("section", { class: "panel issue-report" },
         h("h2", { text: "Found a bug?" }),
-        h("p", {}, "Send it from the ", h("a", { href: "#/requests", text: "Requests page" }),
+        h("p", {}, "Send it from the ", h("a", { href: "#/ask", text: "Send a Request page" }),
           " with the type Other. Say what you were doing, what happened and what you expected, and which hole or menu it was on. The game version is sent with it."),
         h("p", {}, "Fixed bugs are listed under Fixed on the ", h("a", { href: "#/whatsnew", text: "What's New page" }), "."))
     ];
@@ -1517,20 +1517,24 @@
 
   /* --- requests --- */
 
-  // Open requests (received, on the ideas list) and the request form.
-  function renderRequests() {
-    var board = h("section", { class: "req-board", "aria-labelledby": "board-title" },
-      h("h2", { id: "board-title", text: "Waiting for a look" }),
-      h("p", { class: "muted", text: "Requests waiting for a look or on the ideas list, newest first. Ask about one by its number." }));
-    var list = h("div", {}, h("p", { class: "muted", text: "Loading..." }));
-    board.appendChild(list);
-    loadRequests(list, false);
+  // The request form on a page of its own.
+  function renderAsk() {
     return [
-      pageHead("Open Requests", "Something you'd love to see in Disc Golf Party? A feature, a new disc, a type of hole, a whole course? Tell us here."),
+      pageHead("Send a Request", "Something you'd love to see in Disc Golf Party? A feature, a new disc, a type of hole, a whole course? Tell us here."),
       h("p", { text: "Requests are read by the developer. Not every idea makes it in, but every one is read. One idea per request works best." }),
       h("div", { class: "req-form" }, requestForm()),
-      board,
-      h("p", {}, h("a", { href: "#/finished", text: "See the requests that made it into the game" }))
+      h("p", {}, "Wondering if someone asked already? See the ", h("a", { href: "#/requests", text: "open requests" }), " and the ", h("a", { href: "#/finished", text: "finished ones" }), ".")
+    ];
+  }
+
+  // Open requests: received or on the ideas list, newest first.
+  function renderRequests() {
+    var list = h("div", {}, h("p", { class: "muted", text: "Loading..." }));
+    loadRequests(list, false);
+    return [
+      pageHead("Open Requests", "Requests waiting for a look or on the ideas list, newest first. Ask about one by its number."),
+      h("p", {}, h("a", { class: "btn btn-primary", href: "#/ask", text: "Send a request" })),
+      list
     ];
   }
 
@@ -1541,7 +1545,7 @@
     return [
       pageHead("Finished Requests", "Requests players sent that are now in the game. Thank you for every one!"),
       list,
-      h("p", {}, h("a", { href: "#/requests", text: "Send a request of your own" }))
+      h("p", {}, h("a", { class: "btn btn-primary", href: "#/ask", text: "Send a request of your own" }))
     ];
   }
 
@@ -1621,7 +1625,7 @@
     shop: [["discs", "Discs", "#/discs"], ["compare", "Compare", "#/compare"], ["looks", "Looks", "#/looks"], ["wear", "Wear", "#/wear"]],
     map: [["courses", "Courses", "#/courses"]],
     caddie: [["howto", "How to Play", "#/howto"], ["progression", "Progression", "#/progression"], ["achievements", "Achievements", "#/achievements"]],
-    board: [["whatsnew", "What's New", "#/whatsnew"], ["issues", "Known Issues", "#/issues"], ["requests", "Open Requests", "#/requests"], ["finished", "Finished Requests", "#/finished"]],
+    board: [["whatsnew", "What's New", "#/whatsnew"], ["issues", "Known Issues", "#/issues"], ["requests", "Open Requests", "#/requests"], ["finished", "Finished Requests", "#/finished"], ["ask", "Send a Request", "#/ask"]],
     locals: [["locals", "Locals", "#/locals"]]
   };
   function roomOf(page) {
@@ -1629,13 +1633,13 @@
     return null;
   }
 
-  var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Open Requests", finished: "Finished Requests" };
+  var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Open Requests", finished: "Finished Requests", ask: "Send a Request" };
 
   var ROOM_NAMES = { shop: "Pro Shop", map: "Course Map", caddie: "Caddie Book", board: "The Board", locals: "Locals" };
   var PAGE_NOTES = {
     discs: "Every disc and its flight", compare: "Up to four side by side", looks: "Colors, finishes, rarity", wear: "Worn discs and cracks",
     howto: "Aim, throw, putt, the rules", progression: "Bucks, XP, levels, gear", achievements: "Discs you earn, not buy",
-    whatsnew: "Each playtest build", issues: "Bugs we know about", requests: "Ask, and what's waiting", finished: "Now in the game",
+    whatsnew: "Each playtest build", issues: "Bugs we know about", requests: "Waiting for a look", finished: "Now in the game", ask: "Ask for something new",
     locals: "Who plays where"
   };
 
@@ -1711,6 +1715,7 @@
       case "achievements": content = renderAchievements(); title = "Achievements"; break;
       case "requests": content = renderRequests(); title = "Open Requests"; break;
       case "finished": content = renderFinished(); title = "Finished Requests"; break;
+      case "ask": content = renderAsk(); title = "Send a Request"; break;
       case "locals": content = renderLocals(); title = "Locals"; break;
       default: content = renderNotFound(); title = "Not found";
     }
