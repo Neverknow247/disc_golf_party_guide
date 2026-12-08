@@ -1738,6 +1738,17 @@
 
   /* ---------- start ---------- */
 
+  // The header stays on screen: tell the CSS how tall it is, so jump links
+  // and the rail stop just under it (it is taller on phones).
+  (function () {
+    var hd = document.querySelector(".site-header");
+    if (!hd) return;
+    function setH() { document.documentElement.style.setProperty("--header-h", Math.ceil(hd.getBoundingClientRect().height) + "px"); }
+    setH();
+    if (window.ResizeObserver) new ResizeObserver(setH).observe(hd);
+    else window.addEventListener("resize", setH);
+  })();
+
   function showError(msg) {
     clear(main);
     main.appendChild(h("div", { class: "error-box", role: "alert" },

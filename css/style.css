@@ -622,12 +622,15 @@ h3 { color: var(--fairway); }
 .rooms .tabs a[aria-current="page"] { background: #f5ead3; color: #23402c; }
 
 /* the pages of a room: a rail down the left, like the Locker in the game */
-.layout { display: flex; gap: 28px; align-items: flex-start; }
+/* jump links stop just under the header, which stays on screen */
+html { scroll-padding-top: calc(var(--header-h, 72px) + 16px); }
+.wrap.layout, .site-header .wrap, .site-footer .wrap { max-width: 1440px; padding-left: 20px; padding-right: 20px; }
+.layout { display: flex; gap: 20px; align-items: flex-start; }
 .layout > main { flex: 1 1 auto; min-width: 0; }
 .rail[hidden] { display: none; }
 .rail {
-  flex: 0 0 230px; position: sticky; top: 92px; margin-top: 24px;
-  max-height: calc(100vh - 110px); overflow-y: auto;
+  flex: 0 0 200px; position: sticky; top: calc(var(--header-h, 72px) + 20px); margin-top: 24px;
+  max-height: calc(100vh - var(--header-h, 72px) - 40px); overflow-y: auto;
   background: #23402c; border: 3px solid var(--edge); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px;
 }
 @media (prefers-color-scheme: dark) { .rail { background: #0f1f15; } }
@@ -645,6 +648,7 @@ h3 { color: var(--fairway); }
 /* phones and narrow windows: the rooms scroll sideways in one row so the
    header stays short, and the rail becomes a row of buttons above the page */
 @media (max-width: 860px) {
+  .wrap.layout, .site-header .wrap, .site-footer .wrap { padding-left: 12px; padding-right: 12px; }
   .header-inner { padding-top: 8px; padding-bottom: 0; }
   .rooms { width: 100%; }
   .rooms .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
