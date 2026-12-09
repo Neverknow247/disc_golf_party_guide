@@ -450,6 +450,105 @@
    "status": "built",
    "version": "0.009.004",
    "note": "The round's wind turns with the way each hole faces, with small changes from hole to hole."
+  },
+  {
+   "num": "R52",
+   "at": "2026-12-08",
+   "type": "other",
+   "title": "Online: out of bounds sends a guest back to the tee",
+   "status": "received",
+   "version": "",
+   "note": "On the Known Issues page."
+  },
+  {
+   "num": "R53",
+   "at": "2026-12-08",
+   "type": "feature",
+   "title": "Timed timeouts online",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R54",
+   "at": "2026-12-08",
+   "type": "other",
+   "title": "Online: stuck at the end of a round",
+   "status": "received",
+   "version": "",
+   "note": "On the Known Issues page."
+  },
+  {
+   "num": "R55",
+   "at": "2026-12-08",
+   "type": "feature",
+   "title": "Fade clouds when the camera is in them",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R56",
+   "at": "2026-12-08",
+   "type": "feature",
+   "title": "A pause or timeout online",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R57",
+   "at": "2026-12-08",
+   "type": "other",
+   "title": "Online: stuck on the final scores",
+   "status": "received",
+   "version": "",
+   "note": "On the Known Issues page."
+  },
+  {
+   "num": "R58",
+   "at": "2026-12-08",
+   "type": "other",
+   "title": "Discs clip trees they seem to miss",
+   "status": "received",
+   "version": "",
+   "note": "On the Known Issues page."
+  },
+  {
+   "num": "R59",
+   "at": "2026-12-08",
+   "type": "other",
+   "title": "Animated card poses don't play when a pack opens",
+   "status": "received",
+   "version": "",
+   "note": "On the Known Issues page."
+  },
+  {
+   "num": "R60",
+   "at": "2026-12-08",
+   "type": "feature",
+   "title": "Tournaments against CPU golfers",
+   "status": "ideas",
+   "version": "",
+   "note": "Tournaments are on the ideas list."
+  },
+  {
+   "num": "R61",
+   "at": "2026-12-08",
+   "type": "feature",
+   "title": "An overhead map of your throw",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R62",
+   "at": "2026-12-08",
+   "type": "feature",
+   "title": "Wildlife on the courses",
+   "status": "received",
+   "version": "",
+   "note": ""
   }
  ]
 }
