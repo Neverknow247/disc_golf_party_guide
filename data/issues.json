@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "issues": [
   {
    "ref": "R43",
@@ -7,34 +7,6 @@
    "title": "A round that ends when the host leaves pays nothing",
    "about": "If the host leaves mid-round, the round ends and nobody is paid for the holes played.",
    "workaround": "Offline and CPU rounds aren't affected."
-  },
-  {
-   "ref": "R49",
-   "area": "Trees",
-   "title": "A disc can clip leaves it doesn't seem to touch",
-   "about": "A disc passing just outside a tree's leaves can count as a hit.",
-   "workaround": "Give trees a little extra room."
-  },
-  {
-   "ref": "R52",
-   "area": "Online",
-   "title": "Out of bounds can send a guest back to the tee",
-   "about": "Online, a guest who goes out of bounds or into water can be sent back to the tee. Drop zones work.",
-   "workaround": "The host and offline rounds aren't affected."
-  },
-  {
-   "ref": "R54",
-   "area": "Online",
-   "title": "Players other than the host get stuck at the end of a round",
-   "about": "Online, everyone but the host waits on the final scores until the host goes back to the lobby.",
-   "workaround": "Wait for the host to press Space, or rejoin the host's game."
-  },
-  {
-   "ref": "R59",
-   "area": "Cards",
-   "title": "Animated card poses don't play when you open a pack",
-   "about": "Animated poses show as a still picture when you open a pack.",
-   "workaround": "Open the card in the Cards tab to see it move."
   }
  ]
 }

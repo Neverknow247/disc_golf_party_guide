@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "requests": [
   {
    "num": "R1",
@@ -114,9 +114,9 @@
    "at": "2026-12-03",
    "type": "feature",
    "title": "Custom dyed discs",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.010.000",
+   "note": "Dye blank discs in the dye studio: patterns, colors and 4 mini-games."
   },
   {
    "num": "R14",
@@ -429,9 +429,9 @@
    "at": "2026-12-06",
    "type": "other",
    "title": "Discs clip leaves and trunks just outside the drawn tree",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.010.000",
+   "note": "Discs hit trees as drawn."
   },
   {
    "num": "R50",
@@ -456,9 +456,9 @@
    "at": "2026-12-08",
    "type": "other",
    "title": "Online: out of bounds sends a guest back to the tee",
-   "status": "received",
-   "version": "",
-   "note": "On the Known Issues page."
+   "status": "built",
+   "version": "0.010.000",
+   "note": "A guest's out-of-bounds throw is played from where it went out."
   },
   {
    "num": "R53",
@@ -474,18 +474,18 @@
    "at": "2026-12-08",
    "type": "other",
    "title": "Online: stuck at the end of a round",
-   "status": "received",
-   "version": "",
-   "note": "On the Known Issues page."
+   "status": "built",
+   "version": "0.010.000",
+   "note": "Everyone goes back to the lobby after a round."
   },
   {
    "num": "R55",
    "at": "2026-12-08",
    "type": "feature",
    "title": "Fade clouds when the camera is in them",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.010.000",
+   "note": "Clouds fade see-through when the camera is in them."
   },
   {
    "num": "R56",
@@ -501,27 +501,27 @@
    "at": "2026-12-08",
    "type": "other",
    "title": "Online: stuck on the final scores",
-   "status": "received",
-   "version": "",
-   "note": "On the Known Issues page."
+   "status": "built",
+   "version": "0.010.000",
+   "note": "Everyone goes back to the lobby after a round."
   },
   {
    "num": "R58",
    "at": "2026-12-08",
    "type": "other",
    "title": "Discs clip trees they seem to miss",
-   "status": "received",
-   "version": "",
-   "note": "On the Known Issues page."
+   "status": "built",
+   "version": "0.010.000",
+   "note": "Discs hit trees as drawn."
   },
   {
    "num": "R59",
    "at": "2026-12-08",
    "type": "other",
    "title": "Animated card poses don't play when a pack opens",
-   "status": "received",
-   "version": "",
-   "note": "On the Known Issues page."
+   "status": "built",
+   "version": "0.010.000",
+   "note": "Animated poses play when a pack opens."
   },
   {
    "num": "R60",

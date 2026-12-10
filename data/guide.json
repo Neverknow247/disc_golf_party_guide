@@ -1,6 +1,6 @@
 {
-  "game_version": "0.009.004",
-  "generated": "2026-12-08T19:55:00Z",
+  "game_version": "0.010.000",
+  "generated": "2026-12-10T20:00:37Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -194,7 +194,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Play 9 holes to unlock",
+      "unlock": "Coming with Nordmark Links",
       "color": "#f2d85b",
       "img": "img/discs/your_honor.png",
       "flight": [
@@ -303,7 +303,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "In the shop from the start",
+      "unlock": "Finish Lagom Park White B to unlock",
       "color": "#7bf23d",
       "img": "img/discs/hocus.png",
       "flight": [
@@ -408,7 +408,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "In the shop from the start",
+      "unlock": "Finish Firfield Farm Black A to unlock",
       "color": "#79f2b4",
       "img": "img/discs/unfiltered.png",
       "flight": [
@@ -529,7 +529,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Hole three putts from outside the circle in one round to unlock",
+      "unlock": "Finish Vixen Valley Green A to unlock",
       "color": "#5bc3f2",
       "img": "img/discs/a_plus.png",
       "flight": [
@@ -654,7 +654,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Make 10 birdies to unlock",
+      "unlock": "Finish Lagom Park White A to unlock",
       "color": "#553df2",
       "img": "img/discs/feisty.png",
       "flight": [
@@ -779,7 +779,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Ropewalk Green - Front 9 to unlock",
+      "unlock": "Hole 100 putts from outside the circle (33 ft or more) to unlock",
       "color": "#ee79f2",
       "img": "img/discs/moonbeam.png",
       "flight": [
@@ -981,7 +981,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Hole 25 putts from outside the circle (33 ft or more) to unlock",
+      "unlock": "Hole 50 putts from outside the circle (33 ft or more) to unlock",
       "color": "#f2ad3d",
       "img": "img/discs/lag_spike.png",
       "flight": [
@@ -1090,7 +1090,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "In the shop from the start",
+      "unlock": "Finish Vixen Valley Green B to unlock",
       "color": "#bcf279",
       "img": "img/discs/truffle_hog.png",
       "flight": [
@@ -1207,7 +1207,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm - Front 9 to unlock",
+      "unlock": "In the shop from the start",
       "color": "#5bf284",
       "img": "img/discs/gambit.png",
       "flight": [
@@ -1332,7 +1332,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Timber Ridge - Extended 21 to unlock",
+      "unlock": "Coming with Redwood Summit",
       "color": "#3de0f2",
       "img": "img/discs/twilight.png",
       "flight": [
@@ -1610,7 +1610,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "In the shop from the start",
+      "unlock": "Coming with Nordmark Links",
       "color": "#cd5bf2",
       "img": "img/discs/dorsal.png",
       "flight": [
@@ -1956,7 +1956,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "A throw of 300 ft or more to unlock",
+      "unlock": "Finish Hazel Hollow Full Grown to unlock",
       "color": "#f2ab79",
       "img": "img/discs/space_rock.png",
       "flight": [
@@ -2125,7 +2125,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Throw 20 tomahawks, thumbers or scoobers to unlock",
+      "unlock": "Finish Lagom Park Blue A to unlock",
       "color": "#cef25b",
       "img": "img/discs/barrel_roll.png",
       "flight": [
@@ -2302,7 +2302,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "In the shop from the start",
+      "unlock": "Coming with Granite Gauntlet",
       "color": "#3df249",
       "img": "img/discs/hummm.png",
       "flight": [
@@ -2467,7 +2467,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Timber Ridge - Back 9 to unlock",
+      "unlock": "Finish Firfield Farm Pond Loop to unlock",
       "color": "#79f2e5",
       "img": "img/discs/jinx.png",
       "flight": [
@@ -2640,7 +2640,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Play 3 rounds to unlock",
+      "unlock": "Finish Vixen Valley Blue A to unlock",
       "color": "#5b85f2",
       "img": "img/discs/alibi.png",
       "flight": [
@@ -2813,7 +2813,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Play 100 holes to unlock",
+      "unlock": "Coming with Timber Ridge",
       "color": "#a03df2",
       "img": "img/discs/bedrock.png",
       "flight": [
@@ -2974,7 +2974,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Lagom Park to unlock",
+      "unlock": "In the shop from the start",
       "color": "#f279c5",
       "img": "img/discs/linnea.png",
       "flight": [
@@ -3159,7 +3159,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Nordmark Links - Back 9 to unlock",
+      "unlock": "Finish Firfield Farm The Rows to unlock",
       "color": "#f27a5b",
       "img": "img/discs/kavat.png",
       "flight": [
@@ -3734,7 +3734,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Timber Ridge - Front 9 to unlock",
+      "unlock": "A throw of 300 ft or more to unlock",
       "color": "#5bf2c3",
       "img": "img/discs/zirconia.png",
       "flight": [
@@ -4003,7 +4003,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "A birdie or better on the first hole of a round to unlock",
+      "unlock": "Coming with Ropewalk Green",
       "color": "#3d95f2",
       "img": "img/discs/early_bird.png",
       "flight": [
@@ -4417,7 +4417,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Vixen Valley to unlock",
+      "unlock": "Finish Vixen Valley Blue B to unlock",
       "color": "#f25bd9",
       "img": "img/discs/shieldmaiden.png",
       "flight": [
@@ -4666,7 +4666,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Throw 100,000 ft in all to unlock",
+      "unlock": "Throw 25,000 ft in all to unlock",
       "color": "#f23d3e",
       "img": "img/discs/coyote_bait.png",
       "flight": [
@@ -4939,7 +4939,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "In the shop from the start",
+      "unlock": "Finish Firfield Farm Gold A to unlock",
       "color": "#f2dd79",
       "img": "img/discs/skerry.png",
       "flight": [
@@ -5188,7 +5188,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "In the shop from the start",
+      "unlock": "Play 9 holes to unlock",
       "color": "#90f25b",
       "img": "img/discs/f_stop.png",
       "flight": [
@@ -5417,7 +5417,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm - Back 9 to unlock",
+      "unlock": "Coming with Timber Ridge",
       "color": "#3df293",
       "img": "img/discs/parole.png",
       "flight": [
@@ -5670,7 +5670,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Throw 10,000 ft in all with forehands to unlock",
+      "unlock": "Throw 50,000 ft in all with forehands to unlock",
       "color": "#79cdf2",
       "img": "img/discs/spicy_wing.png",
       "flight": [
@@ -5887,7 +5887,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Nordmark Links - Front 9 to unlock",
+      "unlock": "Finish Firfield Farm The Rows under par to unlock",
       "color": "#6f5bf2",
       "img": "img/discs/koppar.png",
       "flight": [
@@ -6116,7 +6116,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Hazel Hollow to unlock",
+      "unlock": "In the shop from the start",
       "color": "#eb3df2",
       "img": "img/discs/party_animal.png",
       "flight": [
@@ -6397,7 +6397,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Timber Ridge to unlock",
+      "unlock": "Play 3 rounds to unlock",
       "color": "#f27993",
       "img": "img/discs/danger_noodle.png",
       "flight": [
@@ -6766,7 +6766,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Throw 50,000 ft in all to unlock",
+      "unlock": "Finish Firfield Farm Gold B to unlock",
       "color": "#f2b85b",
       "img": "img/discs/power_trip.png",
       "flight": [
@@ -7015,7 +7015,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Par or better on a hole where you took a penalty throw to unlock",
+      "unlock": "Coming with Granite Gauntlet",
       "color": "#a2f23d",
       "img": "img/discs/poltergeist.png",
       "flight": [
@@ -7292,7 +7292,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm to unlock",
+      "unlock": "Finish Firfield Farm Pond Loop under par to unlock",
       "color": "#79f29a",
       "img": "img/discs/quark.png",
       "flight": [
@@ -7597,7 +7597,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Nordmark Links to unlock",
+      "unlock": "Coming with Timber Ridge",
       "color": "#5be4f2",
       "img": "img/discs/poise.png",
       "flight": [
@@ -7902,7 +7902,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Ropewalk Green to unlock",
+      "unlock": "Coming with Redwood Summit",
       "color": "#3d4af2",
       "img": "img/discs/pluto.png",
       "flight": [
@@ -8247,7 +8247,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "A round of 9 or more holes with no bogey to unlock",
+      "unlock": "Coming with Nordmark Links",
       "color": "#d479f2",
       "img": "img/discs/honor_roll.png",
       "flight": [
@@ -8548,7 +8548,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Granite Gauntlet to unlock",
+      "unlock": "Coming with Granite Gauntlet",
       "color": "#f25b9b",
       "img": "img/discs/dreadnought.png",
       "flight": [
@@ -8845,7 +8845,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Redwood Summit to unlock",
+      "unlock": "Coming with Timber Ridge",
       "color": "#f2863d",
       "img": "img/discs/newton.png",
       "flight": [
@@ -9138,7 +9138,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Three birdies in a row in a round to unlock",
+      "unlock": "A throw of 400 ft or more to unlock",
       "color": "#d6f279",
       "img": "img/discs/butcher_bird.png",
       "flight": [
@@ -9503,7 +9503,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "An 18-hole round with no penalty throw to unlock",
+      "unlock": "Coming with Nordmark Links",
       "color": "#5bf264",
       "img": "img/discs/hall_monitor.png",
       "flight": [
@@ -9852,7 +9852,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish every Extended layout (3) to unlock",
+      "unlock": "Coming with Timber Ridge, Granite Gauntlet and Redwood Summit",
       "color": "#3df2de",
       "img": "img/discs/trebuchet.png",
       "flight": [
@@ -10197,7 +10197,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Hole 10 putts from outside the circle (33 ft or more) to unlock)",
       "color": "#799cf2",
       "img": "img/discs/cornerstone.png",
       "flight": [
@@ -10314,7 +10314,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Land 10 throws from 100 ft or more within 10 ft of the basket to unlock)",
       "color": "#ad5bf2",
       "img": "img/discs/dirty_snowball.png",
       "flight": [
@@ -10467,7 +10467,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Throw 20 tomahawks, thumbers or scoobers to unlock)",
       "color": "#f23daf",
       "img": "img/discs/freak_show.png",
       "flight": [
@@ -10620,7 +10620,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Finish Firfield Farm Black B to unlock)",
       "color": "#f29179",
       "img": "img/discs/netherworld.png",
       "flight": [
@@ -10853,7 +10853,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Finish Lagom Park Blue B to unlock)",
       "color": "#eef25b",
       "img": "img/discs/scimitar.png",
       "flight": [
@@ -11094,7 +11094,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days (Earn 2 bronze or better course patches to unlock)",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Make 10 birdies to unlock)",
       "color": "#57f23d",
       "img": "img/discs/boogeyman.png",
       "flight": [
@@ -11319,7 +11319,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days (Earn 4 silver or better course patches to unlock)",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Throw 50,000 ft in all to unlock)",
       "color": "#79f2cb",
       "img": "img/discs/tiny_arms.png",
       "flight": [
@@ -11576,7 +11576,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days (Earn 5 gold course patches to unlock)",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Coming with Timber Ridge)",
       "color": "#5ba5f2",
       "img": "img/discs/extra_credit.png",
       "flight": [
@@ -11953,7 +11953,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Hole 10 putts from outside the circle (33 ft or more) to unlock",
+      "unlock": "Finish Hazel Hollow Sprout to unlock",
       "color": "#793df2",
       "img": "img/discs/mojo.png",
       "flight": [
@@ -12058,7 +12058,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Hole three putts from outside the circle in one round to unlock)",
       "color": "#f279df",
       "img": "img/discs/abracadabra.png",
       "flight": [
@@ -12188,8 +12188,11 @@
     "editions": [
       "First Run",
       "Misprint",
-      "Old Printing",
-      "Reprint Run"
+      "Classic",
+      "Reprint Run",
+      "Alpha",
+      "MK2",
+      "LE1"
     ],
     "colors": [
       {
@@ -12517,7 +12520,7 @@
         "disc": "spot_on",
         "disc_name": "Spot On",
         "code": "solid.none.cream.cream.auto.old",
-        "name": "Old Printing Cream",
+        "name": "Classic Cream",
         "tier": "legendary",
         "grade": "Base plastic",
         "img": "img/looks/18.png"
@@ -12712,7 +12715,7 @@
       "story": "Hazel Hollow started with a problem: the kids of the Hollow Lane allotment gardens kept disappearing into the woods behind the plots. So one spring the gardeners hung nine baskets in the hazel wood, painted the tee signs on old plywood and called it a course.\n\nIt still runs on volunteers, bake sales and a donation box nailed to the tool shed. Hazelnuts drop in the fall, bluebells come up in the spring, and every so often a stray disc lands in somebody's bean rows. Knock on the shed door if you need it back.",
       "playable": true,
       "coming_soon": false,
-      "long_tees_soon": true,
+      "long_tees_soon": false,
       "layouts": [
         {
           "id": "meadows",
@@ -12729,9 +12732,7 @@
             9
           ],
           "par": 27,
-          "rewards": [
-            "Party Animal"
-          ]
+          "rewards": []
         }
       ],
       "holes": [
@@ -12741,8 +12742,9 @@
           "par": 3,
           "len_m": 47.3,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_01.png"
+          "long": true,
+          "img": "img/holes/meadows_01.png",
+          "len_long_m": 74.6
         },
         {
           "n": 2,
@@ -12750,8 +12752,9 @@
           "par": 3,
           "len_m": 46.2,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_02.png"
+          "long": true,
+          "img": "img/holes/meadows_02.png",
+          "len_long_m": 72.3
         },
         {
           "n": 3,
@@ -12759,8 +12762,9 @@
           "par": 3,
           "len_m": 50.6,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_03.png"
+          "long": true,
+          "img": "img/holes/meadows_03.png",
+          "len_long_m": 74.8
         },
         {
           "n": 4,
@@ -12768,8 +12772,9 @@
           "par": 3,
           "len_m": 53.1,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_04.png"
+          "long": true,
+          "img": "img/holes/meadows_04.png",
+          "len_long_m": 78.7
         },
         {
           "n": 5,
@@ -12777,8 +12782,9 @@
           "par": 3,
           "len_m": 35.6,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_05.png"
+          "long": true,
+          "img": "img/holes/meadows_05.png",
+          "len_long_m": 47.6
         },
         {
           "n": 6,
@@ -12786,8 +12792,9 @@
           "par": 3,
           "len_m": 44.0,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_06.png"
+          "long": true,
+          "img": "img/holes/meadows_06.png",
+          "len_long_m": 55.1
         },
         {
           "n": 7,
@@ -12795,8 +12802,9 @@
           "par": 3,
           "len_m": 61.6,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_07.png"
+          "long": true,
+          "img": "img/holes/meadows_07.png",
+          "len_long_m": 71.8
         },
         {
           "n": 8,
@@ -12804,8 +12812,9 @@
           "par": 3,
           "len_m": 104.6,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_08.png"
+          "long": true,
+          "img": "img/holes/meadows_08.png",
+          "len_long_m": 133.8
         },
         {
           "n": 9,
@@ -12813,8 +12822,9 @@
           "par": 3,
           "len_m": 68.2,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/meadows_09.png"
+          "long": true,
+          "img": "img/holes/meadows_09.png",
+          "len_long_m": 102.2
         }
       ],
       "official": [
@@ -12827,6 +12837,16 @@
           "holes": 9,
           "len_m": 500.5,
           "patch": true
+        },
+        {
+          "name": "Full Grown",
+          "set": "Full 9",
+          "tee": "long",
+          "basket": "A",
+          "par": 27,
+          "holes": 9,
+          "len_m": 700.3,
+          "patch": false
         }
       ],
       "patch_layout": "Sprout",
@@ -12857,9 +12877,7 @@
             9
           ],
           "par": 27,
-          "rewards": [
-            "Linnea"
-          ]
+          "rewards": []
         }
       ],
       "holes": [
@@ -13040,9 +13058,7 @@
             9
           ],
           "par": 33,
-          "rewards": [
-            "Shieldmaiden"
-          ]
+          "rewards": []
         }
       ],
       "holes": [
@@ -13234,9 +13250,7 @@
             18
           ],
           "par": 62,
-          "rewards": [
-            "Danger Noodle"
-          ]
+          "rewards": []
         },
         {
           "id": "ridge:f9",
@@ -13253,9 +13267,7 @@
             9
           ],
           "par": 31,
-          "rewards": [
-            "Zirconia"
-          ]
+          "rewards": []
         },
         {
           "id": "ridge:b9",
@@ -13272,9 +13284,7 @@
             18
           ],
           "par": 31,
-          "rewards": [
-            "Jinx"
-          ]
+          "rewards": []
         },
         {
           "id": "ridge:x21",
@@ -13303,9 +13313,7 @@
             21
           ],
           "par": 72,
-          "rewards": [
-            "Twilight"
-          ]
+          "rewards": []
         }
       ],
       "holes": [],
@@ -13321,7 +13329,7 @@
       "story": "Three generations of Firfields have grown Christmas trees on this hill. Grandpa Firfield played his first round between the rows and decided the farm needed a disc golf course more than it needed a second pumpkin patch.\n\nThe red barn is the pro shop and the scorers' table. The wooden fort on 10 was built for the grandkids, and the basket moved in later. Every December the back nine closes for a few weeks while the trees are cut and loaded, so play it while you can.",
       "playable": true,
       "coming_soon": false,
-      "long_tees_soon": true,
+      "long_tees_soon": false,
       "layouts": [
         {
           "id": "firfield",
@@ -13347,9 +13355,7 @@
             18
           ],
           "par": 60,
-          "rewards": [
-            "Quark"
-          ]
+          "rewards": []
         },
         {
           "id": "firfield:f9",
@@ -13366,9 +13372,7 @@
             9
           ],
           "par": 29,
-          "rewards": [
-            "Gambit"
-          ]
+          "rewards": []
         },
         {
           "id": "firfield:b9",
@@ -13385,9 +13389,7 @@
             18
           ],
           "par": 31,
-          "rewards": [
-            "Parole"
-          ]
+          "rewards": []
         }
       ],
       "holes": [
@@ -13397,10 +13399,11 @@
           "par": 4,
           "len_m": 182.3,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_01.png",
           "par_b": 3,
-          "len_b_m": 114.5
+          "len_b_m": 114.5,
+          "len_long_m": 211.4
         },
         {
           "n": 2,
@@ -13408,10 +13411,11 @@
           "par": 3,
           "len_m": 116.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_02.png",
           "par_b": 3,
-          "len_b_m": 89.4
+          "len_b_m": 89.4,
+          "len_long_m": 140.9
         },
         {
           "n": 3,
@@ -13419,10 +13423,11 @@
           "par": 3,
           "len_m": 118.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_03.png",
           "par_b": 3,
-          "len_b_m": 116.7
+          "len_b_m": 116.7,
+          "len_long_m": 140.4
         },
         {
           "n": 4,
@@ -13430,10 +13435,11 @@
           "par": 3,
           "len_m": 83.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_04.png",
           "par_b": 3,
-          "len_b_m": 86.3
+          "len_b_m": 86.3,
+          "len_long_m": 107.3
         },
         {
           "n": 5,
@@ -13441,10 +13447,11 @@
           "par": 3,
           "len_m": 80.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_05.png",
           "par_b": 3,
-          "len_b_m": 97.3
+          "len_b_m": 97.3,
+          "len_long_m": 106.3
         },
         {
           "n": 6,
@@ -13452,10 +13459,11 @@
           "par": 3,
           "len_m": 119.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_06.png",
           "par_b": 3,
-          "len_b_m": 89.7
+          "len_b_m": 89.7,
+          "len_long_m": 143.3
         },
         {
           "n": 7,
@@ -13463,10 +13471,11 @@
           "par": 3,
           "len_m": 117.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_07.png",
           "par_b": 3,
-          "len_b_m": 115.0
+          "len_b_m": 115.0,
+          "len_long_m": 149.1
         },
         {
           "n": 8,
@@ -13474,8 +13483,9 @@
           "par": 3,
           "len_m": 111.0,
           "has_b": false,
-          "long": false,
-          "img": "img/holes/firfield_08.png"
+          "long": true,
+          "img": "img/holes/firfield_08.png",
+          "len_long_m": 137.7
         },
         {
           "n": 9,
@@ -13483,10 +13493,11 @@
           "par": 4,
           "len_m": 180.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_09.png",
           "par_b": 4,
-          "len_b_m": 151.0
+          "len_b_m": 151.0,
+          "len_long_m": 210.1
         },
         {
           "n": 10,
@@ -13494,10 +13505,11 @@
           "par": 3,
           "len_m": 94.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_10.png",
           "par_b": 3,
-          "len_b_m": 84.1
+          "len_b_m": 84.1,
+          "len_long_m": 121.8
         },
         {
           "n": 11,
@@ -13505,10 +13517,11 @@
           "par": 4,
           "len_m": 190.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_11.png",
           "par_b": 3,
-          "len_b_m": 86.5
+          "len_b_m": 86.5,
+          "len_long_m": 222.9
         },
         {
           "n": 12,
@@ -13516,10 +13529,11 @@
           "par": 4,
           "len_m": 176.4,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_12.png",
           "par_b": 3,
-          "len_b_m": 109.2
+          "len_b_m": 109.2,
+          "len_long_m": 204.0
         },
         {
           "n": 13,
@@ -13527,10 +13541,11 @@
           "par": 3,
           "len_m": 118.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_13.png",
           "par_b": 3,
-          "len_b_m": 112.6
+          "len_b_m": 112.6,
+          "len_long_m": 144.7
         },
         {
           "n": 14,
@@ -13538,10 +13553,11 @@
           "par": 3,
           "len_m": 112.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_14.png",
           "par_b": 3,
-          "len_b_m": 102.8
+          "len_b_m": 102.8,
+          "len_long_m": 136.5
         },
         {
           "n": 15,
@@ -13549,10 +13565,11 @@
           "par": 3,
           "len_m": 98.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_15.png",
           "par_b": 3,
-          "len_b_m": 92.4
+          "len_b_m": 92.4,
+          "len_long_m": 128.1
         },
         {
           "n": 16,
@@ -13560,10 +13577,11 @@
           "par": 3,
           "len_m": 116.0,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_16.png",
           "par_b": 3,
-          "len_b_m": 78.7
+          "len_b_m": 78.7,
+          "len_long_m": 143.4
         },
         {
           "n": 17,
@@ -13571,10 +13589,11 @@
           "par": 4,
           "len_m": 155.1,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_17.png",
           "par_b": 4,
-          "len_b_m": 169.6
+          "len_b_m": 169.6,
+          "len_long_m": 188.2
         },
         {
           "n": 18,
@@ -13582,13 +13601,24 @@
           "par": 4,
           "len_m": 158.1,
           "has_b": true,
-          "long": false,
+          "long": true,
           "img": "img/holes/firfield_18.png",
           "par_b": 3,
-          "len_b_m": 108.3
+          "len_b_m": 108.3,
+          "len_long_m": 184.4
         }
       ],
       "official": [
+        {
+          "name": "Black A",
+          "set": "Full 18",
+          "tee": "long",
+          "basket": "A",
+          "par": 60,
+          "holes": 18,
+          "len_m": 2798.9,
+          "patch": true
+        },
         {
           "name": "Gold A",
           "set": "Full 18",
@@ -13610,7 +13640,17 @@
           "patch": false
         },
         {
-          "name": "Pond Loop A",
+          "name": "Black B",
+          "set": "Full 18",
+          "tee": "long",
+          "basket": "B",
+          "par": 56,
+          "holes": 18,
+          "len_m": 2394.8,
+          "patch": false
+        },
+        {
+          "name": "Pond Loop",
           "set": "Front 9",
           "tee": "short",
           "basket": "A",
@@ -13620,17 +13660,7 @@
           "patch": false
         },
         {
-          "name": "Pond Loop B",
-          "set": "Front 9",
-          "tee": "short",
-          "basket": "B",
-          "par": 28,
-          "holes": 9,
-          "len_m": 960.3,
-          "patch": false
-        },
-        {
-          "name": "The Rows A",
+          "name": "The Rows",
           "set": "Back 9",
           "tee": "short",
           "basket": "A",
@@ -13638,20 +13668,10 @@
           "holes": 9,
           "len_m": 1207.0,
           "patch": false
-        },
-        {
-          "name": "The Rows B",
-          "set": "Back 9",
-          "tee": "short",
-          "basket": "B",
-          "par": 28,
-          "holes": 9,
-          "len_m": 934.0,
-          "patch": false
         }
       ],
       "patch_layout": "Black A",
-      "patch_soon": true
+      "patch_soon": false
     },
     {
       "id": "nordmark",
@@ -13687,9 +13707,7 @@
             18
           ],
           "par": 62,
-          "rewards": [
-            "Poise"
-          ]
+          "rewards": []
         },
         {
           "id": "nordmark:f9",
@@ -13706,9 +13724,7 @@
             9
           ],
           "par": 31,
-          "rewards": [
-            "Koppar"
-          ]
+          "rewards": []
         },
         {
           "id": "nordmark:b9",
@@ -13725,9 +13741,7 @@
             18
           ],
           "par": 31,
-          "rewards": [
-            "Kavat"
-          ]
+          "rewards": []
         }
       ],
       "holes": [],
@@ -13769,9 +13783,7 @@
             18
           ],
           "par": 68,
-          "rewards": [
-            "Pluto"
-          ]
+          "rewards": []
         },
         {
           "id": "ropewalk:f9",
@@ -13788,9 +13800,7 @@
             9
           ],
           "par": 32,
-          "rewards": [
-            "Moonbeam"
-          ]
+          "rewards": []
         },
         {
           "id": "ropewalk:b9",
@@ -13851,9 +13861,7 @@
             18
           ],
           "par": 56,
-          "rewards": [
-            "Newton"
-          ]
+          "rewards": []
         },
         {
           "id": "redwood:f9",
@@ -13964,9 +13972,7 @@
             18
           ],
           "par": 70,
-          "rewards": [
-            "Dreadnought"
-          ]
+          "rewards": []
         },
         {
           "id": "gauntlet:f9",
@@ -14064,59 +14070,35 @@
       "id": "clean_card",
       "name": "Straight A's",
       "how": "A round of 9 or more holes with no bogey",
-      "gives": [
-        "Honor Roll"
-      ],
-      "rewards": [
-        {
-          "kind": "disc",
-          "name": "Honor Roll",
-          "disc": "honor_roll"
-        }
-      ]
+      "gives": [],
+      "rewards": []
     },
     {
       "id": "streak3",
       "name": "Bird Dog",
       "how": "Three birdies in a row in a round",
-      "gives": [
-        "Butcher Bird"
-      ],
-      "rewards": [
-        {
-          "kind": "disc",
-          "name": "Butcher Bird",
-          "disc": "butcher_bird"
-        }
-      ]
+      "gives": [],
+      "rewards": []
     },
     {
       "id": "early_bird",
       "name": "Early Bird",
       "how": "A birdie or better on the first hole of a round",
-      "gives": [
-        "Early Bird"
-      ],
-      "rewards": [
-        {
-          "kind": "disc",
-          "name": "Early Bird",
-          "disc": "early_bird"
-        }
-      ]
+      "gives": [],
+      "rewards": []
     },
     {
       "id": "honor_student",
       "name": "Honor Student",
       "how": "Hole three putts from outside the circle in one round",
       "gives": [
-        "A-Plus"
+        "Abracadabra"
       ],
       "rewards": [
         {
           "kind": "disc",
-          "name": "A-Plus",
-          "disc": "a_plus"
+          "name": "Abracadabra",
+          "disc": "abracadabra"
         }
       ]
     },
@@ -14125,13 +14107,13 @@
       "name": "Moonshot",
       "how": "A throw of 300 ft or more",
       "gives": [
-        "Space Rock"
+        "Zirconia"
       ],
       "rewards": [
         {
           "kind": "disc",
-          "name": "Space Rock",
-          "disc": "space_rock"
+          "name": "Zirconia",
+          "disc": "zirconia"
         }
       ]
     },
@@ -14139,172 +14121,78 @@
       "id": "no_penalty",
       "name": "By the Book",
       "how": "An 18-hole round with no penalty throw",
-      "gives": [
-        "Hall Monitor"
-      ],
-      "rewards": [
-        {
-          "kind": "disc",
-          "name": "Hall Monitor",
-          "disc": "hall_monitor"
-        }
-      ]
+      "gives": [],
+      "rewards": []
     },
     {
       "id": "under_par_18",
       "name": "In the Red",
       "how": "Finish an 18-hole round under par",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Skerry in Clear Red, Gold Foil",
-          "disc": "skerry",
-          "code": "clear.none.red.red.gold.std",
-          "tier": "rare",
-          "img": "img/rewards/feat_under_par_18.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "ace",
       "name": "Chain Reaction",
       "how": "An ace (each mold's first ace gives a gold copy of it)",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "A gold-foil First Run copy of the mold that went in (each mold's first ace)"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "beat_pro",
       "name": "Giant Slayer",
       "how": "Beat a Pro CPU golfer over 18 holes",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Dreadnought in Metal Flake Halo Charcoal / Red, Silver Foil",
-          "disc": "dreadnought",
-          "code": "flake.halo.charcoal.red.silver.std",
-          "tier": "legendary",
-          "img": "img/rewards/feat_beat_pro.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "beat_three",
       "name": "Top of the Card",
       "how": "Beat three CPU golfers in one round of 18",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Sprinter in Metal Flake Purple, Gold Foil",
-          "disc": "sprinter",
-          "code": "flake.none.purple.purple.gold.std",
-          "tier": "rare",
-          "img": "img/rewards/feat_beat_three.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "online_win",
       "name": "Party Winner",
       "how": "Win an online round of 18 holes",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Birdcage in Glow Sky",
-          "disc": "birdcage",
-          "code": "glow.none.sky.sky.auto.std",
-          "tier": "rare",
-          "img": "img/rewards/feat_online_win.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "marathon",
       "name": "The Long Way",
       "how": "Finish an Extended layout",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Early Bird in Clear Burst Orange / Yellow, Gold Foil",
-          "disc": "early_bird",
-          "code": "clear.burst.orange.yellow.gold.std",
-          "tier": "legendary",
-          "img": "img/rewards/feat_marathon.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "halves",
       "name": "Both Ways",
       "how": "Finish the Front 9 and the Back 9 of one course",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Alibi in Metal Flake Teal, Silver Foil",
-          "disc": "alibi",
-          "code": "flake.none.teal.teal.silver.std",
-          "tier": "rare",
-          "img": "img/rewards/feat_halves.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "nines",
       "name": "Short Game",
       "how": "Finish all three 9-hole courses",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "A-Plus in Glow Lime",
-          "disc": "a_plus",
-          "code": "glow.none.lime.lime.auto.std",
-          "tier": "rare",
-          "img": "img/rewards/feat_nines.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "road_trip",
       "name": "Road Trip",
       "how": "Finish the full layout of every course",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Dorsal in Navy, Holo Foil",
-          "disc": "dorsal",
-          "code": "solid.none.navy.navy.holo.std",
-          "tier": "legendary",
-          "img": "img/rewards/feat_road_trip.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "collector",
       "name": "Shelf Stocker",
       "how": "Own 24 molds",
       "gives": [],
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Hocus in Metal Flake Tie-Dye Magenta / Sky, Holo Foil",
-          "disc": "hocus",
-          "code": "flake.tiedye.magenta.sky.holo.std",
-          "tier": "legendary",
-          "img": "img/rewards/feat_collector.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "midlife",
@@ -14325,16 +14213,8 @@
       "id": "comeback",
       "name": "Back From the Dead",
       "how": "Par or better on a hole where you took a penalty throw",
-      "gives": [
-        "Poltergeist"
-      ],
-      "rewards": [
-        {
-          "kind": "disc",
-          "name": "Poltergeist",
-          "disc": "poltergeist"
-        }
-      ]
+      "gives": [],
+      "rewards": []
     },
     {
       "id": "deans_list",
@@ -14371,6 +14251,33 @@
           "name": "Lucky charm"
         }
       ]
+    },
+    {
+      "id": "far_400",
+      "name": "Into Orbit",
+      "how": "A throw of 400 ft or more",
+      "gives": [
+        "Butcher Bird"
+      ],
+      "rewards": [
+        {
+          "kind": "disc",
+          "name": "Butcher Bird",
+          "disc": "butcher_bird"
+        }
+      ]
+    },
+    {
+      "id": "wet_par",
+      "name": "Dried Off",
+      "how": "Par or better on a hole where your disc went in the water",
+      "gives": [],
+      "rewards": [
+        {
+          "kind": "accessory",
+          "name": "Disc retriever"
+        }
+      ]
     }
   ],
   "goals": [
@@ -14380,16 +14287,7 @@
       "how": "Play 1,000 holes",
       "tier": "Regular",
       "tier_color": "#73ccf2",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Bedrock in Metal Flake Swirl Navy / Sky, Silver Foil",
-          "disc": "bedrock",
-          "code": "flake.swirl.navy.sky.silver.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_holes1000.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "birdies500",
@@ -14397,16 +14295,7 @@
       "how": "Make 500 birdies",
       "tier": "Regular",
       "tier_color": "#73ccf2",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Butcher Bird in Clear Swirl Sky / White, Gold Foil",
-          "disc": "butcher_bird",
-          "code": "clear.swirl.sky.white.gold.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_birdies500.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "c2_putts250",
@@ -14414,16 +14303,7 @@
       "how": "Hole 250 putts from outside the circle (33 ft or more)",
       "tier": "Regular",
       "tier_color": "#73ccf2",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Lag Spike in Clear Burst Purple / Magenta, Silver Foil",
-          "disc": "lag_spike",
-          "code": "clear.burst.purple.magenta.silver.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_c2_putts250.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "golfers10",
@@ -14444,16 +14324,7 @@
       "how": "Play 2,500 holes",
       "tier": "Veteran",
       "tier_color": "#bf8cff",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Koppar in Clear Halo Orange / Coral, Gold Foil",
-          "disc": "koppar",
-          "code": "clear.halo.orange.coral.gold.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_holes2500.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "birdies1500",
@@ -14461,16 +14332,7 @@
       "how": "Make 1,500 birdies",
       "tier": "Veteran",
       "tier_color": "#bf8cff",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Two Under in Metal Flake Tie-Dye Lime / Sky, Holo Foil",
-          "disc": "two_under",
-          "code": "flake.tiedye.lime.sky.holo.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_birdies1500.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "aces25",
@@ -14504,16 +14366,7 @@
       "how": "Throw 500,000 ft in all",
       "tier": "Veteran",
       "tier_color": "#bf8cff",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Power Trip in Glow Halo Yellow / Orange, Gold Foil",
-          "disc": "power_trip",
-          "code": "glow.halo.yellow.orange.gold.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_throw500k.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "silver_all",
@@ -14534,16 +14387,7 @@
       "how": "Own 55 molds",
       "tier": "Veteran",
       "tier_color": "#bf8cff",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Truffle Hog in Glow Tie-Dye Magenta / Yellow, Gold Foil",
-          "disc": "truffle_hog",
-          "code": "glow.tiedye.magenta.yellow.gold.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_molds55.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "online100",
@@ -14564,16 +14408,7 @@
       "how": "Play 5,000 holes",
       "tier": "Master",
       "tier_color": "#ffb840",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Newton in Glow Burst Mint / White, Holo Foil",
-          "disc": "newton",
-          "code": "glow.burst.mint.white.holo.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_holes5000.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "albatross",
@@ -14594,16 +14429,7 @@
       "how": "Throw 1,000,000 ft in all",
       "tier": "Master",
       "tier_color": "#ffb840",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Coyote Bait in Charcoal, Holo Foil",
-          "disc": "coyote_bait",
-          "code": "solid.none.charcoal.charcoal.holo.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_throw1m.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "gold_all",
@@ -14611,16 +14437,7 @@
       "how": "Every course's patch gold",
       "tier": "Master",
       "tier_color": "#ffb840",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Quark in Metal Flake Halo Yellow / Cream, Gold Foil",
-          "disc": "quark",
-          "code": "flake.halo.yellow.cream.gold.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_gold_all.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "stars5",
@@ -14641,16 +14458,7 @@
       "how": "Play every official layout of every course",
       "tier": "Master",
       "tier_color": "#ffb840",
-      "rewards": [
-        {
-          "kind": "look",
-          "name": "Dorsal in Glow Swirl Teal / Lime, Blue Foil",
-          "disc": "dorsal",
-          "code": "glow.swirl.teal.lime.blue.std",
-          "tier": "legendary",
-          "img": "img/rewards/goal_official_all.png"
-        }
-      ]
+      "rewards": []
     },
     {
       "id": "online_wins25",
@@ -14677,7 +14485,7 @@
       },
       {
         "id": "orbit",
-        "name": "Look around (hold)",
+        "name": "Look around (hold; free view before you throw)",
         "keys": [
           "Right mouse"
         ]
@@ -14937,6 +14745,13 @@
         ]
       },
       {
+        "id": "first_person",
+        "name": "First person (on / off)",
+        "keys": [
+          "B"
+        ]
+      },
+      {
         "id": "camera",
         "name": "Camera behind the golfer",
         "keys": [
@@ -15101,6 +14916,115 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.010.000",
+      "date": "2026-12-10",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Dye studio: dye blank discs with patterns and colors in 4 mini-games (Spin, Fold, Stencil, Shaving cream); 15 dye levels.",
+              "request": true
+            },
+            {
+              "text": "Stamp editions: new MK2 and LE1 stamps.",
+              "request": false
+            },
+            {
+              "text": "Rewards inbox: open codes and gifts in Locker > Account.",
+              "request": false
+            },
+            {
+              "text": "First person: B switches any throw to first person; putts always are.",
+              "request": false
+            },
+            {
+              "text": "Right-click camera: hold to look around before a throw, orbit after.",
+              "request": false
+            },
+            {
+              "text": "Firfield: 6 layouts, and new long tees on Black A.",
+              "request": false
+            },
+            {
+              "text": "Hazel Hollow: a long tee on every hole.",
+              "request": false
+            },
+            {
+              "text": "Unlocks: discs, bags and accessories open from layouts and goals.",
+              "request": false
+            },
+            {
+              "text": "Course patches show each course's target against par.",
+              "request": false
+            },
+            {
+              "text": "Steam: sign in with Steam; one save per Steam account.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Hazel Hollow and Vixen Valley: fuller scenery out of play.",
+              "request": false
+            },
+            {
+              "text": "New look for every menu and the in-round HUD.",
+              "request": false
+            },
+            {
+              "text": "Shop misprints stay hidden until bought.",
+              "request": false
+            },
+            {
+              "text": "Throw meter and putt hint lines removed.",
+              "request": false
+            },
+            {
+              "text": "The golfer's screen is the Locker everywhere.",
+              "request": false
+            },
+            {
+              "text": "Menus shrink to fit a resized window.",
+              "request": false
+            },
+            {
+              "text": "The flag picker is a drop-down.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Online: a guest's out-of-bounds or water throw is played from where it went out, not the tee.",
+              "request": true
+            },
+            {
+              "text": "Online: everyone goes back to the lobby after a round.",
+              "request": true
+            },
+            {
+              "text": "Discs hit trees, stumps and structures as drawn.",
+              "request": true
+            },
+            {
+              "text": "Animated card poses play when you open a pack.",
+              "request": true
+            },
+            {
+              "text": "Clouds fade see-through when the camera is in them.",
+              "request": true
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.009.004",
       "date": "2026-12-08",
@@ -15995,14 +15919,14 @@
         "discs": 12,
         "pockets": 2,
         "price": 3000,
-        "unlock": "Earn 6 silver or better course patches to unlock"
+        "unlock": "Earn 5 silver or better course patches to unlock"
       },
       {
         "name": "Pro Bag",
         "discs": 15,
         "pockets": 3,
         "price": 6000,
-        "unlock": "Earn 10 gold course patches to unlock"
+        "unlock": "Earn 7 gold course patches to unlock"
       }
     ],
     "accessories": [
@@ -16025,7 +15949,7 @@
         "about": "+1 Power, up to +3 as it levels up with use",
         "price": 1500,
         "levels": true,
-        "unlock": "Throw 25,000 ft in all to unlock"
+        "unlock": "Coming with Nordmark Links"
       },
       {
         "name": "Sun visor",
@@ -16039,14 +15963,14 @@
         "about": "+1 Line Reading, up to +3 as it levels up with use",
         "price": 1500,
         "levels": true,
-        "unlock": "Play 54 holes to unlock"
+        "unlock": "Finish Firfield Farm Black A or Black B under par to unlock"
       },
       {
         "name": "Disc retriever",
         "about": "Fish one disc a round back out of the water",
         "price": 500,
         "levels": false,
-        "unlock": "Play 36 holes to unlock"
+        "unlock": "Par or better on a hole where your disc went in the water to unlock"
       },
       {
         "name": "Lucky charm",
@@ -16060,7 +15984,7 @@
         "about": "A mistimed throw goes only half as far wrong",
         "price": 1800,
         "levels": false,
-        "unlock": "Land 10 throws from 100 ft or more within 10 ft of the basket to unlock"
+        "unlock": "Coming with Ropewalk Green"
       }
     ],
     "gear_levels": [
@@ -16068,5 +15992,747 @@
       5000,
       20000
     ]
+  },
+  "dye": {
+    "supplies_per_color": 30,
+    "blanks": [
+      {
+        "id": "white",
+        "name": "White",
+        "level": 1,
+        "premium": 1000
+      },
+      {
+        "id": "cream",
+        "name": "Cream",
+        "level": 8,
+        "premium": 1300
+      },
+      {
+        "id": "blush",
+        "name": "Blush",
+        "level": 13,
+        "premium": 1700
+      },
+      {
+        "id": "seafoam",
+        "name": "Seafoam",
+        "level": 13,
+        "premium": 1700
+      },
+      {
+        "id": "lilac",
+        "name": "Lilac",
+        "level": 13,
+        "premium": 1700
+      }
+    ],
+    "blank_molds": [
+      {
+        "id": "birdcage",
+        "name": "Birdcage",
+        "type": "Putter",
+        "white": 1100,
+        "cream": 1400,
+        "pastel": 1800
+      },
+      {
+        "id": "moonbeam",
+        "name": "Moonbeam",
+        "type": "Putter",
+        "white": 1160,
+        "cream": 1460,
+        "pastel": 1860
+      },
+      {
+        "id": "lag_spike",
+        "name": "Lag Spike",
+        "type": "Putter",
+        "white": 1200,
+        "cream": 1500,
+        "pastel": 1900
+      },
+      {
+        "id": "gambit",
+        "name": "Gambit",
+        "type": "Approach",
+        "white": 1160,
+        "cream": 1460,
+        "pastel": 1860
+      },
+      {
+        "id": "alibi",
+        "name": "Alibi",
+        "type": "Midrange",
+        "white": 1180,
+        "cream": 1480,
+        "pastel": 1880
+      },
+      {
+        "id": "hummm",
+        "name": "Hummm",
+        "type": "Midrange",
+        "white": 1180,
+        "cream": 1480,
+        "pastel": 1880
+      },
+      {
+        "id": "skerry",
+        "name": "Skerry",
+        "type": "Fairway",
+        "white": 1280,
+        "cream": 1580,
+        "pastel": 1980
+      },
+      {
+        "id": "spicy_wing",
+        "name": "Spicy Wing",
+        "type": "Fairway",
+        "white": 1300,
+        "cream": 1600,
+        "pastel": 2000
+      },
+      {
+        "id": "party_animal",
+        "name": "Party Animal",
+        "type": "Distance",
+        "white": 1350,
+        "cream": 1650,
+        "pastel": 2050
+      }
+    ],
+    "colors": [
+      {
+        "id": "red",
+        "name": "Red",
+        "hex": "#e02929",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": true
+      },
+      {
+        "id": "orange",
+        "name": "Orange",
+        "hex": "#fa851f",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": false
+      },
+      {
+        "id": "yellow",
+        "name": "Yellow",
+        "hex": "#fadb33",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": false
+      },
+      {
+        "id": "lime",
+        "name": "Lime",
+        "hex": "#9ee633",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": false
+      },
+      {
+        "id": "teal",
+        "name": "Teal",
+        "hex": "#1a9e9e",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": false
+      },
+      {
+        "id": "sky",
+        "name": "Sky",
+        "hex": "#73bffa",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": true
+      },
+      {
+        "id": "navy",
+        "name": "Navy",
+        "hex": "#1f2e7a",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": false
+      },
+      {
+        "id": "purple",
+        "name": "Purple",
+        "hex": "#8547d1",
+        "group": "Basic",
+        "level": 1,
+        "price": 250,
+        "starter": false
+      },
+      {
+        "id": "mint",
+        "name": "Mint",
+        "hex": "#8cf2b8",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "magenta",
+        "name": "Magenta",
+        "hex": "#e033ad",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "bubblegum",
+        "name": "Bubblegum",
+        "hex": "#fa94cc",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "coral",
+        "name": "Coral",
+        "hex": "#fa806b",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "smoke",
+        "name": "Smoke",
+        "hex": "#80858c",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "charcoal",
+        "name": "Charcoal",
+        "hex": "#29292e",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "forest",
+        "name": "Forest",
+        "hex": "#1f6633",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "maroon",
+        "name": "Maroon",
+        "hex": "#751424",
+        "group": "Mid",
+        "level": 5,
+        "price": 450,
+        "starter": false
+      },
+      {
+        "id": "lavender",
+        "name": "Lavender",
+        "hex": "#b89ef2",
+        "group": "Rare",
+        "level": 10,
+        "price": 800,
+        "starter": false
+      },
+      {
+        "id": "ice",
+        "name": "Ice",
+        "hex": "#99d6fa",
+        "group": "Rare",
+        "level": 10,
+        "price": 800,
+        "starter": false
+      },
+      {
+        "id": "sunflower",
+        "name": "Sunflower",
+        "hex": "#ffbd0a",
+        "group": "Rare",
+        "level": 10,
+        "price": 800,
+        "starter": false
+      },
+      {
+        "id": "peach",
+        "name": "Peach",
+        "hex": "#ffb88f",
+        "group": "Rare",
+        "level": 10,
+        "price": 800,
+        "starter": false
+      },
+      {
+        "id": "neon_pink",
+        "name": "Neon Pink",
+        "hex": "#ff2999",
+        "group": "Rare",
+        "level": 10,
+        "price": 800,
+        "starter": false
+      },
+      {
+        "id": "neon_green",
+        "name": "Neon Green",
+        "hex": "#5cff29",
+        "group": "Rare",
+        "level": 10,
+        "price": 800,
+        "starter": false
+      },
+      {
+        "id": "gold_shimmer",
+        "name": "Gold Shimmer",
+        "hex": "#dba838",
+        "group": "Shimmer",
+        "level": 14,
+        "price": 1200,
+        "starter": false
+      },
+      {
+        "id": "pearl",
+        "name": "Pearl",
+        "hex": "#d9d1c7",
+        "group": "Shimmer",
+        "level": 14,
+        "price": 1200,
+        "starter": false
+      }
+    ],
+    "patterns": [
+      {
+        "id": "spin_rings",
+        "name": "Spin Rings",
+        "tech": "Spin dye",
+        "colors": [
+          2,
+          2
+        ],
+        "level": 1
+      },
+      {
+        "id": "spiral",
+        "name": "Spiral",
+        "tech": "Spin dye",
+        "colors": [
+          2,
+          2
+        ],
+        "level": 3
+      },
+      {
+        "id": "bullseye",
+        "name": "Bullseye",
+        "tech": "Spin dye",
+        "colors": [
+          3,
+          3
+        ],
+        "level": 6
+      },
+      {
+        "id": "vortex",
+        "name": "Vortex",
+        "tech": "Spin dye",
+        "colors": [
+          3,
+          3
+        ],
+        "level": 10
+      },
+      {
+        "id": "fold_stripes",
+        "name": "Fold Stripes",
+        "tech": "Fold dye",
+        "colors": [
+          2,
+          2
+        ],
+        "level": 1
+      },
+      {
+        "id": "crumple",
+        "name": "Crumple",
+        "tech": "Fold dye",
+        "colors": [
+          2,
+          2
+        ],
+        "level": 4
+      },
+      {
+        "id": "sunburst_fold",
+        "name": "Sunburst Fold",
+        "tech": "Fold dye",
+        "colors": [
+          3,
+          3
+        ],
+        "level": 7
+      },
+      {
+        "id": "crackle",
+        "name": "Crackle",
+        "tech": "Fold dye",
+        "colors": [
+          2,
+          2
+        ],
+        "level": 12
+      },
+      {
+        "id": "star",
+        "name": "Star",
+        "tech": "Stencil",
+        "colors": [
+          1,
+          2
+        ],
+        "level": 1
+      },
+      {
+        "id": "lightning_bolt",
+        "name": "Lightning Bolt",
+        "tech": "Stencil",
+        "colors": [
+          1,
+          2
+        ],
+        "level": 5
+      },
+      {
+        "id": "crescent_moon",
+        "name": "Crescent Moon",
+        "tech": "Stencil",
+        "colors": [
+          1,
+          2
+        ],
+        "level": 9
+      },
+      {
+        "id": "maple_leaf",
+        "name": "Maple Leaf",
+        "tech": "Stencil",
+        "colors": [
+          1,
+          2
+        ],
+        "level": 14
+      },
+      {
+        "id": "marble",
+        "name": "Marble",
+        "tech": "Shaving cream",
+        "colors": [
+          2,
+          2
+        ],
+        "level": 2
+      },
+      {
+        "id": "ripple",
+        "name": "Ripple",
+        "tech": "Shaving cream",
+        "colors": [
+          2,
+          2
+        ],
+        "level": 8
+      },
+      {
+        "id": "galaxy",
+        "name": "Galaxy",
+        "tech": "Shaving cream",
+        "colors": [
+          3,
+          3
+        ],
+        "level": 11
+      },
+      {
+        "id": "nebula",
+        "name": "Nebula",
+        "tech": "Shaving cream",
+        "colors": [
+          3,
+          3
+        ],
+        "level": 15
+      },
+      {
+        "id": "chains",
+        "name": "Chains",
+        "tech": "Stencil",
+        "colors": [
+          1,
+          2
+        ],
+        "goal": "Get an ace with a disc you dyed"
+      },
+      {
+        "id": "aurora",
+        "name": "Aurora",
+        "tech": "Shaving cream",
+        "colors": [
+          3,
+          3
+        ],
+        "goal": "Dye 10 Masterpieces"
+      },
+      {
+        "id": "prism_spin",
+        "name": "Prism Spin",
+        "tech": "Spin dye",
+        "colors": [
+          3,
+          3
+        ],
+        "goal": "Get 5 stars on a pattern of every technique"
+      },
+      {
+        "id": "homemade",
+        "name": "Homemade",
+        "tech": "Fold dye",
+        "colors": [
+          3,
+          3
+        ],
+        "goal": "Finish 18 holes with only your dyed discs in the bag (6 or more)"
+      }
+    ],
+    "styles": [
+      {
+        "id": "plain",
+        "name": "Plain",
+        "about": "Just the shape",
+        "level": 1
+      },
+      {
+        "id": "outline",
+        "name": "Outline",
+        "about": "A thin line around the shape in Color 3",
+        "level": 3
+      },
+      {
+        "id": "second",
+        "name": "Second shape",
+        "about": "A smaller shape beside it",
+        "level": 6
+      },
+      {
+        "id": "rays",
+        "name": "Rays",
+        "about": "Rays out from behind the shape",
+        "level": 9
+      }
+    ],
+    "tiers": [
+      {
+        "id": "smudged",
+        "name": "Smudged",
+        "xp": 50,
+        "from": 0
+      },
+      {
+        "id": "clean",
+        "name": "Clean",
+        "xp": 80,
+        "from": 45
+      },
+      {
+        "id": "crisp",
+        "name": "Crisp",
+        "xp": 110,
+        "from": 75
+      },
+      {
+        "id": "masterpiece",
+        "name": "Masterpiece",
+        "xp": 150,
+        "from": 95
+      }
+    ],
+    "first_pattern_xp": 25,
+    "levels": [
+      {
+        "level": 1,
+        "need": 0,
+        "total": 0,
+        "opens": [
+          "Spin Rings pattern",
+          "Fold Stripes pattern",
+          "Star pattern",
+          "White blanks",
+          "Basic colors in the Pro Shop"
+        ]
+      },
+      {
+        "level": 2,
+        "need": 150,
+        "total": 150,
+        "opens": [
+          "Marble pattern"
+        ]
+      },
+      {
+        "level": 3,
+        "need": 210,
+        "total": 360,
+        "opens": [
+          "Spiral pattern",
+          "Outline style for stencils"
+        ]
+      },
+      {
+        "level": 4,
+        "need": 270,
+        "total": 630,
+        "opens": [
+          "Crumple pattern"
+        ]
+      },
+      {
+        "level": 5,
+        "need": 330,
+        "total": 960,
+        "opens": [
+          "Lightning Bolt pattern",
+          "Mid colors in the Pro Shop"
+        ]
+      },
+      {
+        "level": 6,
+        "need": 390,
+        "total": 1350,
+        "opens": [
+          "Bullseye pattern",
+          "Second shape style for stencils"
+        ]
+      },
+      {
+        "level": 7,
+        "need": 450,
+        "total": 1800,
+        "opens": [
+          "Sunburst Fold pattern"
+        ]
+      },
+      {
+        "level": 8,
+        "need": 510,
+        "total": 2310,
+        "opens": [
+          "Ripple pattern",
+          "Cream blanks"
+        ]
+      },
+      {
+        "level": 9,
+        "need": 570,
+        "total": 2880,
+        "opens": [
+          "Crescent Moon pattern",
+          "Rays style for stencils"
+        ]
+      },
+      {
+        "level": 10,
+        "need": 630,
+        "total": 3510,
+        "opens": [
+          "Vortex pattern",
+          "Rare colors in the Pro Shop"
+        ]
+      },
+      {
+        "level": 11,
+        "need": 690,
+        "total": 4200,
+        "opens": [
+          "Galaxy pattern"
+        ]
+      },
+      {
+        "level": 12,
+        "need": 750,
+        "total": 4950,
+        "opens": [
+          "Crackle pattern"
+        ]
+      },
+      {
+        "level": 13,
+        "need": 810,
+        "total": 5760,
+        "opens": [
+          "Blush, Seafoam and Lilac blanks"
+        ]
+      },
+      {
+        "level": 14,
+        "need": 870,
+        "total": 6630,
+        "opens": [
+          "Maple Leaf pattern",
+          "Shimmer colors in the Pro Shop"
+        ]
+      },
+      {
+        "level": 15,
+        "need": 930,
+        "total": 7560,
+        "opens": [
+          "Nebula pattern",
+          "the Dye Master title"
+        ]
+      }
+    ],
+    "level_bonus": 0.5,
+    "star_bonus": 1.5,
+    "luck": 8.0,
+    "stars": [
+      {
+        "dyes": 2,
+        "best": ""
+      },
+      {
+        "dyes": 5,
+        "best": ""
+      },
+      {
+        "dyes": 10,
+        "best": ""
+      },
+      {
+        "dyes": 16,
+        "best": "Crisp"
+      },
+      {
+        "dyes": 25,
+        "best": "Masterpiece"
+      }
+    ],
+    "master_title": "Dye Master"
   }
 }

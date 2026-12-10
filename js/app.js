@@ -1508,20 +1508,12 @@
       return h("li", { class: "reward" }, h("span", { class: "reward-kind", text: "Disc" }),
         d ? h("a", { href: "#/discs/" + encodeURIComponent(d.id), text: name }) : name);
     }
-    if (kind === "look") {
-      var src = safeImg(r.img);
-      var md = discById(r.disc);
-      return h("li", { class: "reward reward-look" },
-        src ? h("img", { src: src, alt: name, width: 520, height: 312, loading: "lazy", decoding: "async" }) : null,
-        h("span", { class: "reward-kind", text: "Exclusive look" }),
-        md ? h("a", { href: "#/discs/" + encodeURIComponent(md.id), text: name }) : name,
-        r.tier ? [" ", tierBadge(r.tier)] : null);
-    }
+    if (kind === "look") return null;   // reward looks are secret: never on the site
     return h("li", { class: "reward" }, h("span", { class: "reward-kind", text: kind ? kind.charAt(0).toUpperCase() + kind.slice(1) : "Reward" }), name);
   }
 
   function rewardList(a) {
-    var rs = Array.isArray(a.rewards) ? a.rewards : null;
+    var rs = Array.isArray(a.rewards) ? a.rewards.filter(function (r) { return !r || r.kind !== "look"; }) : null;
     if (!rs) {   // older data: disc names only
       return h("p", { class: "gives" }, h("strong", { text: "Gives: " }),
         a.gives && a.gives.length ? rewardNodes(a.gives) : h("span", { class: "muted", text: "nothing" }));
@@ -1533,7 +1525,7 @@
   function renderAchievements() {
     var goals = DATA.goals;
     var out = [
-      pageHead("Achievements", "What to do to earn each achievement and long-term goal, and everything it gives: discs, exclusive looks, accessories and card decorations."),
+      pageHead("Achievements", "What to do to earn each achievement and long-term goal, and everything it gives: discs, accessories and card decorations."),
       h("ul", { class: "ach-list" }, DATA.achievements.map(function (a) {
         return h("li", { class: "panel ach" },
           h("h3", { text: a.name }),
