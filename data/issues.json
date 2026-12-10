@@ -5,36 +5,36 @@
    "ref": "R43",
    "area": "Online",
    "title": "A round that ends when the host leaves pays nothing",
-   "about": "If the host quits or drops out partway through an online round, the round ends for everyone and nobody gets the Birdie Bucks or XP for the holes already played.",
-   "workaround": "Rounds against CPU golfers and offline rounds aren't affected."
+   "about": "If the host leaves mid-round, the round ends and nobody is paid for the holes played.",
+   "workaround": "Offline and CPU rounds aren't affected."
   },
   {
    "ref": "R49",
    "area": "Trees",
    "title": "A disc can clip leaves it doesn't seem to touch",
-   "about": "A disc passing just outside a tree's leaves, or through a see-through gap at the edge of the leaves, can count as hitting them.",
-   "workaround": "Give trees a little extra room on your line for now."
+   "about": "A disc passing just outside a tree's leaves can count as a hit.",
+   "workaround": "Give trees a little extra room."
   },
   {
    "ref": "R52",
    "area": "Online",
    "title": "Out of bounds can send a guest back to the tee",
-   "about": "In an online round, when a player who isn't the host lands out of bounds or in water where the disc comes to rest, the game can make them throw again from the tee instead of from where they went out. Holes with a drop zone work correctly.",
-   "workaround": "The host isn't affected. Offline rounds aren't affected."
+   "about": "Online, a guest who goes out of bounds or into water can be sent back to the tee. Drop zones work.",
+   "workaround": "The host and offline rounds aren't affected."
   },
   {
    "ref": "R54",
    "area": "Online",
    "title": "Players other than the host get stuck at the end of a round",
-   "about": "When an online round ends, everyone but the host waits on the final scores until the host goes back to the lobby. A player who leaves instead lands in a lobby they aren't really part of.",
-   "workaround": "Wait for the host to press Space to go back to the lobby, or rejoin the host's game."
+   "about": "Online, everyone but the host waits on the final scores until the host goes back to the lobby.",
+   "workaround": "Wait for the host to press Space, or rejoin the host's game."
   },
   {
    "ref": "R59",
    "area": "Cards",
    "title": "Animated card poses don't play when you open a pack",
-   "about": "A card with an animated pose shows only its still picture in the pack opening.",
-   "workaround": "Open the card in the Cards tab to see its pose move."
+   "about": "Animated poses show as a still picture when you open a pack.",
+   "workaround": "Open the card in the Cards tab to see it move."
   }
  ]
 }

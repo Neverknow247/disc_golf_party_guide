@@ -15109,47 +15109,51 @@
           "title": "New",
           "items": [
             {
-              "text": "Advanced wind: every course has its own wind, some with a main direction, and each hole is more or less sheltered by how it faces and what's around it.",
+              "text": "Advanced wind: every course has its own wind, and each hole its own shelter.",
               "request": true
             },
             {
-              "text": "Advanced skips: discs skip on snow, skip and plane off water, and slide on ice; firm ground is a little livelier.",
+              "text": "Advanced skips: discs skip on snow, plane off water and slide on ice; firm ground is livelier.",
               "request": true
             },
             {
-              "text": "Mini disc markers: your marker lies on the ground at your lie, and you stand behind it. Pick one under Bag > Marker; more are sold in the Pro Shop's Accessories tab under Markers, and a few are earned.",
+              "text": "Mini disc markers: pick one in Bag > Marker; more in the Pro Shop (Accessories > Markers), a few earned.",
               "request": true
             },
             {
-              "text": "Records on your golfer card, and each disc's longest throw.",
+              "text": "Golfer card shows your records, plus each disc's longest throw.",
               "request": true
             },
             {
-              "text": "Off-hand throws: once a hole you can throw with your other hand (less power, a smaller sweet spot). Your back foot now plants behind your lie for every stance.",
+              "text": "Off-hand throws: you can now use your other hand (less power, a smaller sweet spot)",
               "request": true
             },
             {
-              "text": "Practice: a wind you set by hand stays from hole to hole (N rolls a new one), and a Perfect throw toggle in the wind panel.",
+              "text": "Practice: a wind you set stays hole to hole (N for a new one); new Perfect throw toggle.",
               "request": true
             },
             {
-              "text": "Photos also go into Steam's screenshot library, with a flash when you take one; Settings opens your photos folder. You can set one of your photos as a course's picture in Profile > Stats.",
+              "text": "Photos also save to Steam's screenshot library, with a camera flash.",
               "request": true
             },
             {
-              "text": "A free My flag sticker for your golfer card, once you've picked a flag.",
+              "text": "Set one of your photos as a course's picture (Profile > Stats).",
               "request": true
             },
             {
-              "text": "Jolt: a new exclusive fairway driver (8 / 5 / 0 / 2), given only by a code, with the Clubhouse limited-edition stamp.",
+              "text": "Free My flag sticker for your golfer card (needs a flag).",
+              "request": true
+            },
+            {
+              "text": "Jolt: new code-only exclusive fairway driver (8 / 5 / 0 / 2) with the Clubhouse stamp.",
               "request": false
             },
             {
-              "text": "Hole editor: drag the tee sign's backhand and forehand lines by hand.",
+              "text": "Hole editor: drag the tee sign's backhand and forehand lines.",
               "request": true
             },
             {
-              "text": "Firfield: a barn behind 18 with a pro shop yard, a farm set at every tee (sign, bench and bin), planted tree fields on the back nine, walks between holes, a fort on 10, a stone wall on 2, and small touches round the farm.",
+              "text": "Firfield: barn and pro shop yard on 18, farm sets at every tee, tree fields on the back nine, walks between holes, a fort on 10, a stone wall on 2.",
               "request": false
             }
           ]
@@ -15158,43 +15162,47 @@
           "title": "Changed",
           "items": [
             {
-              "text": "Playoffs: only a tie for first plays off. The round's pay waits until it's decided, then everyone is paid by the final order. Disc wear counts in playoff holes.",
+              "text": "Playoffs: only a tie for first plays off; pay waits for the result; discs wear in playoff holes.",
               "request": true
             },
             {
-              "text": "CPU golfers try other launch angles to get past up and down mandos; weaker ones sometimes miss one.",
+              "text": "CPU golfers try other launch angles past up and down mandos; weaker CPUs sometimes miss one.",
               "request": true
             },
             {
-              "text": "Q always tilts the disc's left side down and E its right, for every throw and either hand.",
+              "text": "Q tilts the disc's left side down, E the right, for every throw and hand.",
               "request": false
             },
             {
-              "text": "Worn flight numbers show in orange in the Pro Shop's used bin and on the Tab line.",
+              "text": "Worn flight numbers show in orange in the used bin and on the Tab line.",
               "request": true
             },
             {
-              "text": "Golfer editor: colors are labeled, only the main ones show (a + button shows the rest), eye liner is on the Face page, and the mouth is always black. The Cheeky expression is gone (its 400 BB were paid back).",
+              "text": "Golfer editor: labeled colors, main colors first (+ for the rest), eye liner on the Face page, mouth always black.",
               "request": true
             },
             {
-              "text": "Names are up to 16 letters, and the Locker header always fits yours.",
+              "text": "Cheeky expression removed (400 BB refunded).",
               "request": true
             },
             {
-              "text": "On the tee you can step anywhere on the tee box (the step buttons and the outline are gone).",
+              "text": "Names: up to 16 letters.",
               "request": true
             },
             {
-              "text": "The flags are sharper, and the US flag has all 50 stars.",
+              "text": "Tee: step anywhere on the tee box; step buttons and outline removed.",
+              "request": true
+            },
+            {
+              "text": "Flags are sharper; the US flag has all 50 stars.",
               "request": false
             },
             {
-              "text": "The throwing arm no longer twists at the end of a throw.",
+              "text": "Throwing arm no longer twists at the end of a throw.",
               "request": true
             },
             {
-              "text": "A putting stance you pick by hand on a green carries onto the next tee again, while that fix is reworked.",
+              "text": "A hand-picked putting stance carries onto the next tee again (fix being reworked).",
               "request": true
             }
           ]
@@ -15209,23 +15217,23 @@
           "title": "New",
           "items": [
             {
-              "text": "Quick chat online: press Y to send one of 12 friendly lines, like \"Nice throw!\" or \"Tree magnet!\". It shows over your golfer and in a short log. You can mute a player, or turn quick chat off in Settings.",
+              "text": "Quick chat online: press Y for 12 preset lines; mute players or turn it off in Settings.",
               "request": true
             },
             {
-              "text": "Photo mode: press K on a hole to hide the HUD, fly the camera and zoom, and click to save a picture. Settings has a button that opens your photos folder.",
+              "text": "Photo mode: press K to hide the HUD, fly the camera and save a picture; Settings opens the photos folder.",
               "request": true
             },
             {
-              "text": "Country flags: pick a flag for your golfer in Locker > Account. It shows on your name tag, the scorecard, your golfer card and in online lobbies. It's optional and off by default.",
+              "text": "Country flags: optional flag in Locker > Account, shown on your name tag, scorecards, card and online.",
               "request": true
             },
             {
-              "text": "Playoffs for ties: choose a tie-break when you set up a round (none, sudden death, or closest to the pin). Online the host picks. Records, XP and Birdie Bucks count the round only; an online playoff winner also gets the online win pay.",
+              "text": "Playoffs: pick a tie-break when setting up a round (none, sudden death or closest to the pin); online the host picks.",
               "request": true
             },
             {
-              "text": "Skip aces and holes made after a skip are counted on your Stats page.",
+              "text": "Stats count skip aces and holes made after a skip.",
               "request": true
             }
           ]
@@ -15234,15 +15242,15 @@
           "title": "Changed",
           "items": [
             {
-              "text": "Ground skips: fast discs landing low and flat now skip much further, overstable discs kick toward their fade, and the ground matters (fairway and rock skip, rough barely does, sand and mud don't).",
+              "text": "Ground skips: fast, low, flat discs skip further; overstable discs kick toward their fade; fairway and rock skip, rough barely, sand and mud don't.",
               "request": true
             },
             {
-              "text": "Long putts are harder: a clean release now has a little spread that grows with distance and wind, and the green on the meter narrows outside the circle. About half of clean 40 ft putts drop.",
+              "text": "Long putts are harder: release spread grows with distance and wind; about half of clean 40 ft putts drop.",
               "request": true
             },
             {
-              "text": "The Settings page lists the display and unit choices side by side.",
+              "text": "Settings: display and unit choices side by side.",
               "request": false
             }
           ]
@@ -15257,7 +15265,7 @@
           "title": "Fixed",
           "items": [
             {
-              "text": "A new hole's tee shot always starts with your last throw, even if you picked a putting stance yourself on the last green.",
+              "text": "Tee shots start with your last throw, even after a hand-picked putting stance.",
               "request": true
             }
           ]
@@ -15272,23 +15280,23 @@
           "title": "New",
           "items": [
             {
-              "text": "Lagom Park is now open to everyone, between Hazel Hollow and Vixen Valley in the course list.",
+              "text": "Lagom Park open to everyone.",
               "request": false
             },
             {
-              "text": "Tee signs are redrawn with an illustrated hole map, a route cone to the basket, putt circles, and the B basket labeled.",
+              "text": "Tee signs redrawn: illustrated map, route cone, putt circles, B basket labeled.",
               "request": false
             },
             {
-              "text": "Each course has its own tee sign style and font, with the course badge next to its name.",
+              "text": "Each course has its own tee sign style, font and badge.",
               "request": false
             },
             {
-              "text": "Course patches now show each course's badge: a hazelnut, a birch, a fox, or a barn, grayed out until earned.",
+              "text": "Course patches show each course's badge (grayed out until earned).",
               "request": false
             },
             {
-              "text": "Layouts have new names: Sprout and Full Grown, Green and Blue, Pond Loop and The Rows, each with its own tag color.",
+              "text": "Layouts renamed (Sprout and Full Grown, Green and Blue, Pond Loop and The Rows), each with its own tag color.",
               "request": false
             }
           ]
@@ -15297,23 +15305,23 @@
           "title": "Changed",
           "items": [
             {
-              "text": "Five holes have new names, including Down the Burrow, First Chair, Windfall, and Tree Island.",
+              "text": "Five holes renamed, including Down the Burrow, First Chair, Windfall and Tree Island.",
               "request": false
             },
             {
-              "text": "Lagom Park shows hole numbers only, without hole names.",
+              "text": "Lagom Park shows hole numbers only.",
               "request": false
             },
             {
-              "text": "Golfer editor: eyebrows and facial hair now sit under Hair, and the match button offers Skin or Hair to fit the part.",
+              "text": "Golfer editor: eyebrows and facial hair moved under Hair; Match offers Skin or Hair.",
               "request": false
             },
             {
-              "text": "Golfer editor: Paste shows the copied color, and duplicate parts are hidden, with plain parts listed first and wilder ones last.",
+              "text": "Golfer editor: Paste shows the copied color; duplicate parts hidden; plain parts listed first.",
               "request": false
             },
             {
-              "text": "Golfer editor: the golfer only zooms and turns when your mouse is over it, so scrolling the list no longer moves it.",
+              "text": "Golfer editor: the golfer only zooms and turns with the mouse over it.",
               "request": false
             }
           ]
@@ -15322,15 +15330,15 @@
           "title": "Fixed",
           "items": [
             {
-              "text": "Online, an out-of-bounds throw is now played from where the disc went out, not from the tee.",
+              "text": "Online: out-of-bounds throws are played from where the disc went out, not the tee.",
               "request": false
             },
             {
-              "text": "New trees no longer stop discs in open air between leaves; hits now match the leaves you see.",
+              "text": "New trees no longer stop discs in the open air between leaves.",
               "request": false
             },
             {
-              "text": "Golfer editor: switching categories now opens the list at the top, and clicking no longer blanks the part pictures.",
+              "text": "Golfer editor: switching categories opens the list at the top; part pictures no longer blank on click.",
               "request": false
             }
           ]
@@ -15345,35 +15353,35 @@
           "title": "New",
           "items": [
             {
-              "text": "All-new golfers: build your look piece by piece, color each part, and save your own color schemes.",
+              "text": "New golfers: build your look piece by piece, color each part, save color schemes.",
               "request": false
             },
             {
-              "text": "Pirate and elf pieces join the golfer editor, including elf ears and noses, peg legs, shoulder pets and two earnable sets.",
+              "text": "Pirate and elf pieces: elf ears and noses, peg legs, shoulder pets, two earnable sets.",
               "request": false
             },
             {
-              "text": "Golfers now react on the course to parked throws, out-of-bounds shots, missed putts and their scores.",
+              "text": "Golfers react to parked throws, out-of-bounds shots, missed putts and scores.",
               "request": false
             },
             {
-              "text": "Over 40 card poses and 12 expressions for your player card, including moving poses.",
+              "text": "40+ card poses and 12 expressions for your player card, some animated.",
               "request": false
             },
             {
-              "text": "Pick summer or winter when choosing a course. Winter brings snow on the ground, on the trees and falling.",
+              "text": "Summer or winter for any course; winter has snow.",
               "request": false
             },
             {
-              "text": "Players who bought old-style cosmetics get their Birdie Bucks back once.",
+              "text": "Old-style cosmetics refunded once in Birdie Bucks.",
               "request": false
             },
             {
-              "text": "CPU golfers now respect mandatories and are penalized when they miss one.",
+              "text": "CPU golfers play mandos and take the penalty when they miss one.",
               "request": true
             },
             {
-              "text": "Tee signs on player-made holes now draw their own flight lines.",
+              "text": "Tee signs on player-made holes draw their own flight lines.",
               "request": true
             }
           ]
@@ -15382,35 +15390,35 @@
           "title": "Changed",
           "items": [
             {
-              "text": "Hazel Hollow, Vixen Valley and Firfield Farm have a fresh look with new trees, rocks, flowers, grass and lakeside cattails.",
+              "text": "Hazel Hollow, Vixen Valley and Firfield Farm: new trees, rocks, flowers, grass and cattails.",
               "request": false
             },
             {
-              "text": "The profile is now the Locker: Golfer, Bag, Card, Collection, Progress and Account tabs, all one size with a side menu.",
+              "text": "Profile is now the Locker: Golfer, Bag, Card, Collection, Progress and Account tabs.",
               "request": false
             },
             {
-              "text": "The Pro Shop and Bag show disc cards with type, flight numbers, rarity and wear, plus a tidy info box.",
+              "text": "Pro Shop and Bag show disc cards with type, flight numbers, rarity and wear.",
               "request": false
             },
             {
-              "text": "Locked card poses, expressions and decorations can be previewed before you buy or earn them.",
+              "text": "Preview locked card poses, expressions and decorations before you buy or earn them.",
               "request": false
             },
             {
-              "text": "Trees between the camera and your golfer fade out so you can see your shot, and keep their shadows.",
+              "text": "Trees between the camera and your golfer fade out (shadows stay).",
               "request": false
             },
             {
-              "text": "Play and Host pages show each layout's holes, lengths and when you last played it.",
+              "text": "Play and Host pages list each layout's holes, lengths and when you last played it.",
               "request": false
             },
             {
-              "text": "Online, the host now checks throws: impossible throws aren't played and cost a penalty stroke.",
+              "text": "Online: the host checks throws; impossible throws cost a penalty stroke.",
               "request": false
             },
             {
-              "text": "All text now uses American spelling.",
+              "text": "All text uses American spelling.",
               "request": false
             }
           ]
@@ -15419,7 +15427,7 @@
           "title": "Fixed",
           "items": [
             {
-              "text": "Menus no longer jump back to the top after you pick something from a list.",
+              "text": "Menus no longer jump to the top after picking from a list.",
               "request": false
             },
             {
@@ -15427,7 +15435,7 @@
               "request": false
             },
             {
-              "text": "Fixed invisible tree branches, floating logs and tiny stumps that blocked or looked wrong on the course.",
+              "text": "Invisible branches, floating logs and tiny stumps fixed.",
               "request": false
             }
           ]
@@ -15442,31 +15450,31 @@
           "title": "New",
           "items": [
             {
-              "text": "Skills now go up to 22 and levels up to 42. Every skill must reach 10 before any goes higher.",
+              "text": "Skills go to 22, levels to 42; every skill must reach 10 before any goes higher.",
               "request": false
             },
             {
-              "text": "Accessories like the rosin, energy bar, visor, and compass level up as you wear them, up to level 3.",
+              "text": "Accessories (rosin, energy bar, visor, compass) level up as you wear them, to level 3.",
               "request": false
             },
             {
-              "text": "Long-term goals: 19 goals in Regular, Veteran, and Master tiers, each giving an exclusive look or card decoration.",
+              "text": "Long-term goals: 19 goals in Regular, Veteran and Master tiers, each with an exclusive reward.",
               "request": false
             },
             {
-              "text": "Diamond course patches for a birdie or better on every hole in one round, plus ace stars for each hole aced.",
+              "text": "Diamond patches for a birdie or better on every hole in a round; ace stars for each hole aced.",
               "request": false
             },
             {
-              "text": "The Play page shows official layouts as cards with tee color, holes, par, length, your best score, and times played.",
+              "text": "Play page: official layouts as cards with tee color, holes, par, length, best score and times played.",
               "request": false
             },
             {
-              "text": "Online lobby: guests can ready up, and the round starts once everyone is ready.",
+              "text": "Online lobby: guests ready up; the round starts when everyone's ready.",
               "request": false
             },
             {
-              "text": "A new kneeling drive throw style: a low backhand from one knee that stays under branches.",
+              "text": "New throw: kneeling drive, a low backhand that stays under branches.",
               "request": false
             }
           ]
@@ -15475,31 +15483,31 @@
           "title": "Changed",
           "items": [
             {
-              "text": "The arrow keys now step and pivot, keeping your front foot planted behind the marker. Aim and loft stay on A, D, W, S.",
+              "text": "Arrow keys step and pivot on your planted front foot; aim and loft stay on A, D, W, S.",
               "request": true
             },
             {
-              "text": "Discs are sorted the same way in the bag and the Pro Shop: by speed, then glide, turn, fade, and name.",
+              "text": "Bag and Pro Shop sort discs the same way: speed, glide, turn, fade, name.",
               "request": false
             },
             {
-              "text": "Each unlock now comes from exactly one goal, so no single achievement opens two items.",
+              "text": "Each unlock comes from exactly one goal.",
               "request": false
             },
             {
-              "text": "Leaving a round online returns a guest to the lobby while others play on. The host leaving ends it for all.",
+              "text": "Online: a guest who leaves goes back to the lobby; the host leaving ends the round.",
               "request": false
             },
             {
-              "text": "Mixed layouts are gone: the official layout you pick sets every hole, and hosting a game fits the screen.",
+              "text": "Mixed layouts removed: the official layout sets every hole; the Host page fits the screen.",
               "request": false
             },
             {
-              "text": "The hole line now names the course and layout you're playing.",
+              "text": "The hole line names the course and layout.",
               "request": false
             },
             {
-              "text": "Vixen Valley: hole 2's B basket is raised, and hole 5's short tee moved slightly right.",
+              "text": "Vixen Valley: 2's B basket raised; 5's short tee moved slightly right.",
               "request": false
             }
           ]
@@ -15508,11 +15516,11 @@
           "title": "Fixed",
           "items": [
             {
-              "text": "Online, everyone now sees the thrower's real power meter, so clean releases no longer look orange or red.",
+              "text": "Online: everyone sees the thrower's real power meter.",
               "request": false
             },
             {
-              "text": "Guest disc tiles in the daily shop now name their color and rarity.",
+              "text": "Guest disc tiles in the daily shop name their color and rarity.",
               "request": false
             }
           ]
@@ -15527,39 +15535,39 @@
           "title": "New",
           "items": [
             {
-              "text": "The Pro Shop's Today tab has a used bin: three played-in discs a day at their real wear, the same for everyone.",
+              "text": "Used bin in the Pro Shop's Today tab: 3 played-in discs a day at real wear, the same for everyone.",
               "request": true
             },
             {
-              "text": "Old Printing, a new Legendary stamp edition with each brand's retro stamp, found only in the used bin and among rare found discs.",
+              "text": "Old Printing: new Legendary stamp edition, found only in the used bin and rare found discs.",
               "request": true
             },
             {
-              "text": "Mythic misprints: a new top tier over any look, with Offset, Double-Strike, Clipped and Triple-Strike stamps, each one of a kind.",
+              "text": "Mythic misprints: new top tier with Offset, Double-Strike, Clipped and Triple-Strike stamps, each one of a kind.",
               "request": false
             },
             {
-              "text": "Every trophy has a Custom order button that buys a fresh copy of that disc in its look for 10 times its price.",
+              "text": "Custom order on every trophy: a fresh copy in that look for 10x the price.",
               "request": true
             },
             {
-              "text": "Profile > Stats keeps your longest throw and longest putt made, and the round's end tells you when you beat one.",
+              "text": "Stats track your longest throw and longest putt made.",
               "request": true
             },
             {
-              "text": "Rounds are played on named layouts, like White A or Blue B, and you can build and save your own tee and basket mix.",
+              "text": "Named layouts (like White A or Blue B); build and save your own tee and basket mix.",
               "request": false
             },
             {
-              "text": "Winning an online round pays 15 Birdie Bucks for each golfer you beat, scaled by the number of holes.",
+              "text": "Online wins pay 15 Birdie Bucks per golfer beaten, scaled by holes played.",
               "request": false
             },
             {
-              "text": "In the online lobby, a Bag button on each player's row lets you look through their bag.",
+              "text": "Online lobby: a Bag button on each player's row shows their bag.",
               "request": false
             },
             {
-              "text": "A Guide & feedback button on the main menu opens the player guide.",
+              "text": "Main menu: Guide & feedback button opens the player guide.",
               "request": false
             }
           ]
@@ -15568,31 +15576,31 @@
           "title": "Changed",
           "items": [
             {
-              "text": "The shop's flight chart outlines the disc's own line and has a Compare button: your whole bag, the same disc type, or none.",
+              "text": "Shop flight chart outlines the disc's own line; Compare shows your bag, the same type, or none.",
               "request": true
             },
             {
-              "text": "Flight numbers changed by wear show in orange, with the printed numbers in the tooltip.",
+              "text": "Worn flight numbers show in orange; printed numbers in the tooltip.",
               "request": true
             },
             {
-              "text": "Discs whose turn and fade cancel out are now labeled Stable instead of Understable. Eight discs changed.",
+              "text": "Discs whose turn and fade cancel out are labeled Stable (8 discs changed).",
               "request": true
             },
             {
-              "text": "The end-of-round scorecard ranks everyone with a trophy and medals, and saved round cards show totals and every player's scores.",
+              "text": "End-of-round scorecard ranks everyone with a trophy and medals; saved cards show every player's scores.",
               "request": false
             },
             {
-              "text": "Course patches are earned on each course's patch layout, and gold needs silver first. Bigger bags and guest drivers now unlock by patches.",
+              "text": "Course patches are earned on each course's patch layout; gold needs silver first; bigger bags and guest drivers unlock by patches.",
               "request": false
             },
             {
-              "text": "Look prices went up, so rare looks cost more.",
+              "text": "Look prices raised for rarer looks.",
               "request": false
             },
             {
-              "text": "Vixen Valley 3's drop zone moved to a small pad just over the footbridge.",
+              "text": "Vixen Valley 3: drop zone moved just over the footbridge.",
               "request": false
             }
           ]
@@ -15601,7 +15609,7 @@
           "title": "Fixed",
           "items": [
             {
-              "text": "A stray disc no longer appears during the hole flyover.",
+              "text": "A stray disc no longer shows in the hole flyover.",
               "request": false
             }
           ]
@@ -15616,39 +15624,39 @@
           "title": "New",
           "items": [
             {
-              "text": "Vixen Valley is open to play: nine holes with A and B baskets, short and long tees.",
+              "text": "Vixen Valley open: 9 holes with A and B baskets, short and long tees.",
               "request": false
             },
             {
-              "text": "Golfer cards: design your own with shapes, borders, foils, stickers and a posed photo, and collect the cards of golfers you play online.",
+              "text": "Golfer cards: design your own (shapes, borders, foils, stickers, a posed photo) and collect cards of golfers you play online.",
               "request": false
             },
             {
-              "text": "Course patches (bronze, silver, gold) for your bag and card, and new cards open from a pack in the menu.",
+              "text": "Course patches (bronze, silver, gold) for your bag and card; card packs open from the menu.",
               "request": false
             },
             {
-              "text": "Every finished round is saved. Profile > Stats shows each course hole by hole and every round's scorecard.",
+              "text": "Every round saved; Profile > Stats shows each course hole by hole and every scorecard.",
               "request": false
             },
             {
-              "text": "Each mold's first ace on an official course gives you a gold copy of that disc.",
+              "text": "Each mold's first ace on an official course gives a gold copy of that disc.",
               "request": false
             },
             {
-              "text": "Two new accessories: the Sun visor (+1 Accuracy) and the Wind compass (+1 Line Reading).",
+              "text": "New accessories: Sun visor (+1 Accuracy), Wind compass (+1 Line Reading).",
               "request": false
             },
             {
-              "text": "A search box on the shop's Discs tab and the bag page finds discs by name or maker.",
+              "text": "Search box on the shop's Discs tab and the bag page.",
               "request": false
             },
             {
-              "text": "The Look editor has a pop-out color panel for each item, and beards get their own color.",
+              "text": "Look editor: pop-out color panel per item; beards get their own color.",
               "request": false
             },
             {
-              "text": "A start-up splash screen, plus new Music and Voice volume sliders.",
+              "text": "Start-up splash screen; Music and Voice volume sliders.",
               "request": false
             }
           ]
@@ -15657,27 +15665,31 @@
           "title": "Changed",
           "items": [
             {
-              "text": "Crosswinds drift every disc, putts included, and Q and E tilt putts.",
+              "text": "Crosswinds drift every disc, putts included; Q and E tilt putts.",
               "request": false
             },
             {
-              "text": "The ground shows its slopes with shading and soft mowing stripes.",
+              "text": "Ground shows slopes with shading and mowing stripes.",
               "request": false
             },
             {
-              "text": "Trees only fade when they're behind your golfer, so a tree you could hit is always visible.",
+              "text": "Trees only fade when behind your golfer.",
               "request": false
             },
             {
-              "text": "Profile, Bag and Pro Shop open from the online lobby, and the other players stand with your golfer.",
+              "text": "Profile, Bag and Pro Shop open from the online lobby; other players stand with your golfer.",
               "request": false
             },
             {
-              "text": "Accessories cost more, and the Disc retriever saves one disc per round. Editing an official hole now makes your own copy.",
+              "text": "Accessories cost more; the Disc retriever saves 1 disc per round.",
               "request": false
             },
             {
-              "text": "The wind sound is softer and quieter.",
+              "text": "Editing an official hole makes your own copy.",
+              "request": false
+            },
+            {
+              "text": "Wind sound is softer and quieter.",
               "request": false
             }
           ]
@@ -15686,7 +15698,7 @@
           "title": "Fixed",
           "items": [
             {
-              "text": "The rangefinder reads fallen trunks and water towers by their real shape.",
+              "text": "Rangefinder reads fallen trunks and water towers by their real shape.",
               "request": false
             }
           ]
