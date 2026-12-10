@@ -845,3 +845,6 @@ main .lost-disc { display: block; margin: 28px 0 0 auto; opacity: .85; }
 .dye-shot-wide { max-width: 860px; }
 .dye-shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .dye-shot figcaption { margin-top: 6px; font-size: 0.9em; color: var(--muted, inherit); }
+
+.patch-tiers { list-style: none; padding: 0; margin: 4px 0 0; font-size: .9rem; }
+.patch-tiers li { margin: 2px 0; }

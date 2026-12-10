@@ -1,6 +1,6 @@
 {
   "game_version": "0.010.000",
-  "generated": "2026-12-10T20:00:37Z",
+  "generated": "2026-12-10T22:31:23Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -12850,6 +12850,24 @@
         }
       ],
       "patch_layout": "Sprout",
+      "patch_tiers": [
+        {
+          "tier": "Bronze",
+          "how": "finish a round"
+        },
+        {
+          "tier": "Silver",
+          "how": "-3 or better, no penalty strokes"
+        },
+        {
+          "tier": "Gold",
+          "how": "-6 or better, no penalty strokes, no bogeys, in winter"
+        },
+        {
+          "tier": "Diamond",
+          "how": "birdie or better on every hole in one round"
+        }
+      ],
       "patch_soon": false
     },
     {
@@ -13031,6 +13049,24 @@
         }
       ],
       "patch_layout": "Blue A",
+      "patch_tiers": [
+        {
+          "tier": "Bronze",
+          "how": "+3 or better"
+        },
+        {
+          "tier": "Silver",
+          "how": "-1 or better, no two-putts"
+        },
+        {
+          "tier": "Gold",
+          "how": "-4 or better, no two-putts, no bogeys, in the evening (not available yet: evening comes later)"
+        },
+        {
+          "tier": "Diamond",
+          "how": "birdie or better on every hole in one round"
+        }
+      ],
       "patch_soon": false
     },
     {
@@ -13214,6 +13250,24 @@
         }
       ],
       "patch_layout": "Blue A",
+      "patch_tiers": [
+        {
+          "tier": "Bronze",
+          "how": "E or better"
+        },
+        {
+          "tier": "Silver",
+          "how": "-3 or better, no bogeys"
+        },
+        {
+          "tier": "Gold",
+          "how": "-6 or better, no bogeys, no OB, in the morning (not available yet: morning comes later)"
+        },
+        {
+          "tier": "Diamond",
+          "how": "birdie or better on every hole in one round"
+        }
+      ],
       "patch_soon": false
     },
     {
@@ -13319,6 +13373,7 @@
       "holes": [],
       "official": [],
       "patch_layout": "Short A",
+      "patch_tiers": [],
       "patch_soon": false
     },
     {
@@ -13671,6 +13726,24 @@
         }
       ],
       "patch_layout": "Black A",
+      "patch_tiers": [
+        {
+          "tier": "Bronze",
+          "how": "E or better"
+        },
+        {
+          "tier": "Silver",
+          "how": "-5 or better, no OB"
+        },
+        {
+          "tier": "Gold",
+          "how": "-10 or better, no OB, no two-putts, in the rain (not available yet: rain comes later)"
+        },
+        {
+          "tier": "Diamond",
+          "how": "birdie or better on every hole in one round"
+        }
+      ],
       "patch_soon": false
     },
     {
@@ -13747,6 +13820,7 @@
       "holes": [],
       "official": [],
       "patch_layout": "Short A",
+      "patch_tiers": [],
       "patch_soon": false
     },
     {
@@ -13825,6 +13899,7 @@
       "holes": [],
       "official": [],
       "patch_layout": "Short A",
+      "patch_tiers": [],
       "patch_soon": false
     },
     {
@@ -13936,6 +14011,7 @@
       "holes": [],
       "official": [],
       "patch_layout": "Short A",
+      "patch_tiers": [],
       "patch_soon": false
     },
     {
@@ -14047,6 +14123,7 @@
       "holes": [],
       "official": [],
       "patch_layout": "Short A",
+      "patch_tiers": [],
       "patch_soon": false
     }
   ],
@@ -14798,6 +14875,13 @@
         "name": "Quick chat (online)",
         "keys": [
           "Y"
+        ]
+      },
+      {
+        "id": "timeout",
+        "name": "Timeout (online)",
+        "keys": [
+          "O"
         ]
       },
       {

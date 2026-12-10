@@ -1112,7 +1112,12 @@
     });
     var out = [h("ul", { class: "olayouts" + (compact ? " compact" : "") }, items)];
     if (c.patch_soon) out.push(h("p", { class: "small muted", text: "Patch layout: " + c.patch_layout + ", with the long tees (coming soon)." }));
-    else if (!compact) out.push(h("p", { class: "small muted", text: "Rounds on the patch layout earn the course's patch." }));
+    else if (!compact && Array.isArray(c.patch_tiers) && c.patch_tiers.length) {
+      out.push(h("p", { class: "small muted", text: "The course patch, in one round of " + c.patch_layout + ":" }),
+        h("ul", { class: "patch-tiers" }, c.patch_tiers.map(function (t) {
+          return h("li", {}, h("strong", { text: String(t.tier || "") + ": " }), String(t.how || ""));
+        })));
+    } else if (!compact) out.push(h("p", { class: "small muted", text: "Rounds on the patch layout earn the course's patch." }));
     return h("div", {}, out);
   }
 
