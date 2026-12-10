@@ -412,7 +412,7 @@
   }
 
   var ROOM_DOORS = [
-    ["#/discs", "Pro Shop", "Every disc and its flight, side-by-side compares, looks and wear.", "door-red"],
+    ["#/discs", "Pro Shop", "Every disc and its flight, side-by-side compares, looks, wear and the dye studio.", "door-red"],
     ["#/courses", "Course Map", "Every course and hole card, and the story of each place.", "door-green"],
     ["#/howto", "Caddie Book", "How to play, how levels and skills work, every achievement.", "door-tan"],
     ["#/whatsnew", "The Board", "What's new, what's known, what's been asked for. Pin your own note.", "door-paper"],
@@ -1328,6 +1328,138 @@
     ];
   }
 
+  /* --- dye studio --- */
+
+  // The Dye Studio: blanks, colors, the four mini-games, results, patterns,
+  // stencil styles and dye levels. The numbers come from the game (guide.json
+  // "dye"); the words around them are written here. The pictures (img/dye/)
+  // are taken in the game by tests/regress/dye_guide_shots.gd.
+  function renderDye() {
+    var D = DATA.dye && typeof DATA.dye === "object" ? DATA.dye : {};
+    var cur = currency();
+    var n = function (v) { return (Number(v) || 0).toLocaleString("en-US"); };
+    var bb = function (v) { return n(v) + " " + cur; };
+    var row = function (cells, head) {
+      return h("tr", {}, cells.map(function (c, i) { return i === 0 && head ? h("th", { scope: "row", text: String(c) }) : h("td", { text: String(c) }); }));
+    };
+    var table = function (rows, head) {
+      return h("table", { class: "keys-table prog-table" },
+        head ? h("thead", {}, h("tr", {}, head.map(function (t) { return h("th", { scope: "col", text: t }); }))) : null,
+        h("tbody", {}, rows));
+    };
+    var shot = function (file, alt, cap, wide) {
+      var src = safeImg("img/dye/" + file);
+      return src ? h("figure", { class: "dye-shot" + (wide ? " dye-shot-wide" : "") },
+        h("img", { src: src, alt: alt, loading: "lazy", decoding: "async" }), cap ? h("figcaption", { text: cap }) : null) : null;
+    };
+    var arr = function (v) { return Array.isArray(v) ? v : []; };
+    var blanks = arr(D.blanks), molds = arr(D.blank_molds), colors = arr(D.colors), pats = arr(D.patterns);
+    var styles = arr(D.styles), tiers = arr(D.tiers), levels = arr(D.levels);
+    var per = D.supplies_per_color || 30;
+    var white = blanks.filter(function (b) { return b.id === "white"; })[0] || {};
+    var cream = blanks.filter(function (b) { return b.id === "cream"; })[0] || {};
+    var pastels = blanks.filter(function (b) { return b.id !== "white" && b.id !== "cream"; });
+    var starters = colors.filter(function (c) { return c.starter; }).map(function (c) { return c.name; });
+    var groups = [];
+    colors.forEach(function (c) {
+      var g = groups.filter(function (x) { return x.name === c.group; })[0];
+      if (!g) { g = { name: c.group, level: c.level, price: c.price, list: [] }; groups.push(g); }
+      g.list.push(c.name);
+    });
+    var styleLv = function (id) { var s = styles.filter(function (x) { return x.id === id; })[0]; return s ? s.level : "?"; };
+    var top = levels.length ? levels[levels.length - 1] : null;
+
+    var sections = [
+      ["start", "How it works", [
+        h("p", { text: "Dye your own discs. Every disc you dye is one of a kind, with your name and its number on it." }),
+        h("ol", {},
+          h("li", { text: "In the Locker, open Bag, then Dye studio." }),
+          h("li", { text: "Buy a dye blank on the Blanks page." }),
+          h("li", { text: "On the Dye page, pick the blank, a pattern and your colors." }),
+          h("li", { text: "Press Dye it and play a short mini-game. How well you play sets how good the dye comes out." })),
+        shot("workbench.png", "The Dye page: five white blanks, the patterns, and Dye it 60 BB", "The Dye page. The button shows what the dye costs.", true),
+        h("p", { text: "Dye never changes how a disc flies. A dyed disc wears like any other disc." })]],
+      ["blanks", "Blanks", [
+        h("p", { text: "Only dye blanks take dye. A blank is a plain premium disc made for dyeing. It costs the disc's price plus a blank fee, so it costs more than any disc in the shop." }),
+        h("ul", {},
+          h("li", { text: "White: +" + bb(white.premium) + ". Every color shows true on it." }),
+          cream.name ? h("li", { text: "Cream: +" + bb(cream.premium) + ", from dye level " + cream.level + ". Colors come out a little softer." }) : null,
+          pastels.length ? h("li", { text: pastels.map(function (b) { return b.name; }).join(", ") + ": +" + bb(pastels[0].premium) + ", from dye level " + pastels[0].level + ". They tint the dye." }) : null,
+          h("li", { text: "You need the disc unlocked to buy its blank." })),
+        molds.length ? table(molds.map(function (m) { return row([m.name, m.type, n(m.white), n(m.cream), n(m.pastel)], true); }),
+          ["Blank", "Type", "White (" + cur + ")", "Cream", "Pastel"]) : null,
+        shot("blanks.png", "The Blanks page", "The Blanks page.", true)]],
+      ["colors", "Colors and costs", [
+        h("p", { text: (starters.length ? "You start with " + starters.join(" and ") + ". " : "") + "Other colors you buy once and keep. The Pro Shop's Daily tab sells 3 a day, the same for everyone. Sundays go through every color in turn, so each one comes back." }),
+        groups.length ? table(groups.map(function (g) {
+          return row([g.name, g.level > 1 ? "Dye level " + g.level : "From the start", n(g.price), g.list.join(", ")], true);
+        }), ["Colors", "Can buy at", "Price (" + cur + ")", "Which"]) : null,
+        h("p", { text: "Each dye also costs " + bb(per) + " a color for supplies: " + bb(per * 2) + " for 2 colors, " + bb(per * 3) + " for 3. It's shown on the Dye it button." })]],
+      ["games", "The mini-games", [
+        h("p", { text: "Each pattern has its own game. You play one round for each color. Once you start, you can't quit." }),
+        h("h3", { text: "Spin dye" }),
+        shot("game_spin.png", "Spin dye: the disc turning and the pressure dial", null),
+        h("p", { text: "Hold or tap Space (or the mouse) to pour. Keep the needle in the green. The green moves on its own, so chase it." }),
+        h("h3", { text: "Fold dye" }),
+        shot("game_fold.png", "Fold dye: the line running across the bar", null),
+        h("p", { text: "A line runs across a bar. Press Space, Enter or click when it's in the green. Four folds a color. Miss and it folds at the wall." }),
+        h("h3", { text: "Stencil" }),
+        shot("game_stencil.png", "Stencil: laying the star stencil on the moving disc", null),
+        h("p", { text: "The disc moves around. Follow it with the mouse or arrow keys, then click or press Space to lay the stencil on the outline. Then hold to dab dye through it. Every dab uses dye, even a miss. With 2 colors, the second one dyes around the shape." }),
+        h("h3", { text: "Shaving cream" }),
+        shot("game_cream.png", "Shaving cream: the guide swirl and the Start ring", null),
+        h("p", { text: "Click or press Space to put the pick down on the Start ring. Then steer along the guide with WASD or the arrow keys. The disc spins and drifts, and sometimes turns the other way. Finish before the cream sets." })]],
+      ["results", "Results", [
+        h("p", { text: "Your score is 0 to 100, the average of your rounds. That sets the result. Your dye level and a pattern's stars help a little, and there's some luck." }),
+        tiers.length ? table(tiers.map(function (t) {
+          return row([t.name, t.from > 0 ? t.from + " or more" : "Under " + ((tiers[1] || {}).from || 45), "+" + n(t.xp) + " dye XP"], true);
+        }), ["Result", "Score", "XP"]) : null,
+        shot("tiers.png", "Spin Rings at each result: Smudged, Clean, Crisp, Masterpiece", "The same dye at each result.", true),
+        h("p", { text: "A Masterpiece gets your initials on it." }),
+        shot("result.png", "A finished dye: Masterpiece!", null, true)]],
+      ["patterns", "Patterns", [
+        h("p", { text: "You get more patterns as your dye level goes up. Four more come from goals. Use a pattern more and it earns stars, up to 5. Stars make good results a bit more likely." }),
+        shot("patterns.png", "Every level pattern, a row for each technique", null, true),
+        pats.length ? table(pats.map(function (p) {
+          var c = arr(p.colors);
+          return row([p.name, p.tech, c[0] === c[1] ? String(c[0]) : c[0] + "-" + c[1], p.goal ? p.goal : (p.level > 1 ? "Dye level " + p.level : "From the start")], true);
+        }), ["Pattern", "Technique", "Colors", "How you get it"]) : null]],
+      ["styles", "Stencil styles", [
+        h("p", { text: "A stencil can have a style. Pick it on the Dye page." }),
+        h("ul", {}, styles.map(function (s) {
+          return h("li", { text: s.name + ": " + String(s.about || "").replace(/\.$/, "") + (s.level > 1 ? " (dye level " + s.level + ")" : "") + "." });
+        })),
+        h("p", { text: "Outline is the only time a stencil uses a third color. You can pick Outline first; Dye it waits until you pick Color 3. The Color 3 row only shows when the dye needs it." }),
+        shot("styles.png", "The Star in each style: Plain, Outline, Second shape, Rays", null, true)]],
+      ["levels", "Dye levels", [
+        h("p", { text: "Every dye gives dye XP. Better results give more, and the first dye with a new pattern gives +" + (D.first_pattern_xp || 25) + " XP. Dye XP is separate from your golfer's XP." +
+          (top ? " There are " + top.level + " dye levels. The top one makes you a " + (D.master_title || "Dye Master") + "." : "") }),
+        levels.length ? table(levels.filter(function (l) { return l.level > 1; }).map(function (l) {
+          return row(["Level " + l.level, n(l.total) + " XP", arr(l.opens).join(", ")], true);
+        }), ["Dye level", "XP in all", "Opens"]) : null]],
+      ["rules", "Good to know", [
+        h("ul", {},
+          h("li", { text: "A dyed disc can't be reordered. If it cracks, it goes to your trophy case as a dyed trophy." }),
+          h("li", { text: "A disc lost in the water comes back after the round, like any disc." }),
+          h("li", { text: "Other golfers see your dyes online, with who dyed them." }))]]
+    ];
+    if (!D.levels) {
+      return [pageHead("Dye Studio", "Dye your own one-of-a-kind discs."), h("p", { class: "muted", text: "No dye studio info in this build yet." })];
+    }
+    return [
+      pageHead("Dye Studio", "Buy a blank, pick a pattern and colors, and play a quick mini-game to dye a disc that's yours alone."),
+      h("nav", { class: "panel toc", "aria-label": "On this page" },
+        h("ul", {}, sections.map(function (s) {
+          return h("li", {}, h("a", { href: "#/dye", text: s[1], onclick: function (e) {
+            e.preventDefault();
+            var el = document.getElementById("dy-" + s[0]);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          } }));
+        }))),
+      sections.map(function (s) { return h("section", { class: "panel howto", id: "dy-" + s[0] }, h("h2", { text: s[1] }), s[2]); })
+    ];
+  }
+
   /* --- what's new --- */
 
   // Each playtest build's notes, newest first (guide.json "whats_new").
@@ -1445,7 +1577,10 @@
           li(k("help"), ": the help panel, which explains what's on the screen."),
           li(k("controls"), ": the controls card with every key."),
           li(k("hud_mode"), ": tap for the disc's details, hold for the scorecard."),
-          li(k("map"), " hole map, ", k("rangefinder"), " rangefinder (if you carry one), ", k("contours"), " contour lines, ", k("overhead"), " overhead view, ", k("free_view"), " free view (fly the camera around)."))]],
+          li(k("map"), " hole map, ", k("rangefinder"), " rangefinder (if you carry one), ", k("contours"), " contour lines, ", k("overhead"), " overhead view, ", k("free_view"), " free view (fly the camera around)."),
+          li(k("first_person"), " first person for any throw (putts always are)."),
+          li("Hold the right mouse button to look around before a throw (it snaps back when you let go); after the throw, hold it to orbit."),
+          li("Codes and gifts wait in Locker > Account > Open rewards."))]],
       ["practice", "Practice mode", [
         h("ul", {},
           li("Click the wind indicator to open the wind editor: Calm for no wind, Random, or set the direction and speed yourself. ", k("new_wind"), " rolls a new wind."),
@@ -1659,7 +1794,7 @@
   // page shows them as tabs under the header.
   var ROOMS = {
     clubhouse: [["home", "Clubhouse", "#/"]],
-    shop: [["discs", "Discs", "#/discs"], ["compare", "Compare", "#/compare"], ["looks", "Looks", "#/looks"], ["wear", "Wear", "#/wear"]],
+    shop: [["discs", "Discs", "#/discs"], ["compare", "Compare", "#/compare"], ["looks", "Looks", "#/looks"], ["wear", "Wear", "#/wear"], ["dye", "Dye Studio", "#/dye"]],
     map: [["courses", "Courses", "#/courses"]],
     caddie: [["howto", "How to Play", "#/howto"], ["progression", "Progression", "#/progression"], ["achievements", "Achievements", "#/achievements"]],
     board: [["whatsnew", "What's New", "#/whatsnew"], ["issues", "Known Issues", "#/issues"], ["requests", "Open Requests", "#/requests"], ["finished", "Finished Requests", "#/finished"], ["ask", "Send a Request", "#/ask"]],
@@ -1670,11 +1805,11 @@
     return null;
   }
 
-  var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", courses: "Courses", achievements: "Achievements", requests: "Open Requests", finished: "Finished Requests", ask: "Send a Request" };
+  var TITLES = { locals: "Locals", home: "Home", howto: "How to Play", whatsnew: "What's New", progression: "Progression", issues: "Known Issues", discs: "Discs", compare: "Compare", looks: "Looks", wear: "Wear", dye: "Dye Studio", courses: "Courses", achievements: "Achievements", requests: "Open Requests", finished: "Finished Requests", ask: "Send a Request" };
 
   var ROOM_NAMES = { shop: "Pro Shop", map: "Course Map", caddie: "Caddie Book", board: "The Board", locals: "Locals" };
   var PAGE_NOTES = {
-    discs: "Every disc and its flight", compare: "Up to four side by side", looks: "Colors, finishes, rarity", wear: "Worn discs and cracks",
+    discs: "Every disc and its flight", compare: "Up to four side by side", looks: "Colors, finishes, rarity", wear: "Worn discs and cracks", dye: "Dye your own discs",
     howto: "Aim, throw, putt, the rules", progression: "Bucks, XP, levels, gear", achievements: "Discs you earn, not buy",
     whatsnew: "Each playtest build", issues: "Bugs we know about", requests: "Waiting for a look", finished: "Now in the game", ask: "Ask for something new",
     locals: "Who plays where"
@@ -1745,6 +1880,7 @@
       case "compare": content = renderCompare(r.id); title = "Compare Discs"; break;
       case "looks": content = renderLooks(); title = "Looks"; break;
       case "wear": content = renderWear(); title = "Wear"; break;
+      case "dye": content = renderDye(); title = "Dye Studio"; break;
       case "courses":
         if (r.id) { var c = courseById(r.id); content = renderCourse(r.id); title = c ? c.name : "Not found"; }
         else { content = renderCourses(); title = "Courses"; }
