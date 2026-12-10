@@ -459,7 +459,7 @@
     var hw = weekPick(holes, 0);
     var spot = weekPick(d.discs.filter(function (x) { return x.for_sale && safeImg(x.img); }), 3);
     var side = h("div", { class: "home-side" },
-      hw ? h("a", { class: "sign sign-link week-hole", href: "#/courses/" + encodeURIComponent(hw.c.id) },
+      hw ? h("a", { class: "sign sign-link week-hole", href: "#/courses/" + encodeURIComponent(hw.c.id) + "/" + encodeURIComponent(hw.hole.n) },
         h("span", { class: "sign-strip", text: "Hole of the week" }),
         h("img", { src: safeImg(hw.hole.img), alt: "Hole card for " + hw.c.name + " hole " + hw.hole.n, width: 480, height: 800 }),
         h("span", { class: "sign-body" },
@@ -1660,7 +1660,7 @@
     var parts = hash.split("/").filter(Boolean).map(function (p) {
       try { return decodeURIComponent(p); } catch (e) { return p; }
     });
-    return { page: parts[0] || "home", id: parts[1] || null };
+    return { page: parts[0] || "home", id: parts[1] || null, sub: parts[2] || null };
   }
 
   // Each page sits in one room of the clubhouse; a room with more than one
@@ -1741,7 +1741,7 @@
       return;
     }
     if (modal.open) { modalFromApp = false; closeModal(); }
-    if (pageKey === lastPage && !force) return;
+    if (pageKey === lastPage && !force) { jumpToHole(r); return; }
 
     var content, title;
     switch (r.page) {
@@ -1765,6 +1765,21 @@
       default: content = renderNotFound(); title = "Not found";
     }
     mount(content, pageKey, title);
+    jumpToHole(r);
+  }
+
+  // "#/courses/<course>/<hole>" opens the course page at that hole's card
+  // (the Hole of the week links here) and gives the card a short glow.
+  function jumpToHole(r) {
+    if (r.page !== "courses" || !r.id || !r.sub) return;
+    var el = document.getElementById("hole-" + r.sub);
+    if (!el) return;
+    el.setAttribute("tabindex", "-1");
+    el.scrollIntoView({ block: "start" });
+    el.focus({ preventScroll: true });
+    el.classList.remove("hole-picked");
+    void el.offsetWidth;
+    el.classList.add("hole-picked");
   }
 
   function mount(content, pageKey, title) {

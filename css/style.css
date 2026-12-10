@@ -827,3 +827,15 @@ main .lost-disc { display: block; margin: 28px 0 0 auto; opacity: .85; }
 .reveal-copy > span { grid-area: 1 / 1; }
 .reveal-copy .copied-label, .reveal-copy.copied .copy-label { visibility: hidden; }
 .reveal-copy.copied .copied-label { visibility: visible; }
+
+/* A hole opened from a link (Hole of the week) glows for a moment. */
+.hole.hole-picked { animation: hole-picked 2.4s ease-out; }
+.hole:focus { outline: none; }
+.hole:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@keyframes hole-picked {
+  0%, 35% { box-shadow: 0 0 0 4px var(--accent); }
+  100% { box-shadow: 0 0 0 4px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hole.hole-picked { animation: none; box-shadow: 0 0 0 4px var(--accent); }
+}
