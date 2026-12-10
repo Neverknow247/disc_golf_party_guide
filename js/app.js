@@ -1298,7 +1298,7 @@
           h("a", { href: "#/howto", text: "How to Play page" }), ")."),
         h("ul", {},
           h("li", { text: "No skill goes past " + (S.all_first || 10) + " until all four have " + (S.all_first || 10) + ". After that, one skill can go up to " + (S.max || 22) + "." }),
-          h("li", { text: "Moving points between skills is free, any time, in the Player Editor." }),
+          h("li", { text: "Moving points between skills is free, any time, in the Locker." }),
           h("li", { text: "A skill accessory adds up to 3 more, so a skill can play at up to " + (S.peak || 25) + "." }))]],
       ["bags", "Bags", [
         h("p", { text: "A bigger bag carries more discs and has more pockets for accessories. Bags are kept for good." }),
@@ -1438,7 +1438,7 @@
           li(h("strong", { text: "Drop zones: " }), "a blue ring marked DZ with a blue post. On some holes you play from it after water or out of bounds; on others you choose: the drop zone, where the disc went out, or a re-throw from your last lie. ", k("aim_left"), " / ", k("aim_right"), " pick, ", k("throw"), " plays from there.")),
         p("Press ", k("map"), " for the hole map: it shows mandos, drop zones and out of bounds.")]],
       ["skills", "Skills", [
-        p("Your golfer has four skills. You start with ", String(ht.skill_start || 9), " points, earn one more each level, and can move them between skills any time in the Player Editor. No skill goes past 10 until all four have 10; one skill can reach ", String(ht.skill_max || 22), "."),
+        p("Your golfer has four skills. You start with ", String(ht.skill_start || 9), " points, earn one more each level, and can move them between skills any time in the Locker. No skill goes past 10 until all four have 10; one skill can reach ", String(ht.skill_max || 22), "."),
         h("dl", { class: "throw-list" }, skills.map(function (s) { return [h("dt", { text: str(s.name, "") }), h("dd", { text: str(s.about, "") })]; }))]],
       ["help", "Help in the game", [
         h("ul", {},
