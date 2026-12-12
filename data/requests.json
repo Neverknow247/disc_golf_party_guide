@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "requests": [
   {
    "num": "R1",
@@ -105,9 +105,9 @@
    "at": "2026-12-03",
    "type": "feature",
    "title": "Weather",
-   "status": "ideas",
-   "version": "",
-   "note": "Weather is on the ideas list."
+   "status": "built",
+   "version": "0.011.000",
+   "note": "Pick the season, time of day and weather for a round."
   },
   {
    "num": "R13",
@@ -231,9 +231,9 @@
    "at": "2026-12-04",
    "type": "feature",
    "title": "Steam for all online play",
-   "status": "received",
-   "version": "",
-   "note": "Host a game uses a Steam friends lobby, with room codes as a fallback."
+   "status": "built",
+   "version": "0.011.000",
+   "note": "Host a game and Join a game use Steam first; room codes are the backup."
   },
   {
    "num": "R27",
@@ -375,9 +375,9 @@
    "at": "2026-12-05",
    "type": "other",
    "title": "No pay when the host leaves mid-round",
-   "status": "received",
-   "version": "",
-   "note": "On the Known Issues page."
+   "status": "built",
+   "version": "0.011.000",
+   "note": "A new host takes over, and holes you finished still pay."
   },
   {
    "num": "R44",
@@ -465,9 +465,9 @@
    "at": "2026-12-08",
    "type": "feature",
    "title": "Timed timeouts online",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.011.000",
+   "note": "Call a 45-second timeout, one per 9 holes."
   },
   {
    "num": "R54",
@@ -492,9 +492,9 @@
    "at": "2026-12-08",
    "type": "feature",
    "title": "A pause or timeout online",
-   "status": "received",
-   "version": "",
-   "note": ""
+   "status": "built",
+   "version": "0.011.000",
+   "note": "Every golfer can call a 45-second timeout, one per 9 holes."
   },
   {
    "num": "R57",
@@ -546,6 +546,24 @@
    "at": "2026-12-08",
    "type": "feature",
    "title": "Wildlife on the courses",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R63",
+   "at": "2026-12-10",
+   "type": "feature",
+   "title": "Effects for your golfer and disc trails",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R64",
+   "at": "2026-12-10",
+   "type": "feature",
+   "title": "Sell discs to friends online",
    "status": "received",
    "version": "",
    "note": ""

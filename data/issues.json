@@ -1,12 +1,4 @@
 {
- "updated": "2026-12-10",
- "issues": [
-  {
-   "ref": "R43",
-   "area": "Online",
-   "title": "A round that ends when the host leaves pays nothing",
-   "about": "If the host leaves mid-round, the round ends and nobody is paid for the holes played.",
-   "workaround": "Offline and CPU rounds aren't affected."
-  }
- ]
+ "updated": "2026-12-12",
+ "issues": []
 }

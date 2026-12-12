@@ -1,6 +1,6 @@
 {
-  "game_version": "0.010.000",
-  "generated": "2026-12-10T22:31:23Z",
+  "game_version": "0.011.000",
+  "generated": "2026-12-12T07:05:16Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -303,7 +303,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Lagom Park White B to unlock",
+      "unlock": "E or better on Lagom Park White B to unlock",
       "color": "#7bf23d",
       "img": "img/discs/hocus.png",
       "flight": [
@@ -408,7 +408,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm Black A to unlock",
+      "unlock": "-1 or better on Firfield Farm Black A to unlock",
       "color": "#79f2b4",
       "img": "img/discs/unfiltered.png",
       "flight": [
@@ -529,7 +529,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Vixen Valley Green A to unlock",
+      "unlock": "E or better on Vixen Valley Green A to unlock",
       "color": "#5bc3f2",
       "img": "img/discs/a_plus.png",
       "flight": [
@@ -654,7 +654,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Lagom Park White A to unlock",
+      "unlock": "E or better on Lagom Park White A to unlock",
       "color": "#553df2",
       "img": "img/discs/feisty.png",
       "flight": [
@@ -1090,7 +1090,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Vixen Valley Green B to unlock",
+      "unlock": "E or better on Vixen Valley Green B to unlock",
       "color": "#bcf279",
       "img": "img/discs/truffle_hog.png",
       "flight": [
@@ -1956,7 +1956,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Hazel Hollow Full Grown to unlock",
+      "unlock": "E or better on Hazel Hollow Full Grown to unlock",
       "color": "#f2ab79",
       "img": "img/discs/space_rock.png",
       "flight": [
@@ -2125,7 +2125,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Lagom Park Blue A to unlock",
+      "unlock": "E or better on Lagom Park Blue A to unlock",
       "color": "#cef25b",
       "img": "img/discs/barrel_roll.png",
       "flight": [
@@ -2467,7 +2467,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm Pond Loop to unlock",
+      "unlock": "E or better on Firfield Farm Pond Loop to unlock",
       "color": "#79f2e5",
       "img": "img/discs/jinx.png",
       "flight": [
@@ -2640,7 +2640,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Vixen Valley Blue A to unlock",
+      "unlock": "-1 or better on Vixen Valley Blue A to unlock",
       "color": "#5b85f2",
       "img": "img/discs/alibi.png",
       "flight": [
@@ -2813,7 +2813,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Coming with Timber Ridge",
+      "unlock": "E or better on Timber Ridge Back Woods Loop to unlock",
       "color": "#a03df2",
       "img": "img/discs/bedrock.png",
       "flight": [
@@ -3159,7 +3159,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm The Rows to unlock",
+      "unlock": "E or better on Firfield Farm The Rows to unlock",
       "color": "#f27a5b",
       "img": "img/discs/kavat.png",
       "flight": [
@@ -4417,7 +4417,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Vixen Valley Blue B to unlock",
+      "unlock": "-1 or better on Vixen Valley Blue B to unlock",
       "color": "#f25bd9",
       "img": "img/discs/shieldmaiden.png",
       "flight": [
@@ -4939,7 +4939,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm Gold A to unlock",
+      "unlock": "E or better on Firfield Farm Gold A to unlock",
       "color": "#f2dd79",
       "img": "img/discs/skerry.png",
       "flight": [
@@ -5417,7 +5417,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Coming with Timber Ridge",
+      "unlock": "E or better on Timber Ridge Local 18 to unlock",
       "color": "#3df293",
       "img": "img/discs/parole.png",
       "flight": [
@@ -5887,7 +5887,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm The Rows under par to unlock",
+      "unlock": "Coming with Ropewalk Green",
       "color": "#6f5bf2",
       "img": "img/discs/koppar.png",
       "flight": [
@@ -6766,7 +6766,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm Gold B to unlock",
+      "unlock": "E or better on Firfield Farm Gold B to unlock",
       "color": "#f2b85b",
       "img": "img/discs/power_trip.png",
       "flight": [
@@ -7292,7 +7292,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Firfield Farm Pond Loop under par to unlock",
+      "unlock": "Coming with Redwood Summit",
       "color": "#79f29a",
       "img": "img/discs/quark.png",
       "flight": [
@@ -7597,7 +7597,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Coming with Timber Ridge",
+      "unlock": "E or better on Timber Ridge Quick 9 to unlock",
       "color": "#5be4f2",
       "img": "img/discs/poise.png",
       "flight": [
@@ -8845,7 +8845,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Coming with Timber Ridge",
+      "unlock": "E or better on Timber Ridge Main 21 to unlock",
       "color": "#f2863d",
       "img": "img/discs/newton.png",
       "flight": [
@@ -9852,7 +9852,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Coming with Timber Ridge, Granite Gauntlet and Redwood Summit",
+      "unlock": "Coming with Granite Gauntlet and Redwood Summit",
       "color": "#3df2de",
       "img": "img/discs/trebuchet.png",
       "flight": [
@@ -10620,7 +10620,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days (Finish Firfield Farm Black B to unlock)",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (-1 or better on Firfield Farm Black B to unlock)",
       "color": "#f29179",
       "img": "img/discs/netherworld.png",
       "flight": [
@@ -10853,7 +10853,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days (Finish Lagom Park Blue B to unlock)",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (E or better on Lagom Park Blue B to unlock)",
       "color": "#eef25b",
       "img": "img/discs/scimitar.png",
       "flight": [
@@ -11576,7 +11576,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days (Coming with Timber Ridge)",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (E or better on Timber Ridge Long 21 to unlock)",
       "color": "#5ba5f2",
       "img": "img/discs/extra_credit.png",
       "flight": [
@@ -11953,7 +11953,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Finish Hazel Hollow Sprout to unlock",
+      "unlock": "E or better on Hazel Hollow Sprout to unlock",
       "color": "#793df2",
       "img": "img/discs/mojo.png",
       "flight": [
@@ -12327,11 +12327,15 @@
       ],
       [
         "common",
-        "A new plastic color"
+        "A plain color the shop doesn't carry. Only in the Daily"
       ]
     ],
     "same_flight": "A look changes only how the disc looks (and its plastic grade for wear): same mold, same flight numbers.",
     "how": [
+      [
+        "Stock colors",
+        "Every disc in the shop comes in 3 colors. Pick one when you buy it, at the disc's price. Its other plain colors only show up in the Daily, as Commons."
+      ],
       [
         "One tier per look",
         "A look is made of parts: its plastic color, finish, pattern, foil and stamp. Its tier is the highest one any part reaches (the rules above, checked from the top). Parts don't add up: a Metal Flake disc with a pattern is Legendary, not Rare plus Uncommon."
@@ -12853,7 +12857,7 @@
       "patch_tiers": [
         {
           "tier": "Bronze",
-          "how": "finish a round"
+          "how": "E or better"
         },
         {
           "tier": "Silver",
@@ -12868,7 +12872,382 @@
           "how": "birdie or better on every hole in one round"
         }
       ],
-      "patch_soon": false
+      "patch_soon": false,
+      "unlock": ""
+    },
+    {
+      "id": "ridge",
+      "name": "Timber Ridge",
+      "level": "Amateur",
+      "about": "A park course in two halves: wide mown fields with long par 4s and paths out of bounds, then tight woods full of short, bending par 3s. Ponds, a double mando and an island of logs.",
+      "story": "Timber Ridge Park has one hill, the sledding hill by the parking lot, and the course spends its first holes going up it and coming back down. After that it's flat: mown fields the parks crew cuts every Friday, then the woods behind the pond.\n\nThe woods holes belong to the Tuesday league. They dragged in the logs for the island on 19, painted the arrows on the two trees at 17, and still argue about who measured the island.\n\nThe tee signs are the league's too. When a tree comes down in the woods, somebody cuts a slice off it and burns the next number in.",
+      "playable": true,
+      "coming_soon": false,
+      "long_tees_soon": false,
+      "layouts": [
+        {
+          "id": "ridge",
+          "name": "Timber Ridge",
+          "holes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "par": 68,
+          "rewards": []
+        },
+        {
+          "id": "ridge:l18",
+          "name": "Timber Ridge - Local 18",
+          "holes": [
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "par": 58,
+          "rewards": []
+        },
+        {
+          "id": "ridge:q9",
+          "name": "Timber Ridge - Quick 9",
+          "holes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            15,
+            21
+          ],
+          "par": 29,
+          "rewards": []
+        },
+        {
+          "id": "ridge:bw",
+          "name": "Timber Ridge - Back Woods Loop",
+          "holes": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ],
+          "par": 28,
+          "rewards": []
+        }
+      ],
+      "holes": [
+        {
+          "n": 1,
+          "name": "The Climb",
+          "par": 3,
+          "len_m": 55.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_01.png"
+        },
+        {
+          "n": 2,
+          "name": "Back Down",
+          "par": 3,
+          "len_m": 58.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_02.png"
+        },
+        {
+          "n": 3,
+          "name": "Meadow Crest",
+          "par": 3,
+          "len_m": 68.5,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_03.png"
+        },
+        {
+          "n": 4,
+          "name": "Shelter Hill",
+          "par": 4,
+          "len_m": 143.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_04.png"
+        },
+        {
+          "n": 5,
+          "name": "Long Lawn",
+          "par": 4,
+          "len_m": 147.1,
+          "has_b": true,
+          "long": false,
+          "img": "img/holes/ridge_05.png",
+          "par_b": 4,
+          "len_b_m": 153.0
+        },
+        {
+          "n": 6,
+          "name": "The Berm",
+          "par": 3,
+          "len_m": 82.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/ridge_06.png",
+          "par_b": 3,
+          "len_b_m": 90.5,
+          "len_long_m": 106.4
+        },
+        {
+          "n": 7,
+          "name": "Pond Side",
+          "par": 3,
+          "len_m": 81.8,
+          "has_b": false,
+          "long": true,
+          "img": "img/holes/ridge_07.png",
+          "len_long_m": 94.0
+        },
+        {
+          "n": 8,
+          "name": "Wiggle",
+          "par": 3,
+          "len_m": 57.6,
+          "has_b": false,
+          "long": true,
+          "img": "img/holes/ridge_08.png",
+          "len_long_m": 75.9
+        },
+        {
+          "n": 9,
+          "name": "Back Fences",
+          "par": 3,
+          "len_m": 100.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_09.png"
+        },
+        {
+          "n": 10,
+          "name": "Roadside",
+          "par": 3,
+          "len_m": 71.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_10.png"
+        },
+        {
+          "n": 11,
+          "name": "Wide Open",
+          "par": 4,
+          "len_m": 148.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_11.png"
+        },
+        {
+          "n": 12,
+          "name": "The Ditch",
+          "par": 4,
+          "len_m": 177.8,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_12.png"
+        },
+        {
+          "n": 13,
+          "name": "Yard Line",
+          "par": 3,
+          "len_m": 87.8,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_13.png"
+        },
+        {
+          "n": 14,
+          "name": "Hard Right",
+          "par": 3,
+          "len_m": 78.7,
+          "has_b": false,
+          "long": true,
+          "img": "img/holes/ridge_14.png",
+          "len_long_m": 106.1
+        },
+        {
+          "n": 15,
+          "name": "Side Step",
+          "par": 3,
+          "len_m": 68.4,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_15.png"
+        },
+        {
+          "n": 16,
+          "name": "Deep Woods",
+          "par": 3,
+          "len_m": 74.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_16.png"
+        },
+        {
+          "n": 17,
+          "name": "Goalposts",
+          "par": 3,
+          "len_m": 66.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_17.png"
+        },
+        {
+          "n": 18,
+          "name": "The Hollow",
+          "par": 3,
+          "len_m": 54.1,
+          "has_b": false,
+          "long": true,
+          "img": "img/holes/ridge_18.png",
+          "len_long_m": 70.8
+        },
+        {
+          "n": 19,
+          "name": "Log Island",
+          "par": 3,
+          "len_m": 68.7,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_19.png"
+        },
+        {
+          "n": 20,
+          "name": "Pond Corner",
+          "par": 4,
+          "len_m": 101.0,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_20.png"
+        },
+        {
+          "n": 21,
+          "name": "Home Shore",
+          "par": 3,
+          "len_m": 85.2,
+          "has_b": false,
+          "long": false,
+          "img": "img/holes/ridge_21.png"
+        }
+      ],
+      "official": [
+        {
+          "name": "Main 21",
+          "set": "Main 21",
+          "tee": "short",
+          "basket": "A",
+          "par": 68,
+          "holes": 21,
+          "len_m": 1848.4,
+          "patch": true
+        },
+        {
+          "name": "Back Woods Loop",
+          "set": "Back Woods Loop",
+          "tee": "short",
+          "basket": "A",
+          "par": 28,
+          "holes": 9,
+          "len_m": 673.0,
+          "patch": false
+        },
+        {
+          "name": "Local 18",
+          "set": "Local 18",
+          "tee": "short",
+          "basket": "B",
+          "par": 58,
+          "holes": 18,
+          "len_m": 1562.2,
+          "patch": false
+        },
+        {
+          "name": "Quick 9",
+          "set": "Quick 9",
+          "tee": "short",
+          "basket": "B",
+          "par": 29,
+          "holes": 9,
+          "len_m": 784.2,
+          "patch": false
+        },
+        {
+          "name": "Long 21",
+          "set": "Main 21",
+          "tee": "long",
+          "basket": "A",
+          "par": 68,
+          "holes": 21,
+          "len_m": 1947.5,
+          "patch": false
+        }
+      ],
+      "patch_layout": "Main 21",
+      "patch_tiers": [
+        {
+          "tier": "Bronze",
+          "how": "E or better"
+        },
+        {
+          "tier": "Silver",
+          "how": "-2 or better, no OB"
+        },
+        {
+          "tier": "Gold",
+          "how": "-6 or better, no OB, no bogeys, in the evening"
+        },
+        {
+          "tier": "Diamond",
+          "how": "birdie or better on every hole in one round"
+        }
+      ],
+      "patch_soon": false,
+      "unlock": "E or better on Hazel Hollow Sprout"
     },
     {
       "id": "lagom",
@@ -13018,13 +13397,13 @@
           "patch": true
         },
         {
-          "name": "White A",
+          "name": "Blue B",
           "set": "Full 9",
-          "tee": "short",
-          "basket": "A",
+          "tee": "long",
+          "basket": "B",
           "par": 27,
           "holes": 9,
-          "len_m": 758.3,
+          "len_m": 899.4,
           "patch": false
         },
         {
@@ -13038,214 +13417,13 @@
           "patch": false
         },
         {
-          "name": "Blue B",
+          "name": "White A",
           "set": "Full 9",
-          "tee": "long",
-          "basket": "B",
+          "tee": "short",
+          "basket": "A",
           "par": 27,
           "holes": 9,
-          "len_m": 899.4,
-          "patch": false
-        }
-      ],
-      "patch_layout": "Blue A",
-      "patch_tiers": [
-        {
-          "tier": "Bronze",
-          "how": "+3 or better"
-        },
-        {
-          "tier": "Silver",
-          "how": "-1 or better, no two-putts"
-        },
-        {
-          "tier": "Gold",
-          "how": "-4 or better, no two-putts, no bogeys, in the evening (not available yet: evening comes later)"
-        },
-        {
-          "tier": "Diamond",
-          "how": "birdie or better on every hole in one round"
-        }
-      ],
-      "patch_soon": false
-    },
-    {
-      "id": "vixen",
-      "name": "Vixen Valley",
-      "level": "Veteran",
-      "about": "Nine holes over open mountain meadows: out of bounds on most holes, a reservoir and a creek, a long par 5 and two big downhill holes to finish.",
-      "story": "When the snow melts, the lifts at Vixen Valley stop and the ski runs turn into wild meadows. One summer the resort staff put in nine holes to have something to do on their days off, and the guests liked it so much it stayed.\n\nThe valley is named for the vixen who raises her cubs by the second hole every year. The staff refuse to move the basket, so play quietly at Fox Den. The tee signs are old winter trail markers, and the round finishes back down at the lodge, where the deck serves lemonade instead of cocoa.",
-      "playable": true,
-      "coming_soon": false,
-      "long_tees_soon": false,
-      "layouts": [
-        {
-          "id": "vixen",
-          "name": "Vixen Valley",
-          "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ],
-          "par": 33,
-          "rewards": []
-        }
-      ],
-      "holes": [
-        {
-          "n": 1,
-          "name": "First Chair",
-          "par": 4,
-          "len_m": 176.0,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_01.png",
-          "par_b": 3,
-          "len_b_m": 115.1,
-          "len_long_m": 210.9
-        },
-        {
-          "n": 2,
-          "name": "Fox Den",
-          "par": 3,
-          "len_m": 91.0,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_02.png",
-          "par_b": 3,
-          "len_b_m": 91.9,
-          "len_long_m": 124.5
-        },
-        {
-          "n": 3,
-          "name": "Stone Ring",
-          "par": 3,
-          "len_m": 143.0,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_03.png",
-          "par_b": 3,
-          "len_b_m": 88.1,
-          "len_long_m": 159.9
-        },
-        {
-          "n": 4,
-          "name": "Old Foundation",
-          "par": 3,
-          "len_m": 120.0,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_04.png",
-          "par_b": 3,
-          "len_b_m": 96.3,
-          "len_long_m": 148.7
-        },
-        {
-          "n": 5,
-          "name": "Long Pasture",
-          "par": 5,
-          "len_m": 323.1,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_05.png",
-          "par_b": 5,
-          "len_b_m": 312.6,
-          "len_long_m": 352.0
-        },
-        {
-          "n": 6,
-          "name": "Dam Wall",
-          "par": 4,
-          "len_m": 160.0,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_06.png",
-          "par_b": 3,
-          "len_b_m": 105.2,
-          "len_long_m": 192.5
-        },
-        {
-          "n": 7,
-          "name": "Hay Tunnel",
-          "par": 4,
-          "len_m": 182.2,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_07.png",
-          "par_b": 4,
-          "len_b_m": 156.3,
-          "len_long_m": 210.2
-        },
-        {
-          "n": 8,
-          "name": "Thicket Bend",
-          "par": 3,
-          "len_m": 103.0,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_08.png",
-          "par_b": 3,
-          "len_b_m": 98.7,
-          "len_long_m": 134.0
-        },
-        {
-          "n": 9,
-          "name": "Lodge Return",
-          "par": 4,
-          "len_m": 187.5,
-          "has_b": true,
-          "long": true,
-          "img": "img/holes/vixen_09.png",
-          "par_b": 4,
-          "len_b_m": 149.1,
-          "len_long_m": 219.7
-        }
-      ],
-      "official": [
-        {
-          "name": "Blue A",
-          "set": "Full 9",
-          "tee": "long",
-          "basket": "A",
-          "par": 33,
-          "holes": 9,
-          "len_m": 1741.4,
-          "patch": true
-        },
-        {
-          "name": "Green A",
-          "set": "Full 9",
-          "tee": "short",
-          "basket": "A",
-          "par": 33,
-          "holes": 9,
-          "len_m": 1475.2,
-          "patch": false
-        },
-        {
-          "name": "Green B",
-          "set": "Full 9",
-          "tee": "short",
-          "basket": "B",
-          "par": 31,
-          "holes": 9,
-          "len_m": 1202.7,
-          "patch": false
-        },
-        {
-          "name": "Blue B",
-          "set": "Full 9",
-          "tee": "long",
-          "basket": "B",
-          "par": 31,
-          "holes": 9,
-          "len_m": 1471.3,
+          "len_m": 758.3,
           "patch": false
         }
       ],
@@ -13257,124 +13435,19 @@
         },
         {
           "tier": "Silver",
-          "how": "-3 or better, no bogeys"
+          "how": "-1 or better, no two-putts"
         },
         {
           "tier": "Gold",
-          "how": "-6 or better, no bogeys, no OB, in the morning (not available yet: morning comes later)"
+          "how": "-4 or better, no two-putts, no bogeys, in the evening"
         },
         {
           "tier": "Diamond",
           "how": "birdie or better on every hole in one round"
         }
       ],
-      "patch_soon": false
-    },
-    {
-      "id": "ridge",
-      "name": "Timber Ridge",
-      "level": "Veteran",
-      "about": "Eighteen holes of par 3s and 4s, each with water, out of bounds or obstacles to play around.",
-      "story": "",
-      "playable": false,
-      "coming_soon": true,
-      "long_tees_soon": false,
-      "layouts": [
-        {
-          "id": "ridge",
-          "name": "Timber Ridge",
-          "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
-          ],
-          "par": 62,
-          "rewards": []
-        },
-        {
-          "id": "ridge:f9",
-          "name": "Timber Ridge - Front 9",
-          "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
-          ],
-          "par": 31,
-          "rewards": []
-        },
-        {
-          "id": "ridge:b9",
-          "name": "Timber Ridge - Back 9",
-          "holes": [
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
-          ],
-          "par": 31,
-          "rewards": []
-        },
-        {
-          "id": "ridge:x21",
-          "name": "Timber Ridge - Extended 21",
-          "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18,
-            19,
-            20,
-            21
-          ],
-          "par": 72,
-          "rewards": []
-        }
-      ],
-      "holes": [],
-      "official": [],
-      "patch_layout": "Short A",
-      "patch_tiers": [],
-      "patch_soon": false
+      "patch_soon": false,
+      "unlock": "E or better on Timber Ridge Main 21"
     },
     {
       "id": "firfield",
@@ -13675,6 +13748,16 @@
           "patch": true
         },
         {
+          "name": "Black B",
+          "set": "Full 18",
+          "tee": "long",
+          "basket": "B",
+          "par": 56,
+          "holes": 18,
+          "len_m": 2394.8,
+          "patch": false
+        },
+        {
           "name": "Gold A",
           "set": "Full 18",
           "tee": "short",
@@ -13692,16 +13775,6 @@
           "par": 56,
           "holes": 18,
           "len_m": 1894.3,
-          "patch": false
-        },
-        {
-          "name": "Black B",
-          "set": "Full 18",
-          "tee": "long",
-          "basket": "B",
-          "par": 56,
-          "holes": 18,
-          "len_m": 2394.8,
           "patch": false
         },
         {
@@ -13729,7 +13802,7 @@
       "patch_tiers": [
         {
           "tier": "Bronze",
-          "how": "E or better"
+          "how": "-1 or better"
         },
         {
           "tier": "Silver",
@@ -13737,14 +13810,217 @@
         },
         {
           "tier": "Gold",
-          "how": "-10 or better, no OB, no two-putts, in the rain (not available yet: rain comes later)"
+          "how": "-10 or better, no OB, no two-putts, in the rain"
         },
         {
           "tier": "Diamond",
           "how": "birdie or better on every hole in one round"
         }
       ],
-      "patch_soon": false
+      "patch_soon": false,
+      "unlock": "E or better on Lagom Park Blue A"
+    },
+    {
+      "id": "vixen",
+      "name": "Vixen Valley",
+      "level": "Veteran",
+      "about": "Nine holes over open mountain meadows: out of bounds on most holes, a reservoir and a creek, a long par 5 and two big downhill holes to finish.",
+      "story": "When the snow melts, the lifts at Vixen Valley stop and the ski runs turn into wild meadows. One summer the resort staff put in nine holes to have something to do on their days off, and the guests liked it so much it stayed.\n\nThe valley is named for the vixen who raises her cubs by the second hole every year. The staff refuse to move the basket, so play quietly at Fox Den. The tee signs are old winter trail markers, and the round finishes back down at the lodge, where the deck serves lemonade instead of cocoa.",
+      "playable": true,
+      "coming_soon": false,
+      "long_tees_soon": false,
+      "layouts": [
+        {
+          "id": "vixen",
+          "name": "Vixen Valley",
+          "holes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "par": 33,
+          "rewards": []
+        }
+      ],
+      "holes": [
+        {
+          "n": 1,
+          "name": "First Chair",
+          "par": 4,
+          "len_m": 176.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_01.png",
+          "par_b": 3,
+          "len_b_m": 115.1,
+          "len_long_m": 210.9
+        },
+        {
+          "n": 2,
+          "name": "Fox Den",
+          "par": 3,
+          "len_m": 91.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_02.png",
+          "par_b": 3,
+          "len_b_m": 91.9,
+          "len_long_m": 124.5
+        },
+        {
+          "n": 3,
+          "name": "Stone Ring",
+          "par": 3,
+          "len_m": 143.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_03.png",
+          "par_b": 3,
+          "len_b_m": 88.1,
+          "len_long_m": 159.9
+        },
+        {
+          "n": 4,
+          "name": "Old Foundation",
+          "par": 3,
+          "len_m": 120.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_04.png",
+          "par_b": 3,
+          "len_b_m": 96.3,
+          "len_long_m": 148.7
+        },
+        {
+          "n": 5,
+          "name": "Long Pasture",
+          "par": 5,
+          "len_m": 323.1,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_05.png",
+          "par_b": 5,
+          "len_b_m": 312.6,
+          "len_long_m": 352.0
+        },
+        {
+          "n": 6,
+          "name": "Dam Wall",
+          "par": 4,
+          "len_m": 160.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_06.png",
+          "par_b": 3,
+          "len_b_m": 105.2,
+          "len_long_m": 192.5
+        },
+        {
+          "n": 7,
+          "name": "Hay Tunnel",
+          "par": 4,
+          "len_m": 182.2,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_07.png",
+          "par_b": 4,
+          "len_b_m": 156.3,
+          "len_long_m": 210.2
+        },
+        {
+          "n": 8,
+          "name": "Thicket Bend",
+          "par": 3,
+          "len_m": 103.0,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_08.png",
+          "par_b": 3,
+          "len_b_m": 98.7,
+          "len_long_m": 134.0
+        },
+        {
+          "n": 9,
+          "name": "Lodge Return",
+          "par": 4,
+          "len_m": 187.5,
+          "has_b": true,
+          "long": true,
+          "img": "img/holes/vixen_09.png",
+          "par_b": 4,
+          "len_b_m": 149.1,
+          "len_long_m": 219.7
+        }
+      ],
+      "official": [
+        {
+          "name": "Blue A",
+          "set": "Full 9",
+          "tee": "long",
+          "basket": "A",
+          "par": 33,
+          "holes": 9,
+          "len_m": 1741.4,
+          "patch": true
+        },
+        {
+          "name": "Blue B",
+          "set": "Full 9",
+          "tee": "long",
+          "basket": "B",
+          "par": 31,
+          "holes": 9,
+          "len_m": 1471.3,
+          "patch": false
+        },
+        {
+          "name": "Green B",
+          "set": "Full 9",
+          "tee": "short",
+          "basket": "B",
+          "par": 31,
+          "holes": 9,
+          "len_m": 1202.7,
+          "patch": false
+        },
+        {
+          "name": "Green A",
+          "set": "Full 9",
+          "tee": "short",
+          "basket": "A",
+          "par": 33,
+          "holes": 9,
+          "len_m": 1475.2,
+          "patch": false
+        }
+      ],
+      "patch_layout": "Blue A",
+      "patch_tiers": [
+        {
+          "tier": "Bronze",
+          "how": "-1 or better"
+        },
+        {
+          "tier": "Silver",
+          "how": "-3 or better, no bogeys"
+        },
+        {
+          "tier": "Gold",
+          "how": "-6 or better, no bogeys, no OB, in the morning"
+        },
+        {
+          "tier": "Diamond",
+          "how": "birdie or better on every hole in one round"
+        }
+      ],
+      "patch_soon": false,
+      "unlock": "E or better on Firfield Farm Black A"
     },
     {
       "id": "nordmark",
@@ -13760,60 +14036,60 @@
           "id": "nordmark",
           "name": "Nordmark Links",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 62,
+          "par": 62.0,
           "rewards": []
         },
         {
           "id": "nordmark:f9",
           "name": "Nordmark Links - Front 9",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
           ],
-          "par": 31,
+          "par": 31.0,
           "rewards": []
         },
         {
           "id": "nordmark:b9",
           "name": "Nordmark Links - Back 9",
           "holes": [
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 31,
+          "par": 31.0,
           "rewards": []
         }
       ],
@@ -13837,60 +14113,60 @@
           "id": "ropewalk",
           "name": "Ropewalk Green",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 68,
+          "par": 68.0,
           "rewards": []
         },
         {
           "id": "ropewalk:f9",
           "name": "Ropewalk Green - Front 9",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
           ],
-          "par": 32,
+          "par": 32.0,
           "rewards": []
         },
         {
           "id": "ropewalk:b9",
           "name": "Ropewalk Green - Back 9",
           "holes": [
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 36,
+          "par": 36.0,
           "rewards": [
             "a course-edition disc look"
           ]
@@ -13916,43 +14192,43 @@
           "id": "redwood",
           "name": "Redwood Summit",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 56,
+          "par": 56.0,
           "rewards": []
         },
         {
           "id": "redwood:f9",
           "name": "Redwood Summit - Front 9",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
           ],
-          "par": 28,
+          "par": 28.0,
           "rewards": [
             "a course-edition disc look"
           ]
@@ -13961,17 +14237,17 @@
           "id": "redwood:b9",
           "name": "Redwood Summit - Back 9",
           "holes": [
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 28,
+          "par": 28.0,
           "rewards": [
             "a course-edition disc look"
           ]
@@ -13980,29 +14256,29 @@
           "id": "redwood:x21",
           "name": "Redwood Summit - Extended 21",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18,
-            19,
-            20,
-            21
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0,
+            19.0,
+            20.0,
+            21.0
           ],
-          "par": 66,
+          "par": 66.0,
           "rewards": [
             "a course-edition disc look"
           ]
@@ -14028,43 +14304,43 @@
           "id": "gauntlet",
           "name": "Granite Gauntlet",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 70,
+          "par": 70.0,
           "rewards": []
         },
         {
           "id": "gauntlet:f9",
           "name": "Granite Gauntlet - Front 9",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
           ],
-          "par": 35,
+          "par": 35.0,
           "rewards": [
             "a course-edition disc look"
           ]
@@ -14073,17 +14349,17 @@
           "id": "gauntlet:b9",
           "name": "Granite Gauntlet - Back 9",
           "holes": [
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0
           ],
-          "par": 35,
+          "par": 35.0,
           "rewards": [
             "a course-edition disc look"
           ]
@@ -14092,29 +14368,29 @@
           "id": "gauntlet:x21",
           "name": "Granite Gauntlet - Extended 21",
           "holes": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-            16,
-            17,
-            18,
-            19,
-            20,
-            21
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0,
+            17.0,
+            18.0,
+            19.0,
+            20.0,
+            21.0
           ],
-          "par": 82,
+          "par": 82.0,
           "rewards": [
             "a course-edition disc look"
           ]
@@ -14202,13 +14478,6 @@
       "rewards": []
     },
     {
-      "id": "under_par_18",
-      "name": "In the Red",
-      "how": "Finish an 18-hole round under par",
-      "gives": [],
-      "rewards": []
-    },
-    {
       "id": "ace",
       "name": "Chain Reaction",
       "how": "An ace (each mold's first ace gives a gold copy of it)",
@@ -14216,58 +14485,9 @@
       "rewards": []
     },
     {
-      "id": "beat_pro",
-      "name": "Giant Slayer",
-      "how": "Beat a Pro CPU golfer over 18 holes",
-      "gives": [],
-      "rewards": []
-    },
-    {
-      "id": "beat_three",
-      "name": "Top of the Card",
-      "how": "Beat three CPU golfers in one round of 18",
-      "gives": [],
-      "rewards": []
-    },
-    {
-      "id": "online_win",
-      "name": "Party Winner",
-      "how": "Win an online round of 18 holes",
-      "gives": [],
-      "rewards": []
-    },
-    {
-      "id": "marathon",
-      "name": "The Long Way",
-      "how": "Finish an Extended layout",
-      "gives": [],
-      "rewards": []
-    },
-    {
-      "id": "halves",
-      "name": "Both Ways",
-      "how": "Finish the Front 9 and the Back 9 of one course",
-      "gives": [],
-      "rewards": []
-    },
-    {
-      "id": "nines",
-      "name": "Short Game",
-      "how": "Finish all three 9-hole courses",
-      "gives": [],
-      "rewards": []
-    },
-    {
       "id": "road_trip",
       "name": "Road Trip",
-      "how": "Finish the full layout of every course",
-      "gives": [],
-      "rewards": []
-    },
-    {
-      "id": "collector",
-      "name": "Shelf Stocker",
-      "how": "Own 24 molds",
+      "how": "Earn a layout disc on every course",
       "gives": [],
       "rewards": []
     },
@@ -14355,33 +14575,65 @@
           "name": "Disc retriever"
         }
       ]
+    },
+    {
+      "id": "regulars",
+      "name": "Regulars",
+      "how": "Play 20 online rounds with the same golfer",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "rivalry",
+      "name": "Rivalry",
+      "how": "Beat the same golfer online 5 times",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "big_win",
+      "name": "Top Dog",
+      "how": "Win a round of 4 or more golfers",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "saw_ace",
+      "name": "Witness",
+      "how": "See someone else's ace in an online round",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "ten_plus",
+      "name": "Double Digits",
+      "how": "Take 10 or more on one hole",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "ob3",
+      "name": "Three Strikes",
+      "how": "Go out of bounds 3 times on one hole",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "bounce_back",
+      "name": "Bounce Back",
+      "how": "A birdie within 2 holes of a double bogey",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "fast_finish",
+      "name": "Fast Finish",
+      "how": "Birdie the last 3 holes of a round",
+      "gives": [],
+      "rewards": []
     }
   ],
   "goals": [
-    {
-      "id": "holes1000",
-      "name": "Regular Customer",
-      "how": "Play 1,000 holes",
-      "tier": "Regular",
-      "tier_color": "#73ccf2",
-      "rewards": []
-    },
-    {
-      "id": "birdies500",
-      "name": "Birdie Feeder",
-      "how": "Make 500 birdies",
-      "tier": "Regular",
-      "tier_color": "#73ccf2",
-      "rewards": []
-    },
-    {
-      "id": "c2_putts250",
-      "name": "Downtown",
-      "how": "Hole 250 putts from outside the circle (33 ft or more)",
-      "tier": "Regular",
-      "tier_color": "#73ccf2",
-      "rewards": []
-    },
     {
       "id": "golfers10",
       "name": "Social Butterfly",
@@ -14394,22 +14646,6 @@
           "name": "Party crowd"
         }
       ]
-    },
-    {
-      "id": "holes2500",
-      "name": "Course Regular",
-      "how": "Play 2,500 holes",
-      "tier": "Veteran",
-      "tier_color": "#bf8cff",
-      "rewards": []
-    },
-    {
-      "id": "birdies1500",
-      "name": "Birdie Machine",
-      "how": "Make 1,500 birdies",
-      "tier": "Veteran",
-      "tier_color": "#bf8cff",
-      "rewards": []
     },
     {
       "id": "aces25",
@@ -14438,14 +14674,6 @@
       ]
     },
     {
-      "id": "throw500k",
-      "name": "Half a Million",
-      "how": "Throw 500,000 ft in all",
-      "tier": "Veteran",
-      "tier_color": "#bf8cff",
-      "rewards": []
-    },
-    {
       "id": "silver_all",
       "name": "Silver Lining",
       "how": "Every course's patch silver or better",
@@ -14457,14 +14685,6 @@
           "name": "Silver Lining"
         }
       ]
-    },
-    {
-      "id": "molds55",
-      "name": "Disc Hoarder",
-      "how": "Own 55 molds",
-      "tier": "Veteran",
-      "tier_color": "#bf8cff",
-      "rewards": []
     },
     {
       "id": "online100",
@@ -14480,14 +14700,6 @@
       ]
     },
     {
-      "id": "holes5000",
-      "name": "Lifer",
-      "how": "Play 5,000 holes",
-      "tier": "Master",
-      "tier_color": "#ffb840",
-      "rewards": []
-    },
-    {
       "id": "albatross",
       "name": "Albatross",
       "how": "Make an albatross (three under on a hole)",
@@ -14501,22 +14713,6 @@
       ]
     },
     {
-      "id": "throw1m",
-      "name": "Million Footer",
-      "how": "Throw 1,000,000 ft in all",
-      "tier": "Master",
-      "tier_color": "#ffb840",
-      "rewards": []
-    },
-    {
-      "id": "gold_all",
-      "name": "Golden Bag",
-      "how": "Every course's patch gold",
-      "tier": "Master",
-      "tier_color": "#ffb840",
-      "rewards": []
-    },
-    {
       "id": "stars5",
       "name": "Star Collector",
       "how": "Ace stars on 5 courses' patches",
@@ -14528,14 +14724,6 @@
           "name": "Ace stars"
         }
       ]
-    },
-    {
-      "id": "official_all",
-      "name": "Completionist",
-      "how": "Play every official layout of every course",
-      "tier": "Master",
-      "tier_color": "#ffb840",
-      "rewards": []
     },
     {
       "id": "online_wins25",
@@ -14612,8 +14800,9 @@
       },
       {
         "id": "reset_aim",
-        "name": "Aim at the basket",
+        "name": "Reset the aim",
         "keys": [
+          "R",
           "Backspace"
         ]
       },
@@ -14867,7 +15056,7 @@
         "id": "restart",
         "name": "Back to the spot (practice)",
         "keys": [
-          "R"
+          "L"
         ]
       },
       {
@@ -15000,6 +15189,207 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.011.000",
+      "date": "2026-12-12",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Timber Ridge: a new 21-hole park course with 5 layouts.",
+              "request": false
+            },
+            {
+              "text": "Courses now unlock one by one. Start at Hazel Hollow and shoot E or better on Sprout to open Timber Ridge.",
+              "request": false
+            },
+            {
+              "text": "Locked courses show their layouts and how to open them. Courses you've already played stay open.",
+              "request": false
+            },
+            {
+              "text": "Weather in rounds: pick the season, time of day and weather on Play, Practice and Host a game.",
+              "request": true
+            },
+            {
+              "text": "Night, fog, rain and snow shorten your aim line; at night, glow discs keep the full line.",
+              "request": false
+            },
+            {
+              "text": "Winter: it snows all season, and discs fly and wear a little differently.",
+              "request": false
+            },
+            {
+              "text": "Rain: discs can slip and the ground gets wet. The new Towel (1,200 BB) halves the slip.",
+              "request": false
+            },
+            {
+              "text": "New Play screen: courses, layouts, settings, your card and a leaderboard preview on one page.",
+              "request": false
+            },
+            {
+              "text": "Leaderboards for each season, time of day and weather.",
+              "request": false
+            },
+            {
+              "text": "Host a game uses the new course screen, with a Players box for 8.",
+              "request": false
+            },
+            {
+              "text": "Online: call a 45-second timeout from the pause menu or with O, one per 9 holes.",
+              "request": true
+            },
+            {
+              "text": "Online: if the host leaves mid-round, a new host takes over; holes you finished still pay.",
+              "request": true
+            },
+            {
+              "text": "Online: Host a game and Join a game use Steam first; room codes are the backup.",
+              "request": true
+            },
+            {
+              "text": "Online: the host checks every throw and score; an impossible throw costs a stroke.",
+              "request": false
+            },
+            {
+              "text": "8 new achievements, some giving card poses and faces.",
+              "request": false
+            },
+            {
+              "text": "Shop > Discs: every disc comes in 3 colors.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Hazel Hollow: a fresh theme, with garden plots.",
+              "request": false
+            },
+            {
+              "text": "Firfield Farm: woodlots, hedges, hay bales and fuller scenery; benches and bins on 15.",
+              "request": false
+            },
+            {
+              "text": "Lagom Park: a city park look, with a fountain plaza, a playground, gardens, benches and lamps.",
+              "request": false
+            },
+            {
+              "text": "Vixen Valley: a summer ski hill, with chairlifts, a lodge, a lemonade stand and a jetty.",
+              "request": false
+            },
+            {
+              "text": "Putting: chains grab the disc, baskets are regulation size, and putts drift less in the wind.",
+              "request": true
+            },
+            {
+              "text": "Each hole starts with no disc in hand: pick one to aim. Later throws keep your last disc, putts take your most-used putter, and R resets your aim.",
+              "request": false
+            },
+            {
+              "text": "Layout discs need E or better (-1 or better on Firfield Farm Black A/B and Vixen Valley Blue A/B). Discs you already have stay.",
+              "request": false
+            },
+            {
+              "text": "Course patches: Bronze is E or better (-1 on Firfield Farm Black A and Vixen Valley Blue A). Patches you already have stay.",
+              "request": false
+            },
+            {
+              "text": "More card decorations open from goals before you can buy them; golfer pieces, card poses and faces you earn are free.",
+              "request": false
+            },
+            {
+              "text": "Courses are listed easiest to hardest, each with its patch layout first.",
+              "request": false
+            },
+            {
+              "text": "Play: every open card spot is a + Add CPU button; Reset puts the conditions back to Summer, Day, Clear.",
+              "request": false
+            },
+            {
+              "text": "The disc info box keeps one size on each tab; nothing jumps or gets cut off.",
+              "request": false
+            },
+            {
+              "text": "Online: Back and Leave sit top left; leaving the lobby goes to the main menu.",
+              "request": false
+            },
+            {
+              "text": "A save made without Steam moves to a new Steam save the first time you play with Steam.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Golfer editor: teeth show the smile again, and the hair color picker works on beards.",
+              "request": true
+            },
+            {
+              "text": "Golfer editor: switching categories opens at the top and stays there.",
+              "request": true
+            },
+            {
+              "text": "Golfer pieces: no more doubled Basic 1 names.",
+              "request": true
+            },
+            {
+              "text": "Card tab: Take it off shows in full.",
+              "request": true
+            },
+            {
+              "text": "In a round, the disc pop-up opens on any golfer's bag and sits above the bag.",
+              "request": true
+            },
+            {
+              "text": "First person: right-click opens the free camera behind the golfer, and throws switch to the follow camera on release.",
+              "request": true
+            },
+            {
+              "text": "Throw panel: the picked Throws or Putts button keeps white text.",
+              "request": true
+            },
+            {
+              "text": "Online: tee signs match the tee pads (Firfield Farm Black and Gold).",
+              "request": true
+            },
+            {
+              "text": "Online: trees fade when they block the player you're watching.",
+              "request": true
+            },
+            {
+              "text": "Stats: newest courses on top.",
+              "request": true
+            },
+            {
+              "text": "Rewards inbox: gifts and code discs wait there until you open them.",
+              "request": true
+            },
+            {
+              "text": "Firfield Farm 3: the water trough is back.",
+              "request": false
+            },
+            {
+              "text": "A round's tip no longer covers the hole's intro.",
+              "request": false
+            },
+            {
+              "text": "Patches: gold foil stays when a patch goes to diamond; gold goals no longer say \"not available yet\".",
+              "request": false
+            },
+            {
+              "text": "Shop: the Rare guest disc in Daily is marked as a guest, and disc facts say \"You own: None\".",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.010.000",
       "date": "2026-12-10",
@@ -15755,6 +16145,10 @@
           "bb": 165
         },
         {
+          "course": "ridge",
+          "bb": 200
+        },
+        {
           "course": "firfield",
           "bb": 235
         }
@@ -16047,7 +16441,7 @@
         "about": "+1 Line Reading, up to +3 as it levels up with use",
         "price": 1500,
         "levels": true,
-        "unlock": "Finish Firfield Farm Black A or Black B under par to unlock"
+        "unlock": "Coming with Redwood Summit"
       },
       {
         "name": "Disc retriever",
@@ -16069,6 +16463,13 @@
         "price": 1800,
         "levels": false,
         "unlock": "Coming with Ropewalk Green"
+      },
+      {
+        "name": "Towel",
+        "about": "Rain: half the slip, and a bigger sweet spot",
+        "price": 1200,
+        "levels": false,
+        "unlock": "In the shop from the start"
       }
     ],
     "gear_levels": [
