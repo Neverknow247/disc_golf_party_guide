@@ -848,3 +848,6 @@ main .lost-disc { display: block; margin: 28px 0 0 auto; opacity: .85; }
 
 .patch-tiers { list-style: none; padding: 0; margin: 4px 0 0; font-size: .9rem; }
 .patch-tiers li { margin: 2px 0; }
+.course-unlock { margin: 0; font-size: .92rem; }
+.course-unlock b { color: var(--accent, inherit); }
+.course-unlock.lead-unlock { margin: -4px 0 12px; }

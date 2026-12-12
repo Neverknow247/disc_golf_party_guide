@@ -1132,10 +1132,21 @@
             soon ? h("span", { class: "badge chip-soon", text: "Coming soon" }) : null),
           h("h2", { text: c.name }),
           h("p", { class: "muted", style: { margin: "0" }, text: c.about }),
+          unlockLine(c),
           soon ? layoutList(c) : officialList(c, true),
           !soon && c.holes.length ? h("a", { class: "btn btn-primary", href: "#/courses/" + encodeURIComponent(c.id), text: "See the " + c.holes.length + " holes" }) : null);
       }))
     ];
+  }
+
+  // How a playable course opens (the game's course locks): "To unlock: E or
+  // better on Hazel Hollow Sprout", or "Open from the start" for the first.
+  // Coming-soon courses say nothing.
+  function unlockLine(c, cls) {
+    if (c.coming_soon || !c.playable) return null;
+    var how = String(c.unlock || "");
+    return h("p", { class: "course-unlock" + (cls ? " " + cls : "") },
+      how ? [h("b", { text: "To unlock: " }), how] : "Open from the start");
   }
 
   function holeName(c, hole) { return c.name + " - Hole " + hole.n + " " + hole.name; }
@@ -1158,6 +1169,7 @@
         h("span", { class: "badge level-badge", text: c.level }),
         soon ? h("span", { class: "badge chip-soon", text: "Coming soon" }) : null),
       h("p", { class: "lead", text: c.about }),
+      unlockLine(c, "lead-unlock"),
       // The course's story: made up for the game (each course its own place
       // with its own owner), a paragraph per blank line.
       c.story ? h("h2", { text: "The story" }) : null,
