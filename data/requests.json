@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "requests": [
   {
    "num": "R1",
@@ -564,6 +564,24 @@
    "at": "2026-12-10",
    "type": "feature",
    "title": "Sell discs to friends online",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R65",
+   "at": "2026-12-13",
+   "type": "feature",
+   "title": "Show unlock progress where players can find it",
+   "status": "received",
+   "version": "",
+   "note": "Progress toward each unlock is on Locker > Progress, under Counters."
+  },
+  {
+   "num": "R66",
+   "at": "2026-12-13",
+   "type": "feature",
+   "title": "Driving range in practice",
    "status": "received",
    "version": "",
    "note": ""
