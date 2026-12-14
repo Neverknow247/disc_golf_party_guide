@@ -1,6 +1,6 @@
 {
-  "game_version": "0.011.000",
-  "generated": "2026-12-12T07:05:16Z",
+  "game_version": "0.012.000",
+  "generated": "2026-12-14T01:06:45Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -15189,6 +15189,55 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.012.000",
+      "date": "2026-12-13",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Practice page: pick a course and hole from cards with tee sign maps, see your best on each hole, and set the wind.",
+              "request": false
+            },
+            {
+              "text": "Effects: landing puffs, chain glints, tree and rock hits, water splashes and confetti on an ace. Turn them off in Settings > Display.",
+              "request": false
+            },
+            {
+              "text": "Earned items show a Reward tag in your Bag, Variants and trophy case. Hover to see how you earned it.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "New end-of-round screen: your score, the whole scorecard, what you earned, and Play again.",
+              "request": false
+            },
+            {
+              "text": "Backhand, X-step and spin putt throws move more like the pros. Other putts and throws no longer stop dead at the release.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "No more freeze when a round ends.",
+              "request": false
+            },
+            {
+              "text": "Online: in Steam games, players now see each other's aim, throws and flights, not just the host's.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.011.000",
       "date": "2026-12-12",
