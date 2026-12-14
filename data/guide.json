@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.007",
-  "generated": "2026-12-14T10:21:35Z",
+  "game_version": "0.012.030",
+  "generated": "2026-12-14T15:04:21Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -15189,6 +15189,91 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.012.030",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Morning mist over ponds and lakes, and flowering lilies on calm water.",
+              "request": false
+            },
+            {
+              "text": "New game icon.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Online lobby: golfers stand in a line, with their name plates above them and Bag, Mute and Kick under their feet.",
+              "request": false
+            },
+            {
+              "text": "Dye studio: one window, with tabs on top and the steps down the left. No scrolling.",
+              "request": false
+            },
+            {
+              "text": "Online: a new board between holes, with chat beside it.",
+              "request": false
+            },
+            {
+              "text": "Online: a clean waiting screen until everyone's in for the first hole.",
+              "request": false
+            },
+            {
+              "text": "Host a game: the button now says Open lobby.",
+              "request": false
+            },
+            {
+              "text": "Stats: a round's card shows the final scores on top, best first. Names are never cut off.",
+              "request": false
+            },
+            {
+              "text": "Scorecards in a round list the best score first.",
+              "request": false
+            },
+            {
+              "text": "Settings: all the tabs are in one window.",
+              "request": false
+            },
+            {
+              "text": "New look for the splash screen, first-time prompts, pause menu and \"are you sure?\" pop-ups.",
+              "request": false
+            },
+            {
+              "text": "Main menu: Locker and Pro Shop are on top, then Play.",
+              "request": false
+            },
+            {
+              "text": "Bigger text on the Skills page.",
+              "request": false
+            },
+            {
+              "text": "Collection: an opened card fills the space.",
+              "request": false
+            },
+            {
+              "text": "Favorite disc picker: search, sort and filters at the top.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Locker > Golfer: colors follow the piece you're on, and picking a piece no longer blanks the list for a moment.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.007",
       "date": "2026-12-14",
