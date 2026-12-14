@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.001",
-  "generated": "2026-12-14T01:20:48Z",
+  "game_version": "0.012.007",
+  "generated": "2026-12-14T10:21:35Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -15189,6 +15189,75 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.012.007",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Golfers react on the course: they cheer, groan at a tree hit, celebrate a long putt, and greet and stretch on the first tee.",
+              "request": false
+            },
+            {
+              "text": "Golfers watch the disc while it flies.",
+              "request": false
+            },
+            {
+              "text": "New sounds and background sound for each course, time of day, weather and season. Six volume sliders in Settings > Sound.",
+              "request": false
+            },
+            {
+              "text": "Water reflections can be switched in the pause menu's Settings too.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "New Locker and Pro Shop: full-screen pages with a menu down the side. Buy golfer pieces in the Pro Shop; the Locker shows what you own and earned.",
+              "request": false
+            },
+            {
+              "text": "Stats shows your rounds as cards. The course stats page is gone.",
+              "request": false
+            },
+            {
+              "text": "A new golfer starts with a random look made from pieces you own.",
+              "request": false
+            },
+            {
+              "text": "Leaderboards open on Global.",
+              "request": false
+            },
+            {
+              "text": "No sound when the mouse moves over a button. Clicks still make a sound.",
+              "request": false
+            },
+            {
+              "text": "Main menu and Play online pages tidied up.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Online: a slow moment on the host no longer drops the other players at the end of a round.",
+              "request": false
+            },
+            {
+              "text": "Your golfer's right shoe no longer looks folded.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.000",
       "date": "2026-12-13",
