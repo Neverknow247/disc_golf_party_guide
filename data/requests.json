@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "requests": [
   {
    "num": "R1",
@@ -339,9 +339,9 @@
    "at": "2026-12-04",
    "type": "feature",
    "title": "Reset the disc and stance on a new hole",
-   "status": "received",
-   "version": "",
-   "note": "Shipped in 0.009.002, then taken back out in 0.009.004 while it's reworked."
+   "status": "built",
+   "version": "0.011.000",
+   "note": "Each hole starts with no disc in hand; later throws keep your last disc, and R resets your aim."
   },
   {
    "num": "R40",
@@ -530,7 +530,7 @@
    "title": "Tournaments against CPU golfers",
    "status": "ideas",
    "version": "",
-   "note": "Tournaments are on the ideas list."
+   "note": "Same as R40."
   },
   {
    "num": "R61",
