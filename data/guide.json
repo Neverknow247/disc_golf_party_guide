@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.030",
-  "generated": "2026-12-14T15:04:21Z",
+  "game_version": "0.012.044",
+  "generated": "2026-12-15T10:05:11Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -15189,6 +15189,78 @@
     ]
   },
   "whats_new": [
+    {
+      "version": "0.012.044",
+      "date": "2026-12-15",
+      "sections": [
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "New main menu backdrop with new tee and scenery art.",
+              "request": false
+            },
+            {
+              "text": "Restyled in-round panels: wind, photo mode, help and the controls card.",
+              "request": false
+            },
+            {
+              "text": "Online: Host a game starts as Public, and Join a game opens on public games.",
+              "request": false
+            },
+            {
+              "text": "Raised baskets now sit on a real riser height.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Golfers no longer float in some shoes.",
+              "request": false
+            },
+            {
+              "text": "Online: a tee shot stepped out across the pad now shows for everyone.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.012.041",
+      "date": "2026-12-14",
+      "sections": [
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "The game now starts in fullscreen and uses DirectX 12 on Windows.",
+              "request": false
+            },
+            {
+              "text": "Dye studio: the step you're on is easier to read.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Online: some players got a black screen when a hole loaded.",
+              "request": false
+            },
+            {
+              "text": "Online: a player who never got the first hole is sent back to the lobby instead of waiting forever.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.030",
       "date": "2026-12-14",

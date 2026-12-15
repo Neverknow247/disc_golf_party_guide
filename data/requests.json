@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "requests": [
   {
    "num": "R1",
@@ -582,6 +582,123 @@
    "at": "2026-12-13",
    "type": "feature",
    "title": "Driving range in practice",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R67",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Courses in famous places",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R68",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Lessons on how discs fly and handle wind",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R69",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "The menu golfer holds your card's favorite disc",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R70",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Different throw styles and sounds",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R71",
+   "at": "2026-12-14",
+   "type": "other",
+   "title": "Warn when putting with a non-putter",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R72",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Restart round from the pause menu",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R73",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "An easier-to-see wind arrow",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R74",
+   "at": "2026-12-14",
+   "type": "other",
+   "title": "Show the golfer's level with leaderboard scores",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R75",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Link a real-life player account",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R76",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "A main menu that looks like the courses",
+   "status": "built",
+   "version": "0.012.044",
+   "note": "The main menu now shows a course-style scene."
+  },
+  {
+   "num": "R77",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Steam achievements",
+   "status": "received",
+   "version": "",
+   "note": "Coming with the full release."
+  },
+  {
+   "num": "R78",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Sign baskets you aced",
+   "status": "received",
+   "version": "",
+   "note": ""
+  },
+  {
+   "num": "R79",
+   "at": "2026-12-14",
+   "type": "feature",
+   "title": "Boosts while the disc is flying",
    "status": "received",
    "version": "",
    "note": ""
