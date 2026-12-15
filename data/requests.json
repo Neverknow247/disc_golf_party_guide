@@ -33,9 +33,9 @@
    "at": "2026-12-03",
    "type": "other",
    "title": "Basket lights for glow rounds",
-   "status": "ideas",
-   "version": "",
-   "note": "Night and glow rounds are on the ideas list."
+   "status": "built",
+   "version": "0.011.000",
+   "note": "At night every basket is lit."
   },
   {
    "num": "R5",
@@ -323,7 +323,7 @@
    "title": "Glow discs that need a flashlight",
    "status": "ideas",
    "version": "",
-   "note": "Night and glow rounds are on the ideas list."
+   "note": "Night rounds and glow discs are in. There is no flashlight yet."
   },
   {
    "num": "R37",
