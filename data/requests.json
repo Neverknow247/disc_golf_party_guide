@@ -1,707 +1,761 @@
 {
- "updated": "2026-12-15",
- "requests": [
-  {
-   "num": "R1",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Used discs in the daily shop",
-   "status": "built",
-   "version": "0.008.004",
-   "note": "The Pro Shop's used bin, with Old Printing stamps you can only find used."
-  },
-  {
-   "num": "R2",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Quick chat online",
-   "status": "built",
-   "version": "0.009.003",
-   "note": "Press Y online to send one of 12 preset lines. You can mute a player or turn it off in Settings."
-  },
-  {
-   "num": "R3",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Special-order discs at a premium",
-   "status": "built",
-   "version": "0.008.004",
-   "note": "A Custom order button on every trophy, at 10 times the disc's price."
-  },
-  {
-   "num": "R4",
-   "at": "2026-12-03",
-   "type": "other",
-   "title": "Basket lights for glow rounds",
-   "status": "built",
-   "version": "0.011.000",
-   "note": "At night every basket is lit."
-  },
-  {
-   "num": "R5",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Easier-to-read flight lines in the shop",
-   "status": "built",
-   "version": "0.008.004",
-   "note": "The disc's own line is outlined, and a Compare button picks which of your bag's lines show."
-  },
-  {
-   "num": "R6",
-   "at": "2026-12-03",
-   "type": "other",
-   "title": "A no-wind option in practice",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "In practice, a wind you set stays from hole to hole (N rolls a new one), and a Perfect throw toggle sits in the wind panel."
-  },
-  {
-   "num": "R7",
-   "at": "2026-12-03",
-   "type": "other",
-   "title": "Are the stability ratings right?",
-   "status": "built",
-   "version": "0.008.004",
-   "note": "Discs whose turn and fade cancel out are now Stable. Eight discs changed."
-  },
-  {
-   "num": "R8",
-   "at": "2026-12-03",
-   "type": "other",
-   "title": "Moving on the tee pad",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "The arrow keys step you anywhere on the tee pad."
-  },
-  {
-   "num": "R9",
-   "at": "2026-12-03",
-   "type": "other",
-   "title": "Stepping out around a tree",
-   "status": "built",
-   "version": "0.008.005",
-   "note": "The arrow keys step out, and you pivot on your front foot."
-  },
-  {
-   "num": "R10",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Track long putts",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Records for your longest throw and longest putt made, on your golfer card too, plus each disc's longest throw."
-  },
-  {
-   "num": "R11",
-   "at": "2026-12-03",
-   "type": "other",
-   "title": "Show when wear changes a disc's numbers",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Worn numbers show in orange in the used bin and on the Tab line, with the printed ones in the tooltip."
-  },
-  {
-   "num": "R12",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Weather",
-   "status": "built",
-   "version": "0.011.000",
-   "note": "Pick the season, time of day and weather for a round."
-  },
-  {
-   "num": "R13",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Custom dyed discs",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "Dye blank discs in the dye studio: patterns, colors and 4 mini-games."
-  },
-  {
-   "num": "R14",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Take pictures in the game",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Photo mode (K). Photos also go into Steam's screenshot library, and you can set one as a course's picture in Locker > Progress > Stats."
-  },
-  {
-   "num": "R15",
-   "at": "2026-12-03",
-   "type": "other",
-   "title": "CPU golfers ignore mandos",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "CPU golfers play mandos and try other launch angles to get past up and down mandos; weaker ones sometimes miss one."
-  },
-  {
-   "num": "R16",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Custom disc markers",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Mini disc markers lie at your lie. Pick one under Bag > Marker; more are in the Pro Shop and a few are earned."
-  },
-  {
-   "num": "R17",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Custom lines on tee signs",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Tee signs draw lines that fit the hole, and the hole editor lets you drag the backhand and forehand lines yourself."
-  },
-  {
-   "num": "R18",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "A party mode with power-ups",
-   "status": "ideas",
-   "version": "",
-   "note": "Party play styles are on the ideas list."
-  },
-  {
-   "num": "R19",
-   "at": "2026-12-03",
-   "type": "feature",
-   "title": "Create a disc",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R20",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Celebration animations for big moments",
-   "status": "received",
-   "version": "",
-   "note": "Golfers already react to their throws and scores. Picking your own reactions isn't in yet."
-  },
-  {
-   "num": "R21",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Country flags",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Pick an optional flag in Locker > Account, plus a free My flag sticker for your card. Names are up to 16 letters."
-  },
-  {
-   "num": "R22",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "More languages",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R23",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Playoffs for ties",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Only a tie for first plays off. The round's pay waits until it's decided, then everyone is paid by the final order."
-  },
-  {
-   "num": "R24",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "A mobile version",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R25",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Crossplay",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R26",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Steam for all online play",
-   "status": "built",
-   "version": "0.011.000",
-   "note": "Host a game and Join a game use Steam first; room codes are the backup."
-  },
-  {
-   "num": "R27",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "An accessory that slows disc wear",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R28",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "An accessory for more Birdie Bucks",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R29",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "An accessory for more XP",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R30",
-   "at": "2026-12-04",
-   "type": "other",
-   "title": "The menu golfer's arm bends oddly",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "The throwing arm no longer twists at the end of a throw."
-  },
-  {
-   "num": "R31",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "More ground skip on drives",
-   "status": "built",
-   "version": "0.009.003",
-   "note": "Skips now depend on the disc, how it lands and the ground. Skip aces are counted on your Stats page."
-  },
-  {
-   "num": "R32",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Lock skill points at some point",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R33",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "A run-up from the fairway",
-   "status": "received",
-   "version": "",
-   "note": "Throws from the tee and the fairway already get the same arm speed: the run-up is only how it looks."
-  },
-  {
-   "num": "R34",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Step buttons next to the throw types",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "You can step anywhere on the tee pad with the arrow keys, so step buttons weren't needed."
-  },
-  {
-   "num": "R35",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Build holes from real terrain data",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R36",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Glow discs that need a flashlight",
-   "status": "ideas",
-   "version": "",
-   "note": "Night rounds and glow discs are in. There is no flashlight yet."
-  },
-  {
-   "num": "R37",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "The same weather for everyone on a hole",
-   "status": "in_game",
-   "version": "",
-   "note": "Each hole has one wind for every golfer on the card, online too."
-  },
-  {
-   "num": "R38",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "Reset the disc and stance on a new hole",
-   "status": "built",
-   "version": "0.011.000",
-   "note": "Each hole starts with no disc in hand; later throws keep your last disc, and R resets your aim."
-  },
-  {
-   "num": "R40",
-   "at": "2026-12-04",
-   "type": "feature",
-   "title": "In-game tournaments",
-   "status": "ideas",
-   "version": "",
-   "note": "Scheduled events with a Birdie Bucks entry fee and prizes such as Birdie Bucks or prize discs."
-  },
-  {
-   "num": "R41",
-   "at": "2026-12-04",
-   "type": "other",
-   "title": "Putting too easy?",
-   "status": "built",
-   "version": "0.009.003",
-   "note": "Long putts are harder: a clean putt has a little spread, more from further out and in the wind."
-  },
-  {
-   "num": "R42",
-   "at": "2026-12-05",
-   "type": "disc",
-   "title": "Code-named discs",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R43",
-   "at": "2026-12-05",
-   "type": "other",
-   "title": "No pay when the host leaves mid-round",
-   "status": "built",
-   "version": "0.011.000",
-   "note": "A new host takes over, and holes you finished still pay."
-  },
-  {
-   "num": "R44",
-   "at": "2026-12-05",
-   "type": "other",
-   "title": "More realistic wind for each course and hole",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Every course has its own wind, and each hole is more or less sheltered by how it faces and what's around it."
-  },
-  {
-   "num": "R45",
-   "at": "2026-12-05",
-   "type": "feature",
-   "title": "Throw with your off hand in a round",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Off-hand throws: you can now use your other hand (less power, a smaller sweet spot)"
-  },
-  {
-   "num": "R46",
-   "at": "2026-12-05",
-   "type": "other",
-   "title": "The Looks card counted four rarity tiers, not five",
-   "status": "built",
-   "version": "",
-   "note": "Fixed on this site."
-  },
-  {
-   "num": "R47",
-   "at": "2026-12-05",
-   "type": "feature",
-   "title": "A simple eye color, with advanced options",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Colors are labeled and only the main ones show; a + button shows the rest."
-  },
-  {
-   "num": "R48",
-   "at": "2026-12-05",
-   "type": "feature",
-   "title": "See your line when throwing from inside or right by a tree",
-   "status": "in_game",
-   "version": "",
-   "note": "Trees between the camera and your golfer fade out of the way. Update to the latest build if they don’t."
-  },
-  {
-   "num": "R49",
-   "at": "2026-12-06",
-   "type": "other",
-   "title": "Discs clip leaves and trunks just outside the drawn tree",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "Discs hit trees as drawn."
-  },
-  {
-   "num": "R50",
-   "at": "2026-12-06",
-   "type": "other",
-   "title": "Skips that change with snow, water and winter ice",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "Discs skip on snow, skip and plane off water, and slide on ice."
-  },
-  {
-   "num": "R51",
-   "at": "2026-12-06",
-   "type": "other",
-   "title": "One wind for the round, turning with each hole's direction",
-   "status": "built",
-   "version": "0.009.004",
-   "note": "The round's wind turns with the way each hole faces, with small changes from hole to hole."
-  },
-  {
-   "num": "R52",
-   "at": "2026-12-08",
-   "type": "other",
-   "title": "Online: out of bounds sends a guest back to the tee",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "A guest's out-of-bounds throw is played from where it went out."
-  },
-  {
-   "num": "R53",
-   "at": "2026-12-08",
-   "type": "feature",
-   "title": "Timed timeouts online",
-   "status": "built",
-   "version": "0.011.000",
-   "note": "Call a 45-second timeout, one per 9 holes."
-  },
-  {
-   "num": "R54",
-   "at": "2026-12-08",
-   "type": "other",
-   "title": "Online: stuck at the end of a round",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "Everyone goes back to the lobby after a round."
-  },
-  {
-   "num": "R55",
-   "at": "2026-12-08",
-   "type": "feature",
-   "title": "Fade clouds when the camera is in them",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "Clouds fade see-through when the camera is in them."
-  },
-  {
-   "num": "R56",
-   "at": "2026-12-08",
-   "type": "feature",
-   "title": "A pause or timeout online",
-   "status": "built",
-   "version": "0.011.000",
-   "note": "Every golfer can call a 45-second timeout, one per 9 holes."
-  },
-  {
-   "num": "R57",
-   "at": "2026-12-08",
-   "type": "other",
-   "title": "Online: stuck on the final scores",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "Everyone goes back to the lobby after a round."
-  },
-  {
-   "num": "R58",
-   "at": "2026-12-08",
-   "type": "other",
-   "title": "Discs clip trees they seem to miss",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "Discs hit trees as drawn."
-  },
-  {
-   "num": "R59",
-   "at": "2026-12-08",
-   "type": "other",
-   "title": "Animated card poses don't play when a pack opens",
-   "status": "built",
-   "version": "0.010.000",
-   "note": "Animated poses play when a pack opens."
-  },
-  {
-   "num": "R60",
-   "at": "2026-12-08",
-   "type": "feature",
-   "title": "Tournaments against CPU golfers",
-   "status": "ideas",
-   "version": "",
-   "note": "Same as R40."
-  },
-  {
-   "num": "R61",
-   "at": "2026-12-08",
-   "type": "feature",
-   "title": "An overhead map of your throw",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R62",
-   "at": "2026-12-08",
-   "type": "feature",
-   "title": "Wildlife on the courses",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R63",
-   "at": "2026-12-10",
-   "type": "feature",
-   "title": "Effects for your golfer and disc trails",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R64",
-   "at": "2026-12-10",
-   "type": "feature",
-   "title": "Sell discs to friends online",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R65",
-   "at": "2026-12-13",
-   "type": "feature",
-   "title": "Show unlock progress where players can find it",
-   "status": "built",
-   "version": "0.012.007",
-   "note": "Locked items in the Pro Shop show a progress bar and count. Thanks to Caden for helping shape it."
-  },
-  {
-   "num": "R66",
-   "at": "2026-12-13",
-   "type": "feature",
-   "title": "Driving range in practice",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R67",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Courses in famous places",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R68",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Lessons on how discs fly and handle wind",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R69",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "The menu golfer holds your card's favorite disc",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R70",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Different throw styles and sounds",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R71",
-   "at": "2026-12-14",
-   "type": "other",
-   "title": "Warn when putting with a non-putter",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R72",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Restart round from the pause menu",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R73",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "An easier-to-see wind arrow",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R74",
-   "at": "2026-12-14",
-   "type": "other",
-   "title": "Show the golfer's level with leaderboard scores",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R75",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Link a real-life player account",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R76",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "A main menu that looks like the courses",
-   "status": "built",
-   "version": "0.012.044",
-   "note": "The main menu now shows a course-style scene."
-  },
-  {
-   "num": "R77",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Steam achievements",
-   "status": "received",
-   "version": "",
-   "note": "Coming with the full release."
-  },
-  {
-   "num": "R78",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Sign baskets you aced",
-   "status": "received",
-   "version": "",
-   "note": ""
-  },
-  {
-   "num": "R79",
-   "at": "2026-12-14",
-   "type": "feature",
-   "title": "Boosts while the disc is flying",
-   "status": "received",
-   "version": "",
-   "note": ""
-  }
- ]
+  "updated": "2026-12-15",
+  "requests": [
+    {
+      "num": "R1",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Used discs in the daily shop",
+      "status": "built",
+      "version": "0.008.004",
+      "note": "The Pro Shop's used bin, with Old Printing stamps you can only find used."
+    },
+    {
+      "num": "R2",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Quick chat online",
+      "status": "built",
+      "version": "0.009.003",
+      "note": "Press Y online to send one of 12 preset lines. You can mute a player or turn it off in Settings."
+    },
+    {
+      "num": "R3",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Special-order discs at a premium",
+      "status": "built",
+      "version": "0.008.004",
+      "note": "A Custom order button on every trophy, at 10 times the disc's price."
+    },
+    {
+      "num": "R4",
+      "at": "2026-12-03",
+      "type": "other",
+      "title": "Basket lights for glow rounds",
+      "status": "built",
+      "version": "0.011.000",
+      "note": "At night every basket is lit."
+    },
+    {
+      "num": "R5",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Easier-to-read flight lines in the shop",
+      "status": "built",
+      "version": "0.008.004",
+      "note": "The disc's own line is outlined, and a Compare button picks which of your bag's lines show."
+    },
+    {
+      "num": "R6",
+      "at": "2026-12-03",
+      "type": "other",
+      "title": "A no-wind option in practice",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "In practice, a wind you set stays from hole to hole (N rolls a new one), and a Perfect throw toggle sits in the wind panel."
+    },
+    {
+      "num": "R7",
+      "at": "2026-12-03",
+      "type": "other",
+      "title": "Are the stability ratings right?",
+      "status": "built",
+      "version": "0.008.004",
+      "note": "Discs whose turn and fade cancel out are now Stable. Eight discs changed."
+    },
+    {
+      "num": "R8",
+      "at": "2026-12-03",
+      "type": "other",
+      "title": "Moving on the tee pad",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "The arrow keys step you anywhere on the tee pad."
+    },
+    {
+      "num": "R9",
+      "at": "2026-12-03",
+      "type": "other",
+      "title": "Stepping out around a tree",
+      "status": "built",
+      "version": "0.008.005",
+      "note": "The arrow keys step out, and you pivot on your front foot."
+    },
+    {
+      "num": "R10",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Track long putts",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Records for your longest throw and longest putt made, on your golfer card too, plus each disc's longest throw."
+    },
+    {
+      "num": "R11",
+      "at": "2026-12-03",
+      "type": "other",
+      "title": "Show when wear changes a disc's numbers",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Worn numbers show in orange in the used bin and on the Tab line, with the printed ones in the tooltip."
+    },
+    {
+      "num": "R12",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Weather",
+      "status": "built",
+      "version": "0.011.000",
+      "note": "Pick the season, time of day and weather for a round."
+    },
+    {
+      "num": "R13",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Custom dyed discs",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "Dye blank discs in the dye studio: patterns, colors and 4 mini-games."
+    },
+    {
+      "num": "R14",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Take pictures in the game",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Photo mode (K). Photos also go into Steam's screenshot library, and you can set one as a course's picture in Locker > Progress > Stats."
+    },
+    {
+      "num": "R15",
+      "at": "2026-12-03",
+      "type": "other",
+      "title": "CPU golfers ignore mandos",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "CPU golfers play mandos and try other launch angles to get past up and down mandos; weaker ones sometimes miss one."
+    },
+    {
+      "num": "R16",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Custom disc markers",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Mini disc markers lie at your lie. Pick one under Bag > Marker; more are in the Pro Shop and a few are earned."
+    },
+    {
+      "num": "R17",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Custom lines on tee signs",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Tee signs draw lines that fit the hole, and the hole editor lets you drag the backhand and forehand lines yourself."
+    },
+    {
+      "num": "R18",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "A party mode with power-ups",
+      "status": "ideas",
+      "version": "",
+      "note": "Party play styles are on the ideas list."
+    },
+    {
+      "num": "R19",
+      "at": "2026-12-03",
+      "type": "feature",
+      "title": "Create a disc",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R20",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Celebration animations for big moments",
+      "status": "received",
+      "version": "",
+      "note": "Golfers already react to their throws and scores. Picking your own reactions isn't in yet."
+    },
+    {
+      "num": "R21",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Country flags",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Pick an optional flag in Locker > Account, plus a free My flag sticker for your card. Names are up to 16 letters."
+    },
+    {
+      "num": "R22",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "More languages",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R23",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Playoffs for ties",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Only a tie for first plays off. The round's pay waits until it's decided, then everyone is paid by the final order."
+    },
+    {
+      "num": "R24",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "A mobile version",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R25",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Crossplay",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R26",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Steam for all online play",
+      "status": "built",
+      "version": "0.011.000",
+      "note": "Host a game and Join a game use Steam first; room codes are the backup."
+    },
+    {
+      "num": "R27",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "An accessory that slows disc wear",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R28",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "An accessory for more Birdie Bucks",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R29",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "An accessory for more XP",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R30",
+      "at": "2026-12-04",
+      "type": "other",
+      "title": "The menu golfer's arm bends oddly",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "The throwing arm no longer twists at the end of a throw."
+    },
+    {
+      "num": "R31",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "More ground skip on drives",
+      "status": "built",
+      "version": "0.009.003",
+      "note": "Skips now depend on the disc, how it lands and the ground. Skip aces are counted on your Stats page."
+    },
+    {
+      "num": "R32",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Lock skill points at some point",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R33",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "A run-up from the fairway",
+      "status": "received",
+      "version": "",
+      "note": "Throws from the tee and the fairway already get the same arm speed: the run-up is only how it looks."
+    },
+    {
+      "num": "R34",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Step buttons next to the throw types",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "You can step anywhere on the tee pad with the arrow keys, so step buttons weren't needed."
+    },
+    {
+      "num": "R35",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Build holes from real terrain data",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R36",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Glow discs that need a flashlight",
+      "status": "ideas",
+      "version": "",
+      "note": "Night rounds and glow discs are in. There is no flashlight yet."
+    },
+    {
+      "num": "R37",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "The same weather for everyone on a hole",
+      "status": "in_game",
+      "version": "",
+      "note": "Each hole has one wind for every golfer on the card, online too."
+    },
+    {
+      "num": "R38",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "Reset the disc and stance on a new hole",
+      "status": "built",
+      "version": "0.011.000",
+      "note": "Each hole starts with no disc in hand; later throws keep your last disc, and R resets your aim."
+    },
+    {
+      "num": "R40",
+      "at": "2026-12-04",
+      "type": "feature",
+      "title": "In-game tournaments",
+      "status": "ideas",
+      "version": "",
+      "note": "Scheduled events with a Birdie Bucks entry fee and prizes such as Birdie Bucks or prize discs."
+    },
+    {
+      "num": "R41",
+      "at": "2026-12-04",
+      "type": "other",
+      "title": "Putting too easy?",
+      "status": "built",
+      "version": "0.009.003",
+      "note": "Long putts are harder: a clean putt has a little spread, more from further out and in the wind."
+    },
+    {
+      "num": "R42",
+      "at": "2026-12-05",
+      "type": "disc",
+      "title": "Code-named discs",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R43",
+      "at": "2026-12-05",
+      "type": "other",
+      "title": "No pay when the host leaves mid-round",
+      "status": "built",
+      "version": "0.011.000",
+      "note": "A new host takes over, and holes you finished still pay."
+    },
+    {
+      "num": "R44",
+      "at": "2026-12-05",
+      "type": "other",
+      "title": "More realistic wind for each course and hole",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Every course has its own wind, and each hole is more or less sheltered by how it faces and what's around it."
+    },
+    {
+      "num": "R45",
+      "at": "2026-12-05",
+      "type": "feature",
+      "title": "Throw with your off hand in a round",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Off-hand throws: you can now use your other hand (less power, a smaller sweet spot)"
+    },
+    {
+      "num": "R46",
+      "at": "2026-12-05",
+      "type": "other",
+      "title": "The Looks card counted four rarity tiers, not five",
+      "status": "built",
+      "version": "",
+      "note": "Fixed on this site."
+    },
+    {
+      "num": "R47",
+      "at": "2026-12-05",
+      "type": "feature",
+      "title": "A simple eye color, with advanced options",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Colors are labeled and only the main ones show; a + button shows the rest."
+    },
+    {
+      "num": "R48",
+      "at": "2026-12-05",
+      "type": "feature",
+      "title": "See your line when throwing from inside or right by a tree",
+      "status": "in_game",
+      "version": "",
+      "note": "Trees between the camera and your golfer fade out of the way. Update to the latest build if they don’t."
+    },
+    {
+      "num": "R49",
+      "at": "2026-12-06",
+      "type": "other",
+      "title": "Discs clip leaves and trunks just outside the drawn tree",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "Discs hit trees as drawn."
+    },
+    {
+      "num": "R50",
+      "at": "2026-12-06",
+      "type": "other",
+      "title": "Skips that change with snow, water and winter ice",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "Discs skip on snow, skip and plane off water, and slide on ice."
+    },
+    {
+      "num": "R51",
+      "at": "2026-12-06",
+      "type": "other",
+      "title": "One wind for the round, turning with each hole's direction",
+      "status": "built",
+      "version": "0.009.004",
+      "note": "The round's wind turns with the way each hole faces, with small changes from hole to hole."
+    },
+    {
+      "num": "R52",
+      "at": "2026-12-08",
+      "type": "other",
+      "title": "Online: out of bounds sends a guest back to the tee",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "A guest's out-of-bounds throw is played from where it went out."
+    },
+    {
+      "num": "R53",
+      "at": "2026-12-08",
+      "type": "feature",
+      "title": "Timed timeouts online",
+      "status": "built",
+      "version": "0.011.000",
+      "note": "Call a 45-second timeout, one per 9 holes."
+    },
+    {
+      "num": "R54",
+      "at": "2026-12-08",
+      "type": "other",
+      "title": "Online: stuck at the end of a round",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "Everyone goes back to the lobby after a round."
+    },
+    {
+      "num": "R55",
+      "at": "2026-12-08",
+      "type": "feature",
+      "title": "Fade clouds when the camera is in them",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "Clouds fade see-through when the camera is in them."
+    },
+    {
+      "num": "R56",
+      "at": "2026-12-08",
+      "type": "feature",
+      "title": "A pause or timeout online",
+      "status": "built",
+      "version": "0.011.000",
+      "note": "Every golfer can call a 45-second timeout, one per 9 holes."
+    },
+    {
+      "num": "R57",
+      "at": "2026-12-08",
+      "type": "other",
+      "title": "Online: stuck on the final scores",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "Everyone goes back to the lobby after a round."
+    },
+    {
+      "num": "R58",
+      "at": "2026-12-08",
+      "type": "other",
+      "title": "Discs clip trees they seem to miss",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "Discs hit trees as drawn."
+    },
+    {
+      "num": "R59",
+      "at": "2026-12-08",
+      "type": "other",
+      "title": "Animated card poses don't play when a pack opens",
+      "status": "built",
+      "version": "0.010.000",
+      "note": "Animated poses play when a pack opens."
+    },
+    {
+      "num": "R60",
+      "at": "2026-12-08",
+      "type": "feature",
+      "title": "Tournaments against CPU golfers",
+      "status": "ideas",
+      "version": "",
+      "note": "Same as R40."
+    },
+    {
+      "num": "R61",
+      "at": "2026-12-08",
+      "type": "feature",
+      "title": "An overhead map of your throw",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R62",
+      "at": "2026-12-08",
+      "type": "feature",
+      "title": "Wildlife on the courses",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R63",
+      "at": "2026-12-10",
+      "type": "feature",
+      "title": "Effects for your golfer and disc trails",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R64",
+      "at": "2026-12-10",
+      "type": "feature",
+      "title": "Sell discs to friends online",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R65",
+      "at": "2026-12-13",
+      "type": "feature",
+      "title": "Show unlock progress where players can find it",
+      "status": "built",
+      "version": "0.012.007",
+      "note": "Locked items in the Pro Shop show a progress bar and count. Thanks to Caden for helping shape it."
+    },
+    {
+      "num": "R66",
+      "at": "2026-12-13",
+      "type": "feature",
+      "title": "Driving range in practice",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R67",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Courses in famous places",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R68",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Lessons on how discs fly and handle wind",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R69",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "The menu golfer holds your card's favorite disc",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R70",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Different throw styles and sounds",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R71",
+      "at": "2026-12-14",
+      "type": "other",
+      "title": "Warn when putting with a non-putter",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R72",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Restart round from the pause menu",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R73",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "An easier-to-see wind arrow",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R74",
+      "at": "2026-12-14",
+      "type": "other",
+      "title": "Show the golfer's level with leaderboard scores",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R75",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Link a real-life player account",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R76",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "A main menu that looks like the courses",
+      "status": "built",
+      "version": "0.012.044",
+      "note": "The main menu now shows a course-style scene."
+    },
+    {
+      "num": "R77",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Steam achievements",
+      "status": "received",
+      "version": "",
+      "note": "Coming with the full release."
+    },
+    {
+      "num": "R78",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Sign baskets you aced",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R79",
+      "at": "2026-12-14",
+      "type": "feature",
+      "title": "Boosts while the disc is flying",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R80",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Play now button for course unlocks",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R81",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "More accessories: shoes, hand warmer, speaker",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R82",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Disc fishing mini-game",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R83",
+      "at": "2026-12-15",
+      "type": "other",
+      "title": "Free view remembers where you left it",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R84",
+      "at": "2026-12-15",
+      "type": "other",
+      "title": "See the basket and mark a target in free view",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R85",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "New looks for upgraded accessories",
+      "status": "received",
+      "version": "",
+      "note": ""
+    }
+  ]
 }
