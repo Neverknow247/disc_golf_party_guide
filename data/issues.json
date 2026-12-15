@@ -1,4 +1,12 @@
 {
- "updated": "2026-12-12",
- "issues": []
+ "updated": "2026-12-15",
+ "issues": [
+  {
+   "ref": "",
+   "area": "Starting the game",
+   "title": "Windows blocks the game: \"An Application Control policy has blocked this file\" (0x11C7)",
+   "about": "On some Windows 11 PCs, Steam shows this error and the game won't start. Windows' Smart App Control blocks it because the playtest build isn't digitally signed yet. Signing comes with the full release. On a work or school PC, the block comes from your organization, and only its IT team can allow the game.",
+   "workaround": "Open Windows Security > App & browser control > Smart App Control settings, pick Off, then start the game from Steam again. This turns it off for the whole PC. On an up-to-date Windows 11 you can turn it back on in the same place later. On older Windows 11, turning it back on means resetting Windows."
+  }
+ ]
 }
