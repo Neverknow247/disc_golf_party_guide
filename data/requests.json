@@ -573,9 +573,9 @@
    "at": "2026-12-13",
    "type": "feature",
    "title": "Show unlock progress where players can find it",
-   "status": "received",
-   "version": "",
-   "note": "Progress toward each unlock is on Locker > Progress, under Counters."
+   "status": "built",
+   "version": "0.012.007",
+   "note": "Locked items in the Pro Shop show a progress bar and count. Thanks to Caden for helping shape it."
   },
   {
    "num": "R66",
