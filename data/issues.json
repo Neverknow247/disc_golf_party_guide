@@ -7,6 +7,20 @@
    "title": "Windows blocks the game: \"An Application Control policy has blocked this file\" (0x11C7)",
    "about": "On some Windows 11 PCs, Steam shows this error and the game won't start. Windows' Smart App Control blocks it because the playtest build isn't digitally signed yet. Signing comes with the full release. On a work or school PC, the block comes from your organization, and only its IT team can allow the game.",
    "workaround": "Open Windows Security > App & browser control > Smart App Control settings, pick Off, then start the game from Steam again. This turns it off for the whole PC. On an up-to-date Windows 11 you can turn it back on in the same place later. On older Windows 11, turning it back on means resetting Windows."
+  },
+  {
+   "ref": "R95",
+   "area": "In a round",
+   "title": "A bush you stand in doesn't fade",
+   "about": "Trees between the camera and your golfer fade so you can see, but a bush your golfer stands in stays solid and can hide the golfer and the putt.",
+   "workaround": "Press V for the overhead view to see where you are, then line up from there."
+  },
+  {
+   "ref": "R99",
+   "area": "Sound",
+   "title": "The birdie jingle plays on the next hole",
+   "about": "The birdie, eagle or ace jingle plays a moment after the chains. If you go on to the next hole right away, it plays during the next hole's flyover instead.",
+   "workaround": "Wait a second after holing out before going on."
   }
  ]
 }

@@ -609,9 +609,9 @@
       "at": "2026-12-14",
       "type": "feature",
       "title": "The menu golfer holds your card's favorite disc",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.078",
+      "note": "Your golfer on the main menu holds your favorite disc."
     },
     {
       "num": "R70",
@@ -636,9 +636,9 @@
       "at": "2026-12-14",
       "type": "feature",
       "title": "Restart round from the pause menu",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.078",
+      "note": "Restart round is in the pause menu for solo rounds. The dropped round pays nothing."
     },
     {
       "num": "R73",
@@ -756,6 +756,132 @@
       "status": "received",
       "version": "",
       "note": ""
+    },
+    {
+      "num": "R86",
+      "at": "2026-12-15",
+      "type": "other",
+      "title": "Reset Ready when the host changes the weather",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R87",
+      "at": "2026-12-15",
+      "type": "other",
+      "title": "Dirt ground under trees and in thick woods",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R88",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Lobby backdrop that matches the course and weather",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R89",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Time of day and weather in course stats",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R90",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Ace run mode",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R91",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Baskets hanging from branches",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R92",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Show player cards in more places",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R93",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Hard tree hits that kick the disc further",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R94",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "An umbrella accessory",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R95",
+      "at": "2026-12-15",
+      "type": "other",
+      "title": "See through bushes when you stand in one",
+      "status": "received",
+      "version": "",
+      "note": "On the Known Issues page."
+    },
+    {
+      "num": "R96",
+      "at": "2026-12-15",
+      "type": "other",
+      "title": "Faster disc spin on hard throws",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R97",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Show rarity when opening rewards",
+      "status": "received",
+      "version": "",
+      "note": "Since 0.012.078 each card sparkles in its rarity's color as it flips."
+    },
+    {
+      "num": "R98",
+      "at": "2026-12-15",
+      "type": "feature",
+      "title": "Global stats and leaderboards",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R99",
+      "at": "2026-12-15",
+      "type": "other",
+      "title": "Birdie sound plays on the next hole",
+      "status": "received",
+      "version": "",
+      "note": "On the Known Issues page."
     }
   ]
 }

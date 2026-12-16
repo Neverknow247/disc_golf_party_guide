@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.044",
-  "generated": "2026-12-15T10:05:11Z",
+  "game_version": "0.012.078",
+  "generated": "2026-12-16T04:42:57Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -779,7 +779,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Hole 100 putts from outside the circle (33 ft or more) to unlock",
+      "unlock": "Hole 100 putts from outside the circle to unlock",
       "color": "#ee79f2",
       "img": "img/discs/moonbeam.png",
       "flight": [
@@ -981,7 +981,7 @@
       "starter": false,
       "guest": false,
       "for_sale": true,
-      "unlock": "Hole 50 putts from outside the circle (33 ft or more) to unlock",
+      "unlock": "Hole 50 putts from outside the circle to unlock",
       "color": "#f2ad3d",
       "img": "img/discs/lag_spike.png",
       "flight": [
@@ -10197,7 +10197,7 @@
       "starter": false,
       "guest": true,
       "for_sale": false,
-      "unlock": "A guest disc: in the Pro Shop on its guest days (Hole 10 putts from outside the circle (33 ft or more) to unlock)",
+      "unlock": "A guest disc: in the Pro Shop on its guest days (Hole 10 putts from outside the circle to unlock)",
       "color": "#799cf2",
       "img": "img/discs/cornerstone.png",
       "flight": [
@@ -12192,7 +12192,9 @@
       "Reprint Run",
       "Alpha",
       "MK2",
-      "LE1"
+      "LE1",
+      "Sir Fallen",
+      "Phoenixheart"
     ],
     "colors": [
       {
@@ -14480,7 +14482,7 @@
     {
       "id": "ace",
       "name": "Chain Reaction",
-      "how": "An ace (each mold's first ace gives a gold copy of it)",
+      "how": "An ace",
       "gives": [],
       "rewards": []
     },
@@ -14702,7 +14704,7 @@
     {
       "id": "albatross",
       "name": "Albatross",
-      "how": "Make an albatross (three under on a hole)",
+      "how": "Three under par on a hole",
       "tier": "Master",
       "tier_color": "#ffb840",
       "rewards": [
@@ -14860,6 +14862,20 @@
         "name": "Hyzer or anhyzer: right side down",
         "keys": [
           "E"
+        ]
+      },
+      {
+        "id": "nose_up",
+        "name": "Nose up",
+        "keys": [
+          "U"
+        ]
+      },
+      {
+        "id": "nose_down",
+        "name": "Nose down",
+        "keys": [
+          "J"
         ]
       },
       {
@@ -15104,13 +15120,13 @@
         "id": "tomahawk",
         "name": "Hammer",
         "putt": false,
-        "about": "overhead, forehand grip - rolls over and dives, finishing left (RH)"
+        "about": "overhead, forehand grip - rolls over and dives, finishing left for a righty"
       },
       {
         "id": "thumber",
         "name": "Thumber",
         "putt": false,
-        "about": "overhead, thumb grip - rolls over and dives, finishing right (RH)"
+        "about": "overhead, thumb grip - rolls over and dives, finishing right for a righty"
       },
       {
         "id": "scoober",
@@ -15122,7 +15138,7 @@
         "id": "putt",
         "name": "Putt",
         "putt": true,
-        "about": "staggered stance, a blend of spin and push (up to 55 ft)"
+        "about": "staggered stance, a blend of spin and push, good to 55 ft"
       },
       {
         "id": "spin_putt",
@@ -15180,15 +15196,110 @@
     "max_wind": "12 mph",
     "lessons": [
       "Aim",
-      "Power and the throw",
-      "The bag",
-      "Hyzer and launch angle",
-      "Forehand",
-      "Wind and the map",
+      "Power",
+      "Throw",
+      "Your bag",
+      "Curve",
+      "Curve the other way",
+      "Wind",
       "Putting"
-    ]
+    ],
+    "lesson_steps": 9
   },
   "whats_new": [
+    {
+      "version": "0.012.078",
+      "date": "2026-12-15",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Nose up and down: hold U or J to tip the disc's nose before you throw. Nose down cuts through a headwind.",
+              "request": false
+            },
+            {
+              "text": "Opening rewards: tear the pack open and flip each card. Rarer cards sparkle.",
+              "request": false
+            },
+            {
+              "text": "Own Sir Fallen? You get a blue Jinx disc. Own the Phoenixheart DLC too? A red Jinx as well.",
+              "request": false
+            },
+            {
+              "text": "Restart round in the pause menu for solo rounds. Same setup, new wind. The dropped round pays nothing.",
+              "request": true
+            },
+            {
+              "text": "A shorter, clearer How to play lesson: aim, power, Q and E curves, wind and putting.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Skills: higher skill levels cost more points, and later golfer levels give more points.",
+              "request": false
+            },
+            {
+              "text": "Your golfer on the main menu holds your favorite disc.",
+              "request": true
+            },
+            {
+              "text": "CPU golfers throw nose down into a headwind. Better golfers tip it more.",
+              "request": false
+            },
+            {
+              "text": "A badly timed big throw can come off nose up.",
+              "request": false
+            },
+            {
+              "text": "Fuller chains, and the flag pole and flag now get in a disc's way.",
+              "request": false
+            },
+            {
+              "text": "Discs leave a speed streak in flight, and you can see wind streaks when it's windy.",
+              "request": false
+            },
+            {
+              "text": "Scorecards in a round put the leader on top.",
+              "request": false
+            },
+            {
+              "text": "The Play page leaderboard updates after you post a score.",
+              "request": false
+            },
+            {
+              "text": "Volume sliders click softly as you drag them.",
+              "request": false
+            },
+            {
+              "text": "Menus and the first hole load more smoothly. The first launch of a new version loads shaders once, with a progress bar.",
+              "request": false
+            },
+            {
+              "text": "Shorter, cleaner text across the menus.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Online lobby: name cards no longer cover golfers' heads or tall hats.",
+              "request": false
+            },
+            {
+              "text": "Dye studio: the Pattern step fits without shrinking the panel.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.044",
       "date": "2026-12-15",
@@ -16650,7 +16761,77 @@
       "start": 9,
       "max": 22,
       "all_first": 10,
-      "peak": 25
+      "peak": 25,
+      "costs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5,
+        8
+      ],
+      "level_points": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        65,
+        68,
+        71,
+        74,
+        77,
+        81,
+        85,
+        90
+      ],
+      "challenge_max": 20,
+      "cap": 110
     },
     "bags": [
       {
@@ -17278,7 +17459,7 @@
           3,
           3
         ],
-        "goal": "Finish 18 holes with only your dyed discs in the bag (6 or more)"
+        "goal": "Finish 18 holes with only dyed discs in your bag, 6 or more"
       }
     ],
     "styles": [

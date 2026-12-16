@@ -1538,7 +1538,7 @@
     var sections = [
       ["basics", "The basics", [
         p("Each hole starts on the tee pad. Get your disc into the basket's chains in as few throws as you can: every throw is a stroke, and out of bounds, water and missed mandos each add one more. Lowest total for the round wins."),
-        p("New to the game? The tutorial teaches it in seven short lessons: ", (Array.isArray(ht.lessons) ? ht.lessons : []).join(", "), ". Practice mode is the place to try things with no score kept.")]],
+        p("New to the game? How to play teaches it in ", String(ht.lesson_steps || (Array.isArray(ht.lessons) ? ht.lessons.length : "")), " short steps: ", (Array.isArray(ht.lessons) ? ht.lessons : []).join(", "), ". Practice mode is the place to try things with no score kept.")]],
       ["throw", "Aim and throw", [
         h("ol", { class: "steps" },
           li(h("strong", { text: "Aim. " }), "Hold ", k("aim"), " and drag left or right, or hold ", k("aim_left"), " / ", k("aim_right"), ". ", k("reset_aim"), " aims back at the basket."),
@@ -1549,6 +1549,9 @@
       ["angle", "Hyzer, anhyzer and launch angle", [
         p("Hold ", k("hyzer"), " to tilt the disc to hyzer, and ", k("anhyzer"), " for anhyzer. For a right-handed backhand, hyzer curves left and anhyzer curves right; a forehand does the opposite."),
         p("Launch angle is how high the throw starts: hold ", k("aim"), " and drag up or down, or hold ", k("loft_up"), " / ", k("loft_down"), ". Throw higher to clear a bush, lower to stay under branches.")]],
+      ["nose", "Nose up and nose down", [
+        p("Hold ", k("nose_up"), " to tip the disc's nose up, and ", k("nose_down"), " to tip it down. It works on backhands, forehands, kneeling throws and putts."),
+        p("Nose down: low and fast, good into a headwind. Nose up: high and soft, fades early, comes up short. Works on putts too, just less.")]],
       ["types", "Throws and putts", [
         h("figure", { class: "flight-art" },
           h("span", { class: "flight-line", "aria-hidden": "true" }),
@@ -1564,8 +1567,8 @@
           return [h("dt", { text: str(t.name, "") }), h("dd", { text: cap(str(t.about, "")) })];
         }))]],
       ["putting", "Putting", [
-        p("Close to the basket the game switches to your last putting stance. Roll the wheel until the band on the power bar turns green: those are the powers that drop it in the chains on your line. Then press ", k("throw"), " to start and ", k("throw"), " again while the needle is in the green."),
-        p("The green release zone is narrower the further out you are. Your Accuracy skill, and putting with a putter, widen it. Let go before or after it and the putt misses, by more the further you are from the green. The putting circle reaches ", circle, " from the basket, and the jump putt is only allowed outside it.")]],
+        p("Close to the basket the game switches to your last putting stance. Roll the wheel until the band on the power bar turns green: those are the powers that drop it in the chains on your line. Then press ", k("throw"), " to start and ", k("throw"), " again while the needle is in the yellow."),
+        p("The yellow release spot is narrower the further out you are. Your Accuracy skill, and putting with a putter, widen it. Let go before or after it and the putt misses, by more the further you are from the green. The putting circle reaches ", circle, " from the basket, and the jump putt is only allowed outside it.")]],
       ["stepping", "Stepping out and the tee pad", [
         p(k("step_left"), " / ", k("step_right"), " step you out to the left or right of your lie: press again to go further (up to ", stepOut, "), the other way to come back. Your front foot stays planted behind your marker and you pivot round it, so you can throw round a tree that's right in front of you."),
         p("On the tee pad you can move across it, and ", k("step_forward"), " / ", k("step_back"), " move you forward to the front edge or back along it.")]],
