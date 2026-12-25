@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.134",
-  "generated": "2026-12-25T05:50:47Z",
+  "game_version": "0.012.148",
+  "generated": "2026-12-25T22:53:53Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -20651,6 +20651,13 @@
         "id": "controls",
         "name": "Controls card",
         "keys": [
+          "F3"
+        ]
+      },
+      {
+        "id": "feedback",
+        "name": "Feedback",
+        "keys": [
           "F1"
         ]
       },
@@ -20761,6 +20768,178 @@
         ]
       }
     ],
+    "pad": {
+      "throw": [
+        [
+          "A"
+        ]
+      ],
+      "cancel": [
+        [
+          "B"
+        ]
+      ],
+      "aim_left": [
+        [
+          "LS Left"
+        ]
+      ],
+      "aim_right": [
+        [
+          "LS Right"
+        ]
+      ],
+      "loft_up": [
+        [
+          "LS Up"
+        ]
+      ],
+      "loft_down": [
+        [
+          "LS Down"
+        ]
+      ],
+      "look_left": [
+        [
+          "RS Left"
+        ]
+      ],
+      "look_right": [
+        [
+          "RS Right"
+        ]
+      ],
+      "look_up": [
+        [
+          "RS Up"
+        ]
+      ],
+      "look_down": [
+        [
+          "RS Down"
+        ]
+      ],
+      "power_down": [
+        [
+          "RS Down"
+        ]
+      ],
+      "power_up": [
+        [
+          "RS Up"
+        ]
+      ],
+      "hyzer": [
+        [
+          "RS Left"
+        ]
+      ],
+      "anhyzer": [
+        [
+          "RS Right"
+        ]
+      ],
+      "zoom_out": [
+        [
+          "LB"
+        ]
+      ],
+      "zoom_in": [
+        [
+          "RB"
+        ]
+      ],
+      "nose_up": [
+        [
+          "Up"
+        ]
+      ],
+      "nose_down": [
+        [
+          "Down"
+        ]
+      ],
+      "disc_prev": [
+        [
+          "LT"
+        ]
+      ],
+      "disc_next": [
+        [
+          "RT"
+        ]
+      ],
+      "rangefinder": [
+        [
+          "Y"
+        ]
+      ],
+      "throw_type": [
+        [
+          "X"
+        ]
+      ],
+      "throw_prev": [
+        [
+          "Left"
+        ]
+      ],
+      "throw_next": [
+        [
+          "Right"
+        ]
+      ],
+      "step_left": [
+        [
+          "LB"
+        ],
+        [
+          "Y",
+          "Left"
+        ]
+      ],
+      "step_right": [
+        [
+          "RB"
+        ],
+        [
+          "Y",
+          "Right"
+        ]
+      ],
+      "step_forward": [
+        [
+          "Y",
+          "Up"
+        ]
+      ],
+      "step_back": [
+        [
+          "Y",
+          "Down"
+        ]
+      ],
+      "first_person": [
+        [
+          "L3"
+        ]
+      ],
+      "overhead": [
+        [
+          "R3"
+        ]
+      ],
+      "shot_menu": [
+        [
+          "View"
+        ]
+      ],
+      "pause": [
+        [
+          "Menu"
+        ]
+      ]
+    },
     "throws": [
       {
         "id": "backhand",
@@ -20782,7 +20961,7 @@
       },
       {
         "id": "tomahawk",
-        "name": "Hammer",
+        "name": "Tomahawk",
         "putt": false,
         "about": "overhead, forehand grip - rolls over and dives, finishing left for a righty"
       },
@@ -20871,6 +21050,71 @@
     "lesson_steps": 9
   },
   "whats_new": [
+    {
+      "version": "0.012.148",
+      "date": "2026-12-25",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Hyzer flips: throw a disc faster than its speed and it turns over, so you can flip one up from a hyzer angle.",
+              "request": false
+            },
+            {
+              "text": "Play the whole game with a controller: menus, throwing and putting. Change the buttons in Settings.",
+              "request": false
+            },
+            {
+              "text": "Press F1 anywhere to send feedback or report a bug.",
+              "request": false
+            },
+            {
+              "text": "A Discord button on the main menu.",
+              "request": false
+            },
+            {
+              "text": "Loading screens show pictures of the course you're about to play.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "The power bar grows as you add Power. The top is always your full throw, and the lines show what each disc speed needs.",
+              "request": false
+            },
+            {
+              "text": "The power bar fades out after a throw, and stays hidden on a gimme.",
+              "request": false
+            },
+            {
+              "text": "The controls card is on F3 now.",
+              "request": false
+            },
+            {
+              "text": "The Hammer throw is now called Tomahawk. You can change the name back in Settings.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "Scrolling to set your power moves the mark the same amount anywhere on the bar.",
+              "request": false
+            },
+            {
+              "text": "The rangefinder matches the new disc flight.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.134",
       "date": "2026-12-24",

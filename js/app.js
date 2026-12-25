@@ -1247,7 +1247,7 @@
       box,
       h("section", { class: "panel issue-report" },
         h("h2", { text: "Found a bug?" }),
-        h("p", {}, "Send it from the ", h("a", { href: "#/ask", text: "Send a Request page" }),
+        h("p", {}, "Press F1 in the game, or send it from the ", h("a", { href: "#/ask", text: "Send a Request page" }),
           " with the type Other. Say what you were doing, what happened and what you expected, and which hole or menu it was on. The game version is sent with it."),
         h("p", {}, "Fixed bugs are listed under Fixed on the ", h("a", { href: "#/whatsnew", text: "What's New page" }), "."))
     ];
@@ -1536,6 +1536,49 @@
 
   /* --- how to play --- */
 
+  // The controller table's lines: [what it does, action, action...] (the
+  // buttons come from guide.json "howto.pad").
+  var PAD_ROWS = [
+    ["Aim, and launch angle", "aim_stick"],
+    ["Start the meter, again to throw", "throw"],
+    ["Set your power", "power_up", "power_down"],
+    ["Hyzer or anhyzer", "hyzer", "anhyzer"],
+    ["Nose up or down", "nose_up", "nose_down"],
+    ["Step out left or right", "step_left", "step_right"],
+    ["Tee pad: forward or back", "step_forward", "step_back"],
+    ["Slower or faster disc", "disc_prev", "disc_next"],
+    ["Switch between throws and putts", "throw_type"],
+    ["Next throw or putt", "throw_prev", "throw_next"],
+    ["Rangefinder", "rangefinder"],
+    ["First person", "first_person"],
+    ["Overhead view", "overhead"],
+    ["Shot menu (hold: scorecard)", "shot_menu"],
+    ["Back", "cancel"],
+    ["Pause", "pause"]
+  ];
+  var PAD_NAMES = {
+    all: { LS: "Left stick", L3: "Press left stick", R3: "Press right stick", Up: "D-pad up", Down: "D-pad down", Left: "D-pad left", Right: "D-pad right",
+      "RS Up": "Right stick up", "RS Down": "Right stick down", "RS Left": "Right stick left", "RS Right": "Right stick right" },
+    xbox: {},
+    playstation: { A: "Cross", B: "Circle", X: "Square", Y: "Triangle", LB: "L1", RB: "R1", LT: "L2", RT: "R2", View: "Create", Menu: "Options" },
+    switch: { A: "B", B: "A", X: "Y", Y: "X", LB: "L", RB: "R", LT: "ZL", RT: "ZR", View: "-", Menu: "+" }
+  };
+  // The buttons of `actions` on controller `set` as <kbd>s, each action's
+  // first one ("Y + D-pad up" for two held together).
+  function padKeys(pad, actions, set) {
+    var out = [];
+    actions.forEach(function (a) {
+      var b = a === "aim_stick" ? ["LS"] : ((pad[a] || [])[0] || []);
+      if (!b.length) return;
+      if (out.length) out.push(" / ");
+      b.forEach(function (t, j) {
+        if (j) out.push(" + ");
+        out.push(h("kbd", { text: PAD_NAMES[set][t] || PAD_NAMES.all[t] || t }));
+      });
+    });
+    return h("span", { class: "keys" }, out);
+  }
+
   // The keys and numbers come from the game (guide.json "howto"); the words
   // around them are written here.
   function renderHowTo() {
@@ -1568,9 +1611,9 @@
       ["throw", "Aim and throw", [
         h("ol", { class: "steps" },
           li(h("strong", { text: "Aim. " }), "Hold ", k("aim"), " and drag left or right, or hold ", k("aim_left"), " / ", k("aim_right"), ". ", k("reset_aim"), " aims back at the basket."),
-          li(h("strong", { text: "Set your power. " }), "Roll the mouse wheel, or hold ", k("power_down"), " / ", k("power_up"), ". The power meter is painted with the ground each power lands on (green is inside the putting circle, blue is water, stripes are out of bounds), and a little basket marks the power that reaches the pin in calm air."),
+          li(h("strong", { text: "Set your power. " }), "Roll the mouse wheel, or hold ", k("power_down"), " / ", k("power_up"), ". The power meter is painted with the ground each power lands on (green is inside the putting circle, blue is water, stripes are out of bounds), and a little basket marks the power that reaches the pin in calm air. The top of the bar is your own full throw, and the bar gets taller as you raise Power. The lines on it show the power each disc speed needs."),
           li(h("strong", { text: "Throw. " }), "Press ", k("throw"), " to start the meter, and again to let go. Stop the needle inside the yellow release range (the sweet spot) and the disc flies the line you see. Outside it, the throw goes wild: the further out, the worse. Softer throws have a wider yellow range.")),
-        p("The white notch on the power bar is the disc's own sweet spot: thrown there, it flies true to its flight numbers. Softer, it fades sooner; harder, it turns more. Faster discs need more arm: if you can't throw a disc that fast yet, its notch doesn't show, so pick a slower disc or put points in Power."),
+        p("The white notch on the power bar is the disc's own sweet spot: thrown there, it flies true to its flight numbers. Softer, it fades sooner; harder, it turns more. Faster discs need more arm: if you can't throw a disc that fast yet, its notch isn't on your bar, so pick a slower disc or put points in Power."),
         p("Hold ", k("fine"), " for fine control of the mouse, the wheel and the keys.")]],
       ["angle", "Hyzer, anhyzer and launch angle", [
         p("Hold ", k("hyzer"), " to tilt the disc to hyzer, and ", k("anhyzer"), " for anhyzer. For a right-handed backhand, hyzer curves left and anhyzer curves right; a forehand does the opposite."),
@@ -1588,6 +1631,7 @@
             : "The standard throw. A right-hander's backhand spins clockwise: it turns right, then fades left.";
           return [h("dt", { text: str(t.name, "") }), h("dd", { text: cap(str(t.about, dflt)).replace(/\(RH\)/g, "(right-handed)") })];
         })),
+        p("The Tomahawk is also called a Hammer. Pick the name you like in Settings, under Gameplay, Throw name."),
         h("h3", { text: "Putts" }),
         h("dl", { class: "throw-list" }, throws.filter(function (t) { return t.putt; }).map(function (t) {
           return [h("dt", { text: str(t.name, "") }), h("dd", { text: cap(str(t.about, "")) })];
@@ -1624,6 +1668,7 @@
           li(k("controls"), ": the controls card with every key."),
           li(k("hud_mode"), ": tap for the disc's details, hold for the scorecard."),
           li(k("map"), " hole map, ", k("rangefinder"), " rangefinder (if you carry one; at level 2 it also shows what the distance plays like uphill or downhill, at level 3 with the wind too), ", k("contours"), " contour lines, ", k("overhead"), " overhead view, ", k("free_view"), " free view (fly the camera around)."),
+          li(k("feedback"), ": send feedback or report a bug, anywhere in the game. It's on the main menu too."),
           li(k("first_person"), " first person for any throw (putts always are)."),
           li("Hold the right mouse button to look around before a throw (it snaps back when you let go); after the throw, hold it to orbit."),
           li("Codes and gifts wait in Locker > Account > Open rewards."))]],
@@ -1639,8 +1684,16 @@
           h("tbody", {}, keys.filter(function (x) { return !/^disc_[0-9]$/.test(x.id) || x.id === "disc_1"; }).map(function (x) {
             var label = x.id === "disc_1" ? "Discs 1-9" : str(x.name, x.id);
             return h("tr", {}, h("th", { scope: "row", text: label }), h("td", {}, x.id === "disc_1" ? h("kbd", { text: "1-9" }) : k(x.id)));
-          })))]]
-    ];
+          })))]],
+      ht.pad ? ["controller", "Controller", [
+        p("The whole game works with a controller: menus, throwing and typing. The game shows your controller's own buttons as soon as you use it. These are the defaults; change them in Settings, under Controls."),
+        h("div", { class: "table-scroll" }, h("table", { class: "keys-table" },
+          h("thead", {}, h("tr", {}, ["", "Xbox", "PlayStation", "Switch"].map(function (t) { return h("th", { scope: "col", text: t }); }))),
+          h("tbody", {}, PAD_ROWS.map(function (r) {
+            return h("tr", {}, h("th", { scope: "row", text: r[0] }), ["xbox", "playstation", "switch"].map(function (set) { return h("td", {}, padKeys(ht.pad, r.slice(1), set)); }));
+          })))),
+        p("The Steam Deck uses the Xbox buttons, with L1, R1, L2 and R2 for the bumpers and triggers. The shot menu has the rest: reset the aim, hole map, free view, photo mode, contour lines, help, the controls card, quick chat, timeout and the practice tools.")]] : null
+    ].filter(Boolean);
 
     return [
       pageHead("How to Play", "Aiming, throwing, putting, wind and the rules, with the game's own keys and numbers."),

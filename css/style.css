@@ -653,6 +653,7 @@ html { scroll-padding-top: calc(var(--header-h, 72px) + 16px); }
   .rooms { width: 100%; }
   .rooms .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; }
   .layout { flex-direction: column; gap: 0; }
+  .layout > main { width: 100%; }
   .rail { position: static; flex: none; width: 100%; max-height: none; margin-top: 16px; padding: 8px; }
   .rail-title { display: none; }
   .rail-list { flex-direction: row; overflow-x: auto; }
