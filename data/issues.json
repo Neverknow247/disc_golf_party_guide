@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-24",
  "issues": [
   {
    "ref": "",
@@ -21,6 +21,13 @@
    "title": "The birdie jingle plays on the next hole",
    "about": "The birdie, eagle or ace jingle plays a moment after the chains. If you go on to the next hole right away, it plays during the next hole's flyover instead.",
    "workaround": "Wait a second after holing out before going on."
+  },
+  {
+   "ref": "R109",
+   "area": "In a round",
+   "title": "A disc can sink into a mound",
+   "about": "When a disc stops at the foot of a hill or mound, the ground can be drawn a little higher than where the disc lies, so part or all of it is hidden. Your next throw isn't affected.",
+   "workaround": "Carry on with your next throw: it plays from the right spot."
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-24",
   "requests": [
     {
       "num": "R1",
@@ -240,18 +240,18 @@
       "at": "2026-12-04",
       "type": "feature",
       "title": "An accessory that slows disc wear",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.134",
+      "note": "The Disc sleeve: your discs wear 15% slower, up to 35% at level 3."
     },
     {
       "num": "R28",
       "at": "2026-12-04",
       "type": "feature",
       "title": "An accessory for more Birdie Bucks",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.134",
+      "note": "The Sponsor patch: 5% more Birdie Bucks from rounds, up to 15% at level 3."
     },
     {
       "num": "R29",
@@ -260,7 +260,7 @@
       "title": "An accessory for more XP",
       "status": "received",
       "version": "",
-      "note": ""
+      "note": "The Scorecard pencil is listed as Coming soon."
     },
     {
       "num": "R30",
@@ -645,18 +645,18 @@
       "at": "2026-12-14",
       "type": "feature",
       "title": "An easier-to-see wind arrow",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.134",
+      "note": "The wind arrow has a dark circle behind it."
     },
     {
       "num": "R74",
       "at": "2026-12-14",
       "type": "other",
       "title": "Show the golfer's level with leaderboard scores",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.134",
+      "note": "Each golfer's level shows next to their score. Scores from before this build show none."
     },
     {
       "num": "R75",
@@ -861,9 +861,9 @@
       "at": "2026-12-15",
       "type": "feature",
       "title": "Show rarity when opening rewards",
-      "status": "received",
-      "version": "",
-      "note": "Since 0.012.078 each card sparkles in its rarity's color as it flips."
+      "status": "built",
+      "version": "0.012.078",
+      "note": "A disc's reward card shows its rarity's name and color."
     },
     {
       "num": "R98",
@@ -882,6 +882,195 @@
       "status": "received",
       "version": "",
       "note": "On the Known Issues page."
+    },
+    {
+      "num": "R100",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Sort accessories into types, with bag pockets for each type",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R101",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "A control grip: less power, easier release",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R102",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Lose power when you step out to throw",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R103",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Get better at each throw type by using it",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R104",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "More controls you can click on the throw panel",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R105",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "A speed golf mode with a throw timer",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R106",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Tell me when someone beats my record",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R107",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Better sounds for chains, metal and trees",
+      "status": "received",
+      "version": "",
+      "note": "Chains, metal and tree hits each have their own sounds now."
+    },
+    {
+      "num": "R108",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Discs that look worn",
+      "status": "received",
+      "version": "",
+      "note": "Wear already changes how a disc flies. It doesn't show on the disc yet."
+    },
+    {
+      "num": "R109",
+      "at": "2026-12-16",
+      "type": "other",
+      "title": "Discs sink into mounds",
+      "status": "received",
+      "version": "",
+      "note": "On the Known Issues page."
+    },
+    {
+      "num": "R110",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "See the back of your card bigger",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R111",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Flight numbers when picking your card's disc",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R112",
+      "at": "2026-12-16",
+      "type": "other",
+      "title": "Keep the same wind on Restart round",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R113",
+      "at": "2026-12-16",
+      "type": "other",
+      "title": "Line up the camera with the disc on forehands",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R114",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Throwing form that improves with your golfer",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R115",
+      "at": "2026-12-16",
+      "type": "feature",
+      "title": "Mark a tree to aim at from the tee",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R116",
+      "at": "2026-12-17",
+      "type": "feature",
+      "title": "Unlock pieces for the hole editor",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R117",
+      "at": "2026-12-17",
+      "type": "feature",
+      "title": "A power meter effect on a perfect throw",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R118",
+      "at": "2026-12-17",
+      "type": "feature",
+      "title": "Better looking putting meters",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R119",
+      "at": "2026-12-17",
+      "type": "feature",
+      "title": "Knock down trees with hard throws",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R120",
+      "at": "2026-12-19",
+      "type": "feature",
+      "title": "A mini-game while you wait in the lobby",
+      "status": "received",
+      "version": "",
+      "note": ""
     }
   ]
 }

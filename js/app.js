@@ -1255,6 +1255,30 @@
 
   /* --- progression --- */
 
+  // Runs of equal numbers in `list` (level 1 first): [{from, to, v}].
+  function runs(list) {
+    var out = [];
+    list.forEach(function (v, i) {
+      var last = out[out.length - 1];
+      if (last && last.v === v) last.to = i + 1; else out.push({ from: i + 1, to: i + 1, v: v });
+    });
+    return out;
+  }
+  // What each skill level costs, in words.
+  function costWords(costs) {
+    return runs(costs).map(function (r) {
+      return (r.from === r.to ? "level " + r.from : "levels " + r.from + " to " + r.to) + " cost" + (r.from === r.to ? "s " : " ") + r.v + (r.from === r.to ? "" : " each");
+    }).join(", ");
+  }
+  // The skill points the golfer's levels give, in words (`total`: the points
+  // in all at each level, level 1 first).
+  function pointsWords(total) {
+    if (!Array.isArray(total) || total.length < 3) return "";
+    var gain = total.slice(1).map(function (v, i) { return v - total[i]; });
+    var top = total.length, first = runs(gain)[0];
+    return "Each level up to " + (first.to + 1) + " gives " + plural(first.v, "more", "more") + ", and later levels give up to " + Math.max.apply(null, gain) + ", for " + total[top - 1] + " in all at Level " + top + ".";
+  }
+
   // What a round pays, XP and levels, skills, bags and accessories: the
   // numbers come from the game (guide.json "progression").
   function renderProgression() {
@@ -1272,6 +1296,7 @@
     var courseName = function (id) { var c = courseById(id); return c ? c.name : id; };
     var lm = M.level_mult || {}, cpu = M.cpu_beaten || {};
     var LV = ["Beginner", "Amateur", "Veteran", "Pro"];
+    var cpuPay = Object.keys(cpu).reduce(function (m, k) { return Math.max(m, Number(cpu[k]) || 0); }, 0);
     var levels = Array.isArray(X.levels) ? X.levels : [];
     var at = function (lv) { for (var i = 0; i < levels.length; i++) if (levels[i].level === lv) return levels[i]; return null; };
     var gl = Array.isArray(P.gear_levels) ? P.gear_levels : [];
@@ -1291,16 +1316,14 @@
         })),
         h("h3", { text: "On top" }),
         h("ul", {},
-          h("li", { text: "Each CPU golfer you beat (a lower total) in a round of " + (M.cpu_min_holes || 9) + " holes or more: " +
-            LV.filter(function (k) { return cpu[k] != null; }).map(function (k) { return k + " " + n(cpu[k]); }).join(", ") +
-            ". A 9-hole round pays half of that, " + (M.cpu_full_holes || 18) + " holes the full amount." }),
-          h("li", { text: "Winning an online round (a lower total than everyone else): " + bb(M.online_win) + " for each golfer you beat, scaled the same way. A tie wins nothing." }),
+          h("li", { text: "Beating a CPU golfer (a lower total): " + bb(cpuPay) + " each for " + (M.cpu_full_holes || 18) + " holes, half of that for 9. Rounds under " + (M.cpu_min_holes || 9) + " holes pay nothing for it. A tie pays half." }),
+          h("li", { text: "Winning an online round (a lower total than everyone else): " + bb(M.online_win) + " for each golfer you beat, scaled the same way. Tie for first and each golfer you tied with pays half." }),
           Array.isArray(M.first_finish) && M.first_finish.length ? h("li", { text: "The first time you finish each layout, a one-time bonus. The full courses pay " +
             M.first_finish.map(function (f) { return courseName(f.course) + " " + n(f.bb); }).join(", ") + "." }) : null,
           h("li", { text: "Finishing the tutorial (not skipping it): " + bb(M.lesson) + ", once." }),
           h("li", { text: "A course of your own (or an official hole you edited) pays a flat " + bb(M.custom_per_hole) + " per hole, for up to " + (M.custom_max_holes || 18) + " holes, and nothing else." }))]],
       ["xp", "XP and levels", [
-        h("p", { text: "XP comes from the same finished rounds that pay " + cur + ", on the game's own courses only. Each level after the first gives you a skill point. Your level goes online with your golfer, so others see it." }),
+        h("p", { text: "XP comes from the same finished rounds that pay " + cur + ", on the game's own courses only. Each new level gives you skill points. Your level goes online with your golfer, and shows next to your scores on the leaderboards." }),
         table([row("Every hole played", n(X.per_hole) + " XP"), row("Bogey", "+" + n(X.bogey) + " XP"), row("Par", "+" + n(X.par) + " XP"),
           row("Birdie", "+" + n(X.birdie) + " XP"), row("Eagle or better", "+" + n(X.eagle) + " XP"),
           row("Ace", "+" + n(X.ace) + " XP (instead of the birdie or eagle bonus)"),
@@ -1311,10 +1334,12 @@
           table(levels.map(function (l) { return h("tr", {}, h("td", { text: "Level " + l.level }), h("td", { text: n(l.need) + " XP" }), h("td", { text: n(l.total) + " XP" })); }),
             ["Level", "From the level before", "In all"]))]],
       ["skills", "Skills", [
-        h("p", {}, "Your golfer starts with " + (S.start || 9) + " skill points and gets one more each level. Spend them on Power, Control, Accuracy and Line Reading (what each does is on the ",
+        h("p", {}, "Your golfer starts with " + (S.start || 9) + " skill points. " + pointsWords(S.level_points) + " Spend them on Power, Control, Accuracy and Line Reading (what each does is on the ",
           h("a", { href: "#/howto", text: "How to Play page" }), ")."),
         h("ul", {},
           h("li", { text: "No skill goes past " + (S.all_first || 10) + " until all four have " + (S.all_first || 10) + ". After that, one skill can go up to " + (S.max || 22) + "." }),
+          Array.isArray(S.costs) && S.costs.length ? h("li", { text: "Higher skill levels cost more points: " + costWords(S.costs) + "." }) : null,
+          S.arm_mph ? h("li", { text: "Power sets how fast you throw: about " + Math.round(S.arm_mph["0"]) + " mph at Power 0 and " + Math.round(S.arm_mph[String(S.max)]) + " mph at Power " + S.max + ". A level 3 Energy bar on top takes that to " + Math.round(S.arm_mph[String(S.peak)]) + " mph." }) : null,
           h("li", { text: "Moving points between skills is free, any time, in the Locker." }),
           h("li", { text: "A skill accessory adds up to 3 more, so a skill can play at up to " + (S.peak || 25) + "." }))]],
       ["bags", "Bags", [
@@ -1325,9 +1350,10 @@
         }), ["Bag", "Discs", "Accessories", "Price", "How it opens"])]],
       ["gear", "Accessories", [
         h("p", { text: "Accessories go in your bag's pockets and are kept for good once bought." +
-          (gl.length > 2 ? " The four skill accessories level up as you wear them: they get the XP of every round they're in your bag, reaching level 2 (+2) at " + n(gl[1]) + " XP and level 3 (+3) at " + n(gl[2]) + " XP in all." : "") }),
+          (gl.length > 2 ? " Every accessory levels up from 1 to 3 as you wear it: it gets the XP of each round it's in your bag, reaching level 2 at " + n(gl[1]) + " XP and level 3 at " + n(gl[2]) + " XP in all." : "") }),
         table((P.accessories || []).map(function (a) {
-          return h("tr", {}, h("th", { scope: "row", text: String(a.name || "") }), h("td", { text: String(a.about || "") }),
+          return h("tr", {}, h("th", { scope: "row", text: String(a.name || "") }), h("td", {}, String(a.about || ""),
+              Array.isArray(a.levels) ? h("span", { class: "small muted", style: { display: "block" }, text: "Level 2: " + a.levels[0] + ". Level 3: " + a.levels[1] + "." }) : null),
             h("td", { class: "nowrap", text: a.price ? bb(a.price) : "" }), h("td", { text: String(a.unlock || "").replace(/ to unlock$/, "") }));
         }), ["Accessory", "What it does", "Price", "How it opens"])]]
     ];
@@ -1544,7 +1570,7 @@
           li(h("strong", { text: "Aim. " }), "Hold ", k("aim"), " and drag left or right, or hold ", k("aim_left"), " / ", k("aim_right"), ". ", k("reset_aim"), " aims back at the basket."),
           li(h("strong", { text: "Set your power. " }), "Roll the mouse wheel, or hold ", k("power_down"), " / ", k("power_up"), ". The power meter is painted with the ground each power lands on (green is inside the putting circle, blue is water, stripes are out of bounds), and a little basket marks the power that reaches the pin in calm air."),
           li(h("strong", { text: "Throw. " }), "Press ", k("throw"), " to start the meter, and again to let go. Stop the needle inside the yellow release range (the sweet spot) and the disc flies the line you see. Outside it, the throw goes wild: the further out, the worse. Softer throws have a wider yellow range.")),
-        p("The white notch on the power bar is the disc's own sweet spot: thrown there, it flies true to its flight numbers. Softer, it fades sooner; harder, it turns more."),
+        p("The white notch on the power bar is the disc's own sweet spot: thrown there, it flies true to its flight numbers. Softer, it fades sooner; harder, it turns more. Faster discs need more arm: if you can't throw a disc that fast yet, its notch doesn't show, so pick a slower disc or put points in Power."),
         p("Hold ", k("fine"), " for fine control of the mouse, the wheel and the keys.")]],
       ["angle", "Hyzer, anhyzer and launch angle", [
         p("Hold ", k("hyzer"), " to tilt the disc to hyzer, and ", k("anhyzer"), " for anhyzer. For a right-handed backhand, hyzer curves left and anhyzer curves right; a forehand does the opposite."),
@@ -1574,7 +1600,7 @@
         p("On the tee pad you can move across it, and ", k("step_forward"), " / ", k("step_back"), " move you forward to the front edge or back along it.")]],
       ["wind", "Wind", [
         p("The arrow under the compass points the way the wind blows, as you're looking, and the number is its speed (up to ", maxWind, "). Each hole gets one wind when it starts, and it doesn't change during the hole. Every golfer on the card throws in the same wind, online too."),
-        p("Aim a little into the wind. Spin putts and straddle putts hold their line in the wind; push putts and turbo putts drift with it. The Line Reading skill shows how the wind moves your line.")]],
+        p("Aim a little into the wind. Spin putts and straddle putts hold their line in the wind; push putts and turbo putts drift with it. The line you see while aiming is for calm air: the wind is yours to judge.")]],
       ["numbers", "Flight numbers and stability", [
         h("dl", { class: "throw-list" },
           h("dt", { text: "Speed" }), h("dd", { text: "How fast the disc must be thrown to fly as rated. Higher speed goes further, but needs more arm." }),
@@ -1585,19 +1611,19 @@
       ["penalties", "Out of bounds, water and mandos", [
         h("ul", {},
           li(h("strong", { text: "Out of bounds: " }), "+1 stroke. You play on from where the disc went out."),
-          li(h("strong", { text: "Water: " }), "+1 stroke, and the disc is lost for the rest of the round (you get it back after). A found disc sinks for good. The disc retriever accessory fishes one disc a round back out."),
+          li(h("strong", { text: "Water: " }), "+1 stroke, and the disc is lost for the rest of the round (you get it back after). A found disc sinks for good. The disc retriever accessory fishes a disc back out."),
           li(h("strong", { text: "Mandos: " }), "a sign on a tree, rock or structure with an arrow. The disc must pass on the side the arrow points to. Miss it and it's +1 stroke, and you throw from the drop zone (or beside the mando if there isn't one)."),
           li(h("strong", { text: "Drop zones: " }), "a blue ring marked DZ with a blue post. On some holes you play from it after water or out of bounds; on others you choose: the drop zone, where the disc went out, or a re-throw from your last lie. ", k("aim_left"), " / ", k("aim_right"), " pick, ", k("throw"), " plays from there.")),
         p("Press ", k("map"), " for the hole map: it shows mandos, drop zones and out of bounds.")]],
       ["skills", "Skills", [
-        p("Your golfer has four skills. You start with ", String(ht.skill_start || 9), " points, earn one more each level, and can move them between skills any time in the Locker. No skill goes past 10 until all four have 10; one skill can reach ", String(ht.skill_max || 22), "."),
+        p("Your golfer has four skills. You start with ", String(ht.skill_start || 9), " points, earn more as you level up, and can move them between skills any time in the Locker. No skill goes past 10 until all four have 10; one skill can reach ", String(ht.skill_max || 22), "."),
         h("dl", { class: "throw-list" }, skills.map(function (s) { return [h("dt", { text: str(s.name, "") }), h("dd", { text: str(s.about, "") })]; }))]],
       ["help", "Help in the game", [
         h("ul", {},
           li(k("help"), ": the help panel, which explains what's on the screen."),
           li(k("controls"), ": the controls card with every key."),
           li(k("hud_mode"), ": tap for the disc's details, hold for the scorecard."),
-          li(k("map"), " hole map, ", k("rangefinder"), " rangefinder (if you carry one), ", k("contours"), " contour lines, ", k("overhead"), " overhead view, ", k("free_view"), " free view (fly the camera around)."),
+          li(k("map"), " hole map, ", k("rangefinder"), " rangefinder (if you carry one; at level 2 it also shows what the distance plays like uphill or downhill, at level 3 with the wind too), ", k("contours"), " contour lines, ", k("overhead"), " overhead view, ", k("free_view"), " free view (fly the camera around)."),
           li(k("first_person"), " first person for any throw (putts always are)."),
           li("Hold the right mouse button to look around before a throw (it snaps back when you let go); after the throw, hold it to orbit."),
           li("Codes and gifts wait in Locker > Account > Open rewards."))]],
