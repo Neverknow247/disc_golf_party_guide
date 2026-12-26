@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.148",
-  "generated": "2026-12-25T22:53:53Z",
+  "game_version": "0.012.153",
+  "generated": "2026-12-26T04:02:01Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -21050,6 +21050,46 @@
     "lesson_steps": 9
   },
   "whats_new": [
+    {
+      "version": "0.012.153",
+      "date": "2026-12-25",
+      "sections": [
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "The game runs a lot faster on PC.",
+              "request": false
+            },
+            {
+              "text": "Lighter graphics on the Steam Deck to help it run faster.",
+              "request": false
+            },
+            {
+              "text": "Bigger small text on the Steam Deck.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "The power bar keeps up when you change your aim, tilt or disc, even on slower PCs.",
+              "request": false
+            },
+            {
+              "text": "If the game gets stuck loading shaders, close it and start it again. The next start tries a different way.",
+              "request": false
+            },
+            {
+              "text": "Loading screens in online rounds show the course you're playing.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.148",
       "date": "2026-12-25",

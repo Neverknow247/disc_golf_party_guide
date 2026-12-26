@@ -9,13 +9,6 @@
    "workaround": "Open Windows Security > App & browser control > Smart App Control settings, pick Off, then start the game from Steam again. This turns it off for the whole PC. On an up-to-date Windows 11 you can turn it back on in the same place later. On older Windows 11, turning it back on means resetting Windows."
   },
   {
-   "ref": "",
-   "area": "Starting the game",
-   "title": "The game sticks at \"Loading shaders... 60%\"",
-   "about": "On a laptop with Intel Iris Xe graphics, the first start stopped at 60% and never reached the menu. Other Intel graphics may do the same. We're working on a fix.",
-   "workaround": "In Steam, right-click the Playtest and open Properties > General > Launch Options. Paste --rendering-driver vulkan and start the game again. The first start can take a few minutes."
-  },
-  {
    "ref": "R95",
    "area": "In a round",
    "title": "A bush you stand in doesn't fade",
