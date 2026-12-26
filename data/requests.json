@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "requests": [
     {
       "num": "R1",
@@ -1068,6 +1068,24 @@
       "at": "2026-12-19",
       "type": "feature",
       "title": "A mini-game while you wait in the lobby",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R121",
+      "at": "2026-12-25",
+      "type": "feature",
+      "title": "Highlight the part of the outfit a color belongs to",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R122",
+      "at": "2026-12-25",
+      "type": "feature",
+      "title": "Sections that fold away in the golfer editor",
       "status": "received",
       "version": "",
       "note": ""
