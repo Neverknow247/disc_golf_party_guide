@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "requests": [
     {
       "num": "R1",
@@ -1086,6 +1086,78 @@
       "at": "2026-12-25",
       "type": "feature",
       "title": "Sections that fold away in the golfer editor",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R123",
+      "at": "2026-12-26",
+      "type": "feature",
+      "title": "Pick a disc during the hole flyover",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R124",
+      "at": "2026-12-26",
+      "type": "other",
+      "title": "Basket mark missing from the power bar at the start of a round",
+      "status": "received",
+      "version": "",
+      "note": "The power bar has been rebuilt since. Tell us if you still see it."
+    },
+    {
+      "num": "R125",
+      "at": "2026-12-26",
+      "type": "other",
+      "title": "A smaller start-up logo",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R126",
+      "at": "2026-12-26",
+      "type": "other",
+      "title": "Keep your target in sight after looking around",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R127",
+      "at": "2026-12-26",
+      "type": "other",
+      "title": "Two rewards for almost the same goal",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R128",
+      "at": "2026-12-26",
+      "type": "feature",
+      "title": "A reward for hitting the pole from long range",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R129",
+      "at": "2026-12-26",
+      "type": "feature",
+      "title": "Show every disc in the bag, not one per mold",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R130",
+      "at": "2026-12-26",
+      "type": "feature",
+      "title": "Your own notes for each hole",
       "status": "received",
       "version": "",
       "note": ""
