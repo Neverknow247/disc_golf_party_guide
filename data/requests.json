@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "requests": [
     {
       "num": "R1",
@@ -258,9 +258,9 @@
       "at": "2026-12-04",
       "type": "feature",
       "title": "An accessory for more XP",
-      "status": "received",
-      "version": "",
-      "note": "The Scorecard pencil is listed as Coming soon."
+      "status": "built",
+      "version": "0.012.213",
+      "note": "The Scorecard pencil gives more XP. Get gold in all four challenges to unlock it."
     },
     {
       "num": "R30",
@@ -582,8 +582,8 @@
       "at": "2026-12-13",
       "type": "feature",
       "title": "Driving range in practice",
-      "status": "received",
-      "version": "",
+      "status": "built",
+      "version": "0.012.213",
       "note": ""
     },
     {
@@ -744,9 +744,9 @@
       "at": "2026-12-15",
       "type": "other",
       "title": "See the basket and mark a target in free view",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.213",
+      "note": "The Marker flags accessory marks a spot in free view."
     },
     {
       "num": "R85",
@@ -762,9 +762,9 @@
       "at": "2026-12-15",
       "type": "other",
       "title": "Reset Ready when the host changes the weather",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.213",
+      "note": "Any change the host makes to the round sets everyone back to not ready."
     },
     {
       "num": "R87",
@@ -843,9 +843,9 @@
       "at": "2026-12-15",
       "type": "other",
       "title": "See through bushes when you stand in one",
-      "status": "received",
-      "version": "",
-      "note": "On the Known Issues page."
+      "status": "built",
+      "version": "0.012.213",
+      "note": ""
     },
     {
       "num": "R96",
@@ -879,9 +879,9 @@
       "at": "2026-12-15",
       "type": "other",
       "title": "Birdie sound plays on the next hole",
-      "status": "received",
-      "version": "",
-      "note": "On the Known Issues page."
+      "status": "built",
+      "version": "0.012.213",
+      "note": ""
     },
     {
       "num": "R100",
@@ -969,9 +969,9 @@
       "at": "2026-12-16",
       "type": "other",
       "title": "Discs sink into mounds",
-      "status": "received",
-      "version": "",
-      "note": "On the Known Issues page."
+      "status": "built",
+      "version": "0.012.213",
+      "note": ""
     },
     {
       "num": "R110",
@@ -1023,9 +1023,9 @@
       "at": "2026-12-16",
       "type": "feature",
       "title": "Mark a tree to aim at from the tee",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.213",
+      "note": "With the Marker flags accessory, click a tree in free view to mark it."
     },
     {
       "num": "R116",
@@ -1077,8 +1077,8 @@
       "at": "2026-12-25",
       "type": "feature",
       "title": "Highlight the part of the outfit a color belongs to",
-      "status": "received",
-      "version": "",
+      "status": "built",
+      "version": "0.012.213",
       "note": ""
     },
     {
@@ -1086,9 +1086,9 @@
       "at": "2026-12-25",
       "type": "feature",
       "title": "Sections that fold away in the golfer editor",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.213",
+      "note": "Each part has its own sub tab instead."
     },
     {
       "num": "R123",
@@ -1113,8 +1113,8 @@
       "at": "2026-12-26",
       "type": "other",
       "title": "A smaller start-up logo",
-      "status": "received",
-      "version": "",
+      "status": "built",
+      "version": "0.012.213",
       "note": ""
     },
     {
@@ -1122,17 +1122,17 @@
       "at": "2026-12-26",
       "type": "other",
       "title": "Keep your target in sight after looking around",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.213",
+      "note": "The Marker flags accessory keeps your mark on screen when you look back."
     },
     {
       "num": "R127",
       "at": "2026-12-26",
       "type": "other",
       "title": "Two rewards for almost the same goal",
-      "status": "received",
-      "version": "",
+      "status": "built",
+      "version": "0.012.213",
       "note": ""
     },
     {
@@ -1140,9 +1140,9 @@
       "at": "2026-12-26",
       "type": "feature",
       "title": "A reward for hitting the pole from long range",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.012.213",
+      "note": "Long throws that hit the pole and miss count toward pieces for your golfer."
     },
     {
       "num": "R129",
@@ -1151,7 +1151,7 @@
       "title": "Show every disc in the bag, not one per mold",
       "status": "received",
       "version": "",
-      "note": ""
+      "note": "The Recently bought filter shows your last 20 discs, each on its own."
     },
     {
       "num": "R130",
@@ -1161,6 +1161,24 @@
       "status": "received",
       "version": "",
       "note": ""
+    },
+    {
+      "num": "R131",
+      "at": "2026-12-27",
+      "type": "feature",
+      "title": "A putter pouch: extra bag slots for putters",
+      "status": "ideas",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R132",
+      "at": "2026-12-28",
+      "type": "feature",
+      "title": "Emotes and chants for your golfer",
+      "status": "received",
+      "version": "",
+      "note": "Golfers already react to their throws and scores. Picking your own isn't in yet."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.153",
-  "generated": "2026-12-26T04:02:01Z",
+  "game_version": "0.012.213",
+  "generated": "2026-12-29T19:01:40Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -18414,7 +18414,7 @@
           "has_b": false,
           "long": true,
           "img": "img/holes/meadows_01.png",
-          "len_long_m": 74.6
+          "len_long_m": 92.1
         },
         {
           "n": 2,
@@ -18424,7 +18424,7 @@
           "has_b": false,
           "long": true,
           "img": "img/holes/meadows_02.png",
-          "len_long_m": 72.3
+          "len_long_m": 101.2
         },
         {
           "n": 3,
@@ -18434,7 +18434,7 @@
           "has_b": false,
           "long": true,
           "img": "img/holes/meadows_03.png",
-          "len_long_m": 74.8
+          "len_long_m": 97.5
         },
         {
           "n": 4,
@@ -18444,7 +18444,7 @@
           "has_b": false,
           "long": true,
           "img": "img/holes/meadows_04.png",
-          "len_long_m": 78.7
+          "len_long_m": 110.9
         },
         {
           "n": 5,
@@ -18484,7 +18484,7 @@
           "has_b": false,
           "long": true,
           "img": "img/holes/meadows_08.png",
-          "len_long_m": 133.8
+          "len_long_m": 146.5
         },
         {
           "n": 9,
@@ -18515,7 +18515,7 @@
           "basket": "A",
           "par": 27,
           "holes": 9,
-          "len_m": 700.3,
+          "len_m": 814.2,
           "patch": false
         }
       ],
@@ -20144,6 +20144,13 @@
       "rewards": []
     },
     {
+      "id": "under_par_18",
+      "name": "In the Red",
+      "how": "Finish an 18-hole round under par",
+      "gives": [],
+      "rewards": []
+    },
+    {
       "id": "ace",
       "name": "Chain Reaction",
       "how": "An ace",
@@ -20151,9 +20158,44 @@
       "rewards": []
     },
     {
+      "id": "online_win",
+      "name": "Party Winner",
+      "how": "Win an online round of 18 holes",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "marathon",
+      "name": "The Long Way",
+      "how": "Earn a 21-hole layout disc",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "halves",
+      "name": "Both Ways",
+      "how": "Earn the Front 9 and Back 9 discs of one course",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "nines",
+      "name": "Short Game",
+      "how": "Earn a layout disc on all three 9-hole courses",
+      "gives": [],
+      "rewards": []
+    },
+    {
       "id": "road_trip",
       "name": "Road Trip",
       "how": "Earn a layout disc on every course",
+      "gives": [],
+      "rewards": []
+    },
+    {
+      "id": "collector",
+      "name": "Shelf Stocker",
+      "how": "Own 24 molds",
       "gives": [],
       "rewards": []
     },
@@ -20309,7 +20351,7 @@
       "rewards": [
         {
           "kind": "card sticker",
-          "name": "Party crowd"
+          "name": "Bubble bath"
         }
       ]
     },
@@ -20532,14 +20574,14 @@
         "id": "nose_up",
         "name": "Nose up",
         "keys": [
-          "U"
+          "J"
         ]
       },
       {
         "id": "nose_down",
         "name": "Nose down",
         "keys": [
-          "J"
+          "U"
         ]
       },
       {
@@ -20685,7 +20727,7 @@
       },
       {
         "id": "place_golfer",
-        "name": "Place golfer (practice)",
+        "name": "Place golfer / clear range",
         "keys": [
           "P"
         ]
@@ -20851,12 +20893,12 @@
       ],
       "nose_up": [
         [
-          "Up"
+          "Down"
         ]
       ],
       "nose_down": [
         [
-          "Down"
+          "Up"
         ]
       ],
       "disc_prev": [
@@ -21050,6 +21092,159 @@
     "lesson_steps": 9
   },
   "whats_new": [
+    {
+      "version": "0.012.213",
+      "date": "2026-12-29",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Driving range in Practice: throw as much as you like and see how far each one goes.",
+              "request": true
+            },
+            {
+              "text": "Four challenges, with new layouts and leaderboards every week.",
+              "request": false
+            },
+            {
+              "text": "Online: the host picks the turn timer: 30, 45 or 60 seconds, or none.",
+              "request": false
+            },
+            {
+              "text": "Online: the host can add up to 3 CPU golfers.",
+              "request": false
+            },
+            {
+              "text": "New sliders for your golfer's body, face and hair.",
+              "request": false
+            },
+            {
+              "text": "Graphics setting: High, Medium or Low.",
+              "request": false
+            },
+            {
+              "text": "Marker flags in the Pro Shop: mark a spot in free view and it stays when you look back.",
+              "request": true
+            },
+            {
+              "text": "New card stickers. Put up to 10 on a card, and flip them.",
+              "request": false
+            },
+            {
+              "text": "A Recently bought filter for your discs.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "Putting: no more luck. In the yellow, on a green line, with no wind, it goes in.",
+              "request": false
+            },
+            {
+              "text": "Wind gusts, rain and misses are the same for every golfer now.",
+              "request": false
+            },
+            {
+              "text": "Nose up and nose down are swapped: U tips it down, J tips it up. The D-pad too.",
+              "request": false
+            },
+            {
+              "text": "Secret disc looks have new rules, each for something you do in a round. Anything you already opened stays yours.",
+              "request": false
+            },
+            {
+              "text": "Some rewards ask more. You keep what you earned.",
+              "request": false
+            },
+            {
+              "text": "The power bar shows where your throw goes farthest.",
+              "request": false
+            },
+            {
+              "text": "Hazel Hollow: Full Grown is longer. Five long tees moved back.",
+              "request": false
+            },
+            {
+              "text": "A tidier main menu.",
+              "request": false
+            },
+            {
+              "text": "The golfer editor has sub tabs, zooms to each piece, and lights up the part a color changes.",
+              "request": true
+            },
+            {
+              "text": "Bushes go see-through around your golfer. Your line turns red where it hits a close bush.",
+              "request": true
+            },
+            {
+              "text": "Leaderboards show every score, keep the top 3 in view and open at your name.",
+              "request": false
+            },
+            {
+              "text": "Golfers you've met give you another card pack once their card has changed.",
+              "request": false
+            },
+            {
+              "text": "CPU golfers putt better.",
+              "request": false
+            },
+            {
+              "text": "Bigger text on the back of cards.",
+              "request": false
+            },
+            {
+              "text": "Far fewer tooltip boxes.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "The game no longer freezes for seconds when it starts.",
+              "request": false
+            },
+            {
+              "text": "Closing the game while it loads no longer crashes.",
+              "request": false
+            },
+            {
+              "text": "The birdie jingle stops when you go to the next hole.",
+              "request": true
+            },
+            {
+              "text": "Discs no longer sink into mounds and tee pads.",
+              "request": true
+            },
+            {
+              "text": "Spin putts stay in raised baskets.",
+              "request": false
+            },
+            {
+              "text": "Each course plays its own background sound.",
+              "request": false
+            },
+            {
+              "text": "Friends playing shows what they're really doing.",
+              "request": false
+            },
+            {
+              "text": "Controller: no more getting stuck on the Courses page, and you can reach every color in the Pro Shop.",
+              "request": false
+            },
+            {
+              "text": "Putting on a one-sided piece no longer takes your other hand off.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.153",
       "date": "2026-12-25",
@@ -22993,11 +23188,11 @@
       },
       {
         "name": "Towel",
-        "about": "Rain: half the slip, and a bigger sweet spot",
+        "about": "Rain: a bigger sweet spot",
         "price": 1200,
         "levels": [
-          "rain, 60% less slip",
-          "rain, 70% less slip"
+          "rain, sweet spot shrinks 60% less",
+          "rain, sweet spot shrinks 70% less"
         ],
         "unlock": "In the shop from the start"
       },
@@ -23019,7 +23214,7 @@
           "+5% XP",
           "+8% XP"
         ],
-        "unlock": "Coming soon"
+        "unlock": "Earn 4 gold challenge medals to unlock"
       },
       {
         "name": "Disc sleeve",
@@ -23030,6 +23225,16 @@
           "discs wear 35% slower"
         ],
         "unlock": "Crack a disc to unlock"
+      },
+      {
+        "name": "Marker flags",
+        "about": "Mark a spot in free view. It stays when you look back.",
+        "price": 800,
+        "levels": [
+          "2 flags",
+          "3 flags"
+        ],
+        "unlock": "In the shop from the start"
       }
     ],
     "gear_levels": [

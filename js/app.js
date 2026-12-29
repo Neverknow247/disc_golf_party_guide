@@ -1611,8 +1611,9 @@
       ["throw", "Aim and throw", [
         h("ol", { class: "steps" },
           li(h("strong", { text: "Aim. " }), "Hold ", k("aim"), " and drag left or right, or hold ", k("aim_left"), " / ", k("aim_right"), ". ", k("reset_aim"), " aims back at the basket."),
-          li(h("strong", { text: "Set your power. " }), "Roll the mouse wheel, or hold ", k("power_down"), " / ", k("power_up"), ". The power meter is painted with the ground each power lands on (green is inside the putting circle, blue is water, stripes are out of bounds), and a little basket marks the power that reaches the pin in calm air. The top of the bar is your own full throw, and the bar gets taller as you raise Power. The lines on it show the power each disc speed needs."),
+          li(h("strong", { text: "Set your power. " }), "Roll the mouse wheel, or hold ", k("power_down"), " / ", k("power_up"), ". The power meter is painted with the ground each power lands on (green is inside the putting circle, blue is water, stripes are out of bounds), and a little basket marks the power that reaches the pin in calm air. The top of the bar is your own full throw, and the bar gets taller as you raise Power. The lines on it show the power each disc speed needs. Arrows at the top mean more power won't go any farther."),
           li(h("strong", { text: "Throw. " }), "Press ", k("throw"), " to start the meter, and again to let go. Stop the needle inside the yellow release range (the sweet spot) and the disc flies the line you see. Outside it, the throw goes wild: the further out, the worse. Softer throws have a wider yellow range.")),
+        p("Bushes go see-through around your golfer. Your line turns red where it hits a bush within 10 ft of you."),
         p("The white notch on the power bar is the disc's own sweet spot: thrown there, it flies true to its flight numbers. Softer, it fades sooner; harder, it turns more. Faster discs need more arm: if you can't throw a disc that fast yet, its notch isn't on your bar, so pick a slower disc or put points in Power."),
         p("Hold ", k("fine"), " for fine control of the mouse, the wheel and the keys.")]],
       ["angle", "Hyzer, anhyzer and launch angle", [
@@ -1637,8 +1638,10 @@
           return [h("dt", { text: str(t.name, "") }), h("dd", { text: cap(str(t.about, "")) })];
         }))]],
       ["putting", "Putting", [
-        p("Close to the basket the game switches to your last putting stance. Roll the wheel until the band on the power bar turns green: those are the powers that drop it in the chains on your line. Then press ", k("throw"), " to start and ", k("throw"), " again while the needle is in the yellow."),
-        p("The yellow release spot is narrower the further out you are. Your Accuracy skill, and putting with a putter, widen it. Let go before or after it and the putt misses, by more the further you are from the green. The putting circle reaches ", circle, " from the basket, and the jump putt is only allowed outside it.")]],
+        p("Close to the basket the game switches to your last putting stance. Roll the wheel until the basket's band on the power bar turns green: those are the powers that reach the chains. The ring at the end of your line turns green when the putt goes in, stays white when it isn't there yet, and is red when it can't go in."),
+        p("Press ", k("throw"), " to start the needle and ", k("throw"), " again in the yellow. Green ring, needle in the yellow, no wind: it's in. A jump putt has a stop first: jump in the blue, then let go in the yellow."),
+        p("The green marks just outside the yellow are the chains: a little off, but still caught. Further out than that, the putt misses. The yellow gets smaller the further out you are. Your Accuracy skill, and putting with a putter, make it bigger."),
+        p("The putting circle reaches ", circle, " from the basket, and the jump putt is only allowed outside it.")]],
       ["stepping", "Stepping out and the tee pad", [
         p(k("step_left"), " / ", k("step_right"), " step you out to the left or right of your lie: press again to go further (up to ", stepOut, "), the other way to come back. Your front foot stays planted behind your marker and you pivot round it, so you can throw round a tree that's right in front of you."),
         p("On the tee pad you can move across it, and ", k("step_forward"), " / ", k("step_back"), " move you forward to the front edge or back along it.")]],
@@ -1677,7 +1680,17 @@
           li("Click the wind indicator to open the wind editor: Calm for no wind, Random, or set the direction and speed yourself. ", k("new_wind"), " rolls a new wind."),
           li(k("restart"), " puts you back on the spot to throw again; ", k("place_golfer"), " opens the map to stand anywhere."),
           li(k("hand"), " switches between right- and left-handed."),
-          li("Discs that go in the water come straight back to your bag."))]],
+          li("Discs that go in the water come straight back to your bag.")),
+        h("h3", { text: "Driving range" }),
+        p("Pick Driving range on the Practice page for a flat, marked field. Throw as much as you like: each throw shows how far it went, how far to the side and how high. A list compares the discs you've thrown.")]],
+      ["challenges", "Challenges", [
+        p("Four challenges, from the main menu. Everyone gets the same layouts, and they change every Monday, with a new weekly leaderboard."),
+        h("dl", { class: "throw-list" },
+          h("dt", { text: "Putting Ladder" }), h("dd", { text: "Make the putt, step back 5 ft, and go again." }),
+          h("dt", { text: "Target Toss" }), h("dd", { text: "Hit all five rings. Then they shrink and move back." }),
+          h("dt", { text: "Long Drive" }), h("dd", { text: "Throw past the line and stay in the fairway." }),
+          h("dt", { text: "Approach Pro" }), h("dd", { text: "Land it close to the basket. Hit it and step back." })),
+        p("Each one has a bronze, silver and gold medal. Medals pay Birdie Bucks, and silver gives a skill point. Gold in all four unlocks the Scorecard pencil in the Pro Shop.")]],
       ["keys", "All keys", [
         p("These are the defaults. Change any of them in the game's Settings, under Controls, Keys and mouse."),
         h("table", { class: "keys-table" },
