@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "requests": [
     {
       "num": "R1",
@@ -915,9 +915,9 @@
       "at": "2026-12-16",
       "type": "feature",
       "title": "Get better at each throw type by using it",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.013.009",
+      "note": "Every throw and putt has a level, 1 to 5."
     },
     {
       "num": "R104",
@@ -1005,9 +1005,9 @@
       "at": "2026-12-16",
       "type": "other",
       "title": "Line up the camera with the disc on forehands",
-      "status": "received",
-      "version": "",
-      "note": ""
+      "status": "built",
+      "version": "0.013.009",
+      "note": "The camera now stands straight behind the disc's line."
     },
     {
       "num": "R114",
@@ -1151,7 +1151,7 @@
       "title": "Show every disc in the bag, not one per mold",
       "status": "received",
       "version": "",
-      "note": "The Recently bought filter shows your last 20 discs, each on its own."
+      "note": "The New filter in the Locker shows the last 20 discs you got."
     },
     {
       "num": "R130",
@@ -1179,6 +1179,60 @@
       "status": "received",
       "version": "",
       "note": "Golfers already react to their throws and scores. Picking your own isn't in yet."
+    },
+    {
+      "num": "R133",
+      "at": "2026-12-29",
+      "type": "feature",
+      "title": "A player number and a rating",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R134",
+      "at": "2026-12-29",
+      "type": "feature",
+      "title": "Lights on discs for night rounds",
+      "status": "received",
+      "version": "",
+      "note": "Night rounds and glow discs are in. Lights are not."
+    },
+    {
+      "num": "R135",
+      "at": "2026-12-29",
+      "type": "feature",
+      "title": "Joke names for CPU golfers",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R136",
+      "at": "2026-12-29",
+      "type": "feature",
+      "title": "A bonus for playing in bad weather",
+      "status": "received",
+      "version": "",
+      "note": ""
+    },
+    {
+      "num": "R137",
+      "at": "2026-12-29",
+      "type": "feature",
+      "title": "Lock skill points once you spend them",
+      "status": "received",
+      "version": "",
+      "note": "Same as R32."
+    },
+    {
+      "num": "R138",
+      "at": "2026-12-29",
+      "type": "feature",
+      "title": "Replay your last throw and save it",
+      "status": "received",
+      "version": "",
+      "note": ""
     }
   ]
 }

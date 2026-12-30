@@ -1339,9 +1339,10 @@
         h("ul", {},
           h("li", { text: "No skill goes past " + (S.all_first || 10) + " until all four have " + (S.all_first || 10) + ". After that, one skill can go up to " + (S.max || 22) + "." }),
           Array.isArray(S.costs) && S.costs.length ? h("li", { text: "Higher skill levels cost more points: " + costWords(S.costs) + "." }) : null,
-          S.arm_mph ? h("li", { text: "Power sets how fast you throw: about " + Math.round(S.arm_mph["0"]) + " mph at Power 0 and " + Math.round(S.arm_mph[String(S.max)]) + " mph at Power " + S.max + ". A level 3 Energy bar on top takes that to " + Math.round(S.arm_mph[String(S.peak)]) + " mph." }) : null,
+          S.arm_mph ? h("li", { text: "Power sets how fast you throw: about " + Math.round(S.arm_mph["0"]) + " mph at Power 0 and " + Math.round(S.arm_mph[String(S.max)]) + " mph at Power " + S.max + ", with a level 5 throw. A level 3 Energy bar takes that to " + Math.round(S.arm_mph[String(S.peak)]) + " mph." }) : null,
           h("li", { text: "Moving points between skills is free, any time, in the Locker." }),
-          h("li", { text: "A skill accessory adds up to 3 more, so a skill can play at up to " + (S.peak || 25) + "." }))]],
+          h("li", { text: "A skill accessory adds up to 3 more, so a skill can play at up to " + (S.peak || 25) + "." }),
+          h("li", { text: "Every throw and putt has a level, 1 to 5. Below level 5 it uses only part of your Power, Control and Accuracy." }))]],
       ["bags", "Bags", [
         h("p", { text: "A bigger bag carries more discs and has more pockets for accessories. Bags are kept for good." }),
         table((P.bags || []).map(function (b) {
@@ -1664,7 +1665,14 @@
         p("Press ", k("map"), " for the hole map: it shows mandos, drop zones and out of bounds.")]],
       ["skills", "Skills", [
         p("Your golfer has four skills. You start with ", String(ht.skill_start || 9), " points, earn more as you level up, and can move them between skills any time in the Locker. No skill goes past 10 until all four have 10; one skill can reach ", String(ht.skill_max || 22), "."),
-        h("dl", { class: "throw-list" }, skills.map(function (s) { return [h("dt", { text: str(s.name, "") }), h("dd", { text: str(s.about, "") })]; }))]],
+        h("dl", { class: "throw-list" }, skills.map(function (s) { return [h("dt", { text: str(s.name, "") }), h("dd", { text: str(s.about, "") })]; })),
+        h("h3", { text: "Throw levels" }),
+        p("Every throw and putt has a level, 1 to 5. They all start at 1. Higher levels use more of your Power, Control and Accuracy."),
+        h("ul", {}, [["1", "50%", ""], ["2", "65%", "225"], ["3", "80%", "675"], ["4", "90%", "1,500"], ["5", "100%", "3,000"]].map(function (l) {
+          return li(h("strong", { text: "Level " + l[0] + ": " }), l[1] + (l[2] ? " (" + l[2] + " XP)" : ""));
+        })),
+        p("You get XP when you hit the yellow. Harder throws and longer putts give more. Practice, the driving range and challenges give half. Perfect throw gives none."),
+        p("Your levels are in Locker > Progress > Skills.")]],
       ["help", "Help in the game", [
         h("ul", {},
           li(k("help"), ": the help panel, which explains what's on the screen."),

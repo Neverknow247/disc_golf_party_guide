@@ -1,6 +1,6 @@
 {
-  "game_version": "0.012.213",
-  "generated": "2026-12-29T19:01:40Z",
+  "game_version": "0.013.009",
+  "generated": "2026-12-30T08:45:45Z",
   "currency": "Birdie Bucks",
   "brands": [
     {
@@ -21092,6 +21092,51 @@
     "lesson_steps": 9
   },
   "whats_new": [
+    {
+      "version": "0.013.009",
+      "date": "2026-12-30",
+      "sections": [
+        {
+          "title": "New",
+          "items": [
+            {
+              "text": "Every throw and putt now has a level, 1 to 5. They all start at 1. Hit the yellow to level them up.",
+              "request": false
+            },
+            {
+              "text": "Locker > Progress > Skills shows your throw levels. The round summary shows the XP you earned.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Changed",
+          "items": [
+            {
+              "text": "The camera stands higher when you aim, so your line is easier to see.",
+              "request": false
+            },
+            {
+              "text": "Your golfer fades a little when they block your line.",
+              "request": false
+            },
+            {
+              "text": "The Locker's Recently bought filter is now New, and shows discs you earned too.",
+              "request": false
+            }
+          ]
+        },
+        {
+          "title": "Fixed",
+          "items": [
+            {
+              "text": "The aim line no longer leans to one side.",
+              "request": false
+            }
+          ]
+        }
+      ]
+    },
     {
       "version": "0.012.213",
       "date": "2026-12-29",
